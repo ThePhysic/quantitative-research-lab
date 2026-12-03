@@ -1,0 +1,70 @@
+{
+  "study": "P5-MICRO-1",
+  "exchange": "bitstamp",
+  "train": [
+    "2023-01-01",
+    "2023-04-01",
+    "2023-07-01",
+    "2023-10-01",
+    "2024-01-01",
+    "2024-03-01",
+    "2024-05-01"
+  ],
+  "validation": [
+    "2024-07-01",
+    "2024-09-01",
+    "2024-11-01"
+  ],
+  "test": [
+    "2025-01-01",
+    "2025-02-01",
+    "2025-03-01",
+    "2025-04-01",
+    "2025-05-01",
+    "2025-06-01",
+    "2025-07-01",
+    "2025-08-01",
+    "2025-09-01",
+    "2025-10-01",
+    "2025-11-01",
+    "2025-12-01"
+  ],
+  "training_asset": "BTCUSD",
+  "test_assets": [
+    "BTCUSD",
+    "ETHUSD"
+  ],
+  "hours": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "window_minutes": 30,
+  "max_gap_seconds": 30,
+  "feature_seconds": 10,
+  "clock_step_seconds": 5,
+  "event_step": 5,
+  "horizons": [
+    5,
+    20
+  ],
+  "primary_clock_seconds": 5,
+  "seed": 751,
+  "n_boot": 4999,
+  "primary": "Paired date mean 3-class Brier reduction on final BTCUSD for full logistic versus history+spread logistic, clock 5s horizon, 5s sampling. Report two-sided paired-date bootstrap confidence interval and centered date sign-flip randomization p-value (symmetry assumption); one confirmatory comparison. Explore transfer to unseen ETHUSD and all remaining comparisons.",
+  "models": [
+    "training_class_prior",
+    "fixed_no_change",
+    "imbalance_microprice_rule",
+    "linear_history_spread",
+    "linear_history_book",
+    "linear_history_flow",
+    "linear_full",
+    "boost_full"
+  ],
+  "validation_design": "Expanding BTC fit using available earlier dates at each of three validation dates. Fixed hyperparameters, no selection. Refit once through November 2024. Final 2025 BTC and ETH never used for fitting.",
+  "execution": "Independent long-only spot event replay on 5-second clock signals from full logistic; enter when P(up)-P(down)>0.10, wait until strictly later observed snapshot at requested latency, size capped by displayed depth, exit after 5 seconds via later bids with depth-limited partial reductions. Suppress overlapping entries; mark terminal inventory to bid. No invented passive fills. Compare 0/1/5 bps per-side fees, 0/250/1000ms latency, small and large USD sizes, 1bp extra per-side slippage.",
+  "sampling": "Use each first-of-month date, four UTC half-hour receipt-time windows. Baselines and models predict sign of midpoint return after 5/20 seconds (clock) or 5/20 distinct quote updates (event). Carry most recent quote to clock evaluation points, restrict to same valid segment. Duplicated receipt times use last known within timestamp. Break at invalid snapshots and >30s gaps. Use preceding 10s midpoint change, spread, five-level liquidity and signed executed volume. No order-level reconstruction is possible. All rows need complete 10s lookback.",
+  "protocol_status": "Registered before acquiring these final files or evaluating final-period outcomes. Previously studied BTC 2023/24 dates are development only. Selection by calendar, no substitutions. Aggregate outputs only."
+}
