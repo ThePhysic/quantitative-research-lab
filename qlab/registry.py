@@ -8,6 +8,7 @@ import json
 import math
 import platform
 import re
+import statistics
 import subprocess
 import sys
 import time
@@ -127,14 +128,19 @@ def compare_one(reference, generated, kind):
     elif kind in {"json", "benchmark"}:
         a, b = (json.loads(p.read_text(encoding="utf-8")) for p in (reference,generated))
         if kind == "benchmark":
-            for v in (a,b):
-                if not all(x > 0 for x in v["direct"]["seconds"]+v["rolling"]["seconds"]):
-                    raise ValueError("invalid timing measurements")
-                if not math.isclose(v["direct"]["median_seconds"]/v["rolling"]["median_seconds"],
-                                    v["median_speedup"]) or v["max_abs_error"] > 1e-6:
+            for v in (a, b):
+                for name in ("direct", "rolling"):
+                    timed = v[name]
+                    if (not timed["seconds"] or not all(t > 0 for t in timed["seconds"])
+                        or not math.isclose(statistics.median(timed["seconds"]), timed["median_seconds"])
+                        or timed["peak_traced_bytes"] <= 0):
+                        raise ValueError("invalid timing or memory measurements")
+                if (not math.isclose(v["direct"]["median_seconds"] / v["rolling"]["median_seconds"],
+                                     v["median_speedup"]) or not 0 <= v["max_abs_error"] <= 1e-6):
                     raise ValueError("inconsistent benchmark summary")
-                for k in ("direct","rolling","environment","median_speedup"):
-                    del v[k]
+            stable = ("schema_version", "workload", "assets", "observations", "lookbacks",
+                      "outputs", "valid", "first", "last", "frequency", "input_sha256")
+            a, b = ({key: record[key] for key in stable} for record in (a, b))
         elif reference.name == "study.json":
             # The mean study records interpreter/package metadata beside its measured results.
             for v in (a,b):
@@ -151,9 +157,12 @@ def compare(spec, out, root=ROOT):
         yield o["reference"], compare_one(local(root,o["reference"]), local(out,o["generated"]), o["compare"])
 
 
-def run(registry, name, destination, root=ROOT):
+def run(registry, name, destination, root=ROOT, source_cache=None):
     spec = registry["experiments"][name]
     verify(registry, [name], root)
+    if source_cache is not None and "source_cache" not in spec:
+        raise ValueError("this registered workflow has no external source cache")
+    cache = source_cache.resolve() if source_cache else local(root, spec.get("source_cache", "."))
     destination = destination.resolve()
     if destination.exists():
         raise ValueError(f"choose a new output directory: {destination}")
@@ -164,7 +173,7 @@ def run(registry, name, destination, root=ROOT):
         started = datetime.now(timezone.utc)
         clock = time.perf_counter()
         for cmd in spec["commands"]:
-            args = [s.replace("{out}",str(stage)) for s in cmd]
+            args = [s.replace("{out}", str(stage)).replace("{cache}", str(cache)) for s in cmd]
             subprocess.run([sys.executable, "-m", *args], cwd=root, check=True)
         checks = dict(compare(spec, stage, root))
         provenance = {"experiment":name, "protocol":spec.get("registration"), "commands":spec["commands"],
@@ -190,6 +199,8 @@ def main():
         s = sub.add_parser(command)
         s.add_argument("experiment", choices=sorted(specs))
         s.add_argument("output", type=Path)
+        if command == "run":
+            s.add_argument("--source-cache", type=Path, help="Use existing pinned microstructure archives")
     a = p.parse_args()
     if a.cmd == "list":
         for name,spec in specs.items():
@@ -198,7 +209,7 @@ def main():
         n = verify(registry, [a.experiment] if a.experiment else specs)
         print(f"Verified {n} registered inputs and artifacts.")
     elif a.cmd == "run":
-        print(run(registry,a.experiment,a.output))
+        print(run(registry, a.experiment, a.output, source_cache=a.source_cache))
     else:
         verify(registry,[a.experiment])
         for path, kind in compare(specs[a.experiment], a.output):
