@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=71"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantitative-research-lab"
+version = "0.1.0"
+description = "Reproducible historical research on exchange rates, order books and financial risk"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "matplotlib==3.10.9",
+    "numpy==2.2.5",
+    "pandas==2.2.3",
+    "scikit-learn==1.8.0",
+    "scipy==1.17.1",
+    "threadpoolctl==3.6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+include = ["qlab", "qlab.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
