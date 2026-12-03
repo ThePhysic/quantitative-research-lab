@@ -5,7 +5,7 @@ import pytest
 
 from qlab.mean_core import ASSETS, prepare, point_features
 from qlab.mean_portfolio import account, allocation
-from qlab.mean_stats import block_mean, holm
+from qlab.mean_stats import MODELS, block_mean, holm, summarize
 
 
 def observations():
@@ -59,11 +59,56 @@ def test_optimal_weights_obey_cash_and_asset_caps():
     assert w[-1] < 1e-8
 
 
+@pytest.mark.parametrize(("weeks", "bps"), [(150, 1000.), (14, 9000.)])
+def test_cash_accounting_retains_relative_precision_as_wealth_falls(weeks, bps):
+    weights = np.eye(2)[np.arange(weeks) % 2]
+    result = account(weights, np.zeros_like(weights), bps)
+    rate = bps / 10_000
+    # Each dollar in an asset nets (1-rate) when sold; replacing it costs (1+rate).
+    expected = ((1-rate) / (1+rate)) ** weeks
+    assert result["path"][-1] == pytest.approx(expected, rel=1e-12, abs=0)
+    assert result["turnover"] == pytest.approx((2 * weeks + rate) / (1+rate))
+
+
 def test_resampling_and_multiplicity_math():
     assert holm([.04, .005, .2]) == pytest.approx([.08, .015, .2])
     x = block_mean(np.arange(40)-19.5, n_boot=299)
     assert x["mean"] == 0 and x["low"] < 0 < x["high"]
     assert x == block_mean(np.arange(40)-19.5, n_boot=299)
+
+
+def test_unknown_week_and_invalid_observation_are_distinct_in_inference():
+    x = np.full(25, np.nan)
+    x[0] = .02
+    with np.errstate(all="raise"):
+        assert block_mean(x, n_boot=100)["mean"] == .02
+    x[-1] = np.inf
+    with pytest.raises(ValueError, match="infinite"):
+        block_mean(x)
+    with pytest.raises(ValueError, match="positive integers"):
+        block_mean(x, block=0)
+    with pytest.raises(ValueError, match="probabilities"):
+        holm([-.1, .2])
+
+
+def test_bootstrap_resamples_calendar_time_across_a_gap_in_observations():
+    weeks = pd.date_range("2021-01-01", periods=40, freq="W-FRI")
+    outcomes = np.sin(np.arange(len(weeks)) / 8)
+    outcomes[13:23] = np.nan
+    frame = pd.DataFrame({"decision": weeks, "asset": ASSETS[0], "fold": "final", "horizon": 1,
+                          "actual": outcomes, "z20": -2., "high_vol": 0., **dict.fromkeys(MODELS, 0.)})
+    recorded = summarize(frame.dropna())["tests"]["signed_reversal"]
+    expected = block_mean(outcomes)
+    assert recorded["weeks"] == expected["weeks"]
+    assert (recorded["low"], recorded["high"]) == pytest.approx((expected["low"], expected["high"]))
+
+
+def test_feature_input_requires_dated_observations():
+    series = observations()
+    series = series[series.asset.eq(ASSETS[0])].copy()
+    series.loc[series.index[0], "date"] = pd.NaT
+    with pytest.raises(ValueError, match="date"):
+        point_features(series)
 
 def test_final_targets_and_transfer_asset_never_change_fitted_models():
     from qlab.mean_core import FEATURE_GROUPS, TRANSFER, fit_forecasts

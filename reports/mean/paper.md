@@ -78,7 +78,7 @@ Regime-model one-week out-of-sample R² versus a zero return, reported as percen
 | EUR | -3.87% | -0.91% | -1.40% | -1.16% | 0.23% |
 | GBP | -0.50% | -0.45% | -0.10% | -0.67% | 0.14% |
 
-In the prespecified EUR/GBP ratio, 134 of 260 eligible weeks had |60-day z| ≥ 1. The signed next-week ratio return was 6.01 bp (marginal block interval -6.37 to 17.51). This exploratory relative-price comparison supplies no cointegration test or dollar-neutral execution evidence.
+In the prespecified EUR/GBP ratio, 134 of 260 eligible weeks had |60-day z| ≥ 1. The signed next-week ratio return was 6.01 bp (marginal block interval -6.37 to 17.51). The outcome measures the euro's return in pounds, calculated as (1 + r_EUR)/(1 + r_GBP) − 1, where both currency returns are measured in USD. A USD investor taking equal opposing dollar positions would earn the difference between the two USD returns per dollar of each leg before costs. This exploratory comparison evaluates the cross-rate signal.
 
 ## Portfolio translation
 
@@ -96,7 +96,7 @@ Asset gains on the 50%-shrinkage portfolio at 2 bp per traded dollar, expressed 
 |---|---|---|---|---|---|---|
 | -2.288% | -0.931% | 0.204% | -3.199% | -4.780% | 1.336% | -12.330% |
 
-The mean largest allocation was 24.0%. Currency cash earns zero here, interest-rate differentials are omitted, and the H.10 noon buying rate is an indicative benchmark. The data cannot identify a traded spread or distinguish bid–ask bounce from temporary economic pressure. Scenario fees summarize hypothetical implementation costs. Depth, market impact, stochastic fills and executable capacity are unobserved.
+The mean largest allocation was 24.0%. The simulation sets portfolio weights on Friday and sizes units at the subsequent common fixing. This assumes simultaneous fills at indicative H.10 noon buying rates and exact target-weight rebalancing. USD cash earns zero, and foreign holdings accrue only spot price changes. The data cannot identify a traded spread or distinguish bid–ask bounce from temporary economic pressure. Scenario fees summarize hypothetical implementation costs. Depth, market impact, stochastic fills and executable capacity are unobserved.
 
 ## Reproduction and interpretation
 

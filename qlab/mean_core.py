@@ -27,7 +27,7 @@ FEATURE_GROUPS = {
 def point_features(history: pd.DataFrame) -> pd.DataFrame:
     """Each row's availability covers the entire history needed by its windows."""
     h = history.sort_values("date").reset_index(drop=True).copy()
-    if h.date.duplicated().any() or not np.isfinite(h.close).all() or (h.close <= 0).any():
+    if h.date.isna().any() or h.date.duplicated().any() or not np.isfinite(h.close).all() or (h.close <= 0).any():
         raise ValueError("need one finite positive rate per observation date")
     if h.available_at.isna().any() or (h.available_at < h.date).any():
         raise ValueError("invalid source availability")

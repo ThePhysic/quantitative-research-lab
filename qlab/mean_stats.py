@@ -12,13 +12,20 @@ MODELS = ("zero", "mean", *FEATURE_GROUPS)
 def block_mean(values, *, n_boot=1999, block=8, seed=541):
     """Calendar-week cluster averages, retaining no-exposure weeks as missing."""
     v = np.asarray(values, dtype=float)
+    if any(isinstance(x, bool) or not isinstance(x, (int, np.integer)) or x < 1 for x in (n_boot, block)):
+        raise ValueError("bootstrap draw count and block length must be positive integers")
+    if np.isinf(v).any():
+        raise ValueError("infinite week-cluster values are invalid")
     if v.ndim != 1 or len(v) < 2 * block or not np.isfinite(v).any():
         raise ValueError("insufficient week clusters for the registered inference")
     rng = np.random.default_rng(seed)
     starts = rng.integers(0, len(v), size=(n_boot, int(np.ceil(len(v) / block))))
     idx = (starts[:, :, None] + np.arange(block)) % len(v)
-    bootstrap = np.nanmean(v[idx.reshape(n_boot, -1)[:, :len(v)]], axis=1)
-    bootstrap = bootstrap[np.isfinite(bootstrap)]
+    samples = v[idx.reshape(n_boot, -1)[:, :len(v)]]
+    count = np.isfinite(samples).sum(axis=1)
+    if not (count > 0).any():
+        raise ValueError("no bootstrap draw contains an observed week")
+    bootstrap = np.nansum(samples, axis=1)[count > 0] / count[count > 0]
     mean = np.nanmean(v)
     p = (1 + np.sum(bootstrap - mean >= mean)) / (1 + len(bootstrap))
     return {"mean": mean, "low": np.quantile(bootstrap, .025), "high": np.quantile(bootstrap, .975),
@@ -26,7 +33,9 @@ def block_mean(values, *, n_boot=1999, block=8, seed=541):
 
 
 def holm(pvalues):
-    p = np.asarray(pvalues)
+    p = np.asarray(pvalues, dtype=float)
+    if p.ndim != 1 or not np.isfinite(p).all() or ((p < 0) | (p > 1)).any():
+        raise ValueError("Holm adjustment requires finite probabilities")
     order = np.argsort(p)
     corrected = np.empty_like(p, dtype=float)
     corrected[order] = np.minimum(1., np.maximum.accumulate((len(p)-np.arange(len(p))) * p[order]))
@@ -50,7 +59,8 @@ def summarize(pred):
                          "r2_vs_zero": 1 - np.mean((rows.regime - y)**2)/np.mean(y**2)})
     primary["signed_reversal"] = (-np.sign(primary.z20)*primary.actual).where(primary.z20.abs() >= 1)
     primary["mse_gain"] = (primary.actual-primary.linear20)**2 - (primary.actual-primary.regime)**2
-    tests = {t: block_mean(primary.groupby("decision")[t].mean()) for t in ("signed_reversal", "mse_gain")}
+    weekly = primary.groupby("decision")[["signed_reversal", "mse_gain"]].mean().asfreq("7D")
+    tests = {t: block_mean(weekly[t]) for t in weekly.columns}
     for t, adjusted in zip(tests.values(), holm([x["p"] for x in tests.values()])):
         t["holm_p"] = adjusted
     for flag, rows in primary.groupby("high_vol"):
@@ -75,7 +85,8 @@ def pair_study(daily, panel):
     obs["y"] = obs.exit1.map(rate) / obs.entry.map(rate) - 1
     obs = obs[(obs.decision >= "2021") & (obs.exit1 < "2026") & obs.z60.notna() & obs.y.notna()
                & ((obs.decision-obs.source_date) <= pd.Timedelta(days=21))]
-    signed = (-np.sign(obs.z60)*obs.y).where(obs.z60.abs() >= 1)
+    obs = obs.set_index("decision")
+    signed = (-np.sign(obs.z60)*obs.y).where(obs.z60.abs() >= 1).asfreq("7D")
     interval = block_mean(signed)
     return {"weeks": len(obs), "extreme_weeks": interval["weeks"],
             "reversal_bps": 1e4*interval["mean"], "low_bps": 1e4*interval["low"], "high_bps": 1e4*interval["high"]}

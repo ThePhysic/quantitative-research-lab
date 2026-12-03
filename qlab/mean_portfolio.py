@@ -44,22 +44,34 @@ def account(weights: np.ndarray, returns: np.ndarray, cost_bps: float) -> dict:
     path = []
     for w, ret in zip(weights, returns):
         equity = cash + positions.sum()
-        def budget(value):
-            return value + rate * np.abs(value * w - positions).sum() - equity
-        post = equity if rate == 0 or budget(equity) <= 0 else brentq(budget, 0, equity)
+        if not np.isfinite(equity) or equity <= 0:
+            raise ArithmeticError("portfolio wealth outside the finite positive range")
+        # Work in units of current equity so that solver precision is independent of wealth.
+        w = w / max(1., w.sum())
+        prior_weights = positions / equity
+        # Selling everything leaves cash plus the net liquidation value. Holding a
+        # target position avoids its sale cost; new purchases incur a fee as well.
+        liquidated = cash / equity + (1. - rate) * prior_weights.sum()
+        target_cash = max(0., 1. - w.sum())
+        def budget(fraction):
+            buys = np.maximum(fraction * w - prior_weights, 0.).sum()
+            return fraction * (target_cash + (1. - rate) * w.sum()) + 2 * rate * buys - liquidated
+        fraction = (1. if rate == 0 or budget(1.) <= 0 else
+                    brentq(budget, 0., 1., xtol=np.nextafter(0., 1.)))
+        post = fraction * equity
         value = post * w
         traded = np.abs(value - positions).sum()
         fees = rate * traded
-        cash = equity - value.sum() - fees
+        cash = post * target_cash
         gain = value * ret
-        positions = value + gain
+        positions = value * (1. + ret)
         contribution += gain
         turnover += traded / equity
         costs += fees
         path.append(cash + positions.sum())
     liquidation = positions.sum() * rate
     turnover += positions.sum() / path[-1]
-    path[-1] -= liquidation
+    path[-1] = cash + positions.sum() * (1. - rate)
     costs += liquidation
     if not np.isclose(1 + contribution.sum() - costs, path[-1], atol=2e-11, rtol=1e-11):
         raise ArithmeticError("asset and cost attribution do not reconcile")
