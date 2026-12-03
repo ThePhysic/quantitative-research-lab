@@ -1,6 +1,15 @@
 # Consuming the empirical risk exports
 
-Run `python -m qlab.risk` from the checkout after acquiring the frozen daily inputs and running `python -m qlab.risk_data` to acquire the eight SHA-256-pinned Bitstamp samples. Both commands accept a cache override (`--cache` for acquisition and `--quote-cache` for analysis). Historical quote files are local-only. The vendor permits own internal research and qualifying non-reconstructible aggregates under clauses 9.1–9.5. [Tardis terms](https://docs.tardis.dev/legal/terms-of-service) The CLI accepts `--config` and `--out`. Its default output contains the generated paper, figure, full score table and a self-describing JSON artifact with schema version 1.0.0. An optional `--quotes PATH` accepts alternate top-of-book rows in a CSV with columns `date, asset, bid, ask, bid_size`. Supply a separate output directory for alternate experiments.
+Run `python -m qlab.risk` from a checkout to reproduce the FX and liquidity study offline. The CLI verifies the bundled daily panel and the [eight-session liquidity summary](../data/snapshots/risk-btcusd-liquidity-v1.json). Each row aggregates an entire UTC day for one condition on Bitstamp BTC/USD. The [profile manifest](../configs/risk-profiles.json) pins these summaries. The snapshot contains event counts and distribution summaries. Tardis permits appropriately aggregated derived data under clauses 9.3 and 9.5. Raw files stay in local storage. The Bitstamp material is restricted to its permitted research use and is excluded from foundation-model training exports. [Tardis terms](https://docs.tardis.dev/legal/terms-of-service)
+
+To independently acquire all eight source archives and reconstruct the profile table and reports:
+
+```sh
+python -m qlab.risk_data --cache data/raw/risk --profiles-out artifacts/risk-profile-check.json
+python -m qlab.risk --quote-cache data/raw/risk --out artifacts/risk-from-raw
+```
+
+The first command verifies the source checksums and confirms the reconstructed summaries match the pinned profile digest. The second regenerates the paper, figure, score table, and version 1.0.0 P6 artifact. The CLI accepts `--config`, `--out`, and `--profiles` for a copy of the frozen summary. For a separate experiment, `--quotes PATH` accepts alternate top-of-book rows in a CSV with columns `date, asset, bid, ask, bid_size`. Supply a separate output directory when using different inputs.
 
 ## P6 interface
 

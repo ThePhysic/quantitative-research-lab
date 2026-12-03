@@ -1,0 +1,15 @@
+{
+  "dataset_id": "bitstamp-btcusd-date-condition-summaries-v1",
+  "sha256_lf_utf8": "9e8a8d5be104fc5db0311380fb111c062b1ec8f63f224a0ea49b1a32ba411d5f",
+  "file": "data/snapshots/risk-btcusd-liquidity-v1.json",
+  "sessions": 8,
+  "conditions": [
+    "all",
+    "shallow",
+    "quiet",
+    "active"
+  ],
+  "source_manifest": "configs/risk-quotes.json",
+  "derivation": "python -m qlab.risk_data --profiles-out artifacts/rederived-profiles.json",
+  "unit": "BTC displayed bid quantity; spread/crossing in basis points of midpoint"
+}

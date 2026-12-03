@@ -17,6 +17,8 @@ from .risk_liquidity import summarize_quotes
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "configs/risk-quotes.json"
 DEFAULT_CACHE = ROOT / "data/raw/risk"
+PROFILE_SNAPSHOT = ROOT / "data/snapshots/risk-btcusd-liquidity-v1.json"
+PROFILE_MANIFEST = ROOT / "configs/risk-profiles.json"
 
 
 def verify(path, record):
@@ -94,7 +96,38 @@ def canonical_profiles(cache=DEFAULT_CACHE):
     return pd.concat(frames, ignore_index=True), desc
 
 
+def serialize_profiles(profiles, description):
+    """Publish session-level aggregates only, in the original numeric precision."""
+    document = {"schema_version": 1, "description": description,
+                "columns": profiles.columns.tolist(), "rows": profiles.to_numpy().tolist()}
+    return (json.dumps(document, indent=2, allow_nan=False, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def validate_profile_payload(payload):
+    manifest = json.loads(PROFILE_MANIFEST.read_text(encoding="utf-8"))
+    if hashlib.sha256(payload).hexdigest() != manifest["sha256_lf_utf8"]:
+        raise ValueError("Aggregate liquidity profile SHA-256 mismatch")
+
+
+def load_profiles(path=PROFILE_SNAPSHOT):
+    # text mode normalizes platform-native Git checkout line endings before hashing
+    payload = Path(path).read_text(encoding="utf-8").encode("utf-8")
+    validate_profile_payload(payload)
+    doc = json.loads(payload)
+    if doc["schema_version"] != 1:
+        raise ValueError("Unknown profile snapshot schema")
+    return pd.DataFrame(doc["rows"], columns=doc["columns"]), doc["description"]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
-    fetch(parser.parse_args().cache)
+    parser.add_argument("--profiles-out", type=Path,
+                        help="Verify and save the independently rederived aggregate snapshot")
+    args = parser.parse_args()
+    fetch(args.cache)
+    if args.profiles_out is not None:
+        from .daily import atomic_write
+        payload = serialize_profiles(*canonical_profiles(args.cache))
+        validate_profile_payload(payload)
+        atomic_write(args.profiles_out, payload)

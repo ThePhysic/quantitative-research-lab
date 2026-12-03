@@ -140,3 +140,14 @@ def test_comparable_rolling_correlation_excludes_stress():
             correlations.append(np.corrcoef(window["first"], window["second"])[0, 1])
     assert entry["n_windows"] == len(correlations)
     assert entry["median"] == pytest.approx(np.median(correlations))
+
+def test_offline_profile_inputs_are_pinned_and_aggregated(tmp_path):
+    from qlab.risk_data import PROFILE_SNAPSHOT, load_profiles
+    profiles, _ = load_profiles()
+    assert (profiles.groupby("date").condition.nunique() == 4).all()
+    assert len(profiles) == 8 * 4
+    assert {"bid", "ask", "receipt_time"}.isdisjoint(profiles.columns)
+    changed = tmp_path / "profiles.json"
+    changed.write_bytes(PROFILE_SNAPSHOT.read_bytes().replace(b"bitstamp:", b"missing:"))
+    with pytest.raises(ValueError, match="SHA-256"):
+        load_profiles(changed)

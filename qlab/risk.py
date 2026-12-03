@@ -64,16 +64,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/risk.json")
     parser.add_argument("--out", type=Path, default=ROOT / "reports/risk")
-    from .risk_data import DEFAULT_CACHE, canonical_profiles
-    parser.add_argument("--quote-cache", type=Path, default=DEFAULT_CACHE)
-    parser.add_argument("--quotes", type=Path, help="Standardized CSV with date, asset, bid, ask, bid_size")
+    from .risk_data import PROFILE_SNAPSHOT, canonical_profiles, load_profiles
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--quote-cache", type=Path, help="Rederive liquidity profiles from verified raw files")
+    source.add_argument("--profiles", type=Path, default=PROFILE_SNAPSHOT, help="Frozen aggregate JSON snapshot")
+    source.add_argument("--quotes", type=Path, help="Standardized CSV with date, asset, bid, ask, bid_size")
     args = parser.parse_args()
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     if args.quotes:
         profiles = summarize_quotes(pd.read_csv(args.quotes))
         description = "User-supplied sample of displayed top-of-book quotes."
-    else:
+    elif args.quote_cache is not None:
         profiles, description = canonical_profiles(args.quote_cache)
+    else:
+        profiles, description = load_profiles(args.profiles)
     run(load_daily(), profiles, description, cfg, args.out)
 
 
