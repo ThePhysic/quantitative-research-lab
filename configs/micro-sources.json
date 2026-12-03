@@ -1,0 +1,620 @@
+{
+  "provider": "Tardis.dev",
+  "recorded_utc": "2026-12-03",
+  "timezone": "UTC receipt day",
+  "terms": "https://docs.tardis.dev/legal/terms-of-service",
+  "files": [
+    {
+      "date": "2023-01-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2023-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2023/01/01/BTCUSD.csv.gz",
+      "bytes": 1412319,
+      "sha256": "f28ffb1531254e0a21b2d9c282a3f4275b1511ec85a211173e51ca4c12a50129"
+    },
+    {
+      "date": "2023-01-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2023-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2023/01/01/BTCUSD.csv.gz",
+      "bytes": 179927,
+      "sha256": "57367880b5d613aa5b49c93668c97ca69e9bd6f71ae09a702445c7d0e605b103"
+    },
+    {
+      "date": "2023-04-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2023-04-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2023/04/01/BTCUSD.csv.gz",
+      "bytes": 2982734,
+      "sha256": "f29fa68809fcfb4daff853a617969292556c78dba19ab1e4ee612d47a5453b49"
+    },
+    {
+      "date": "2023-04-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2023-04-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2023/04/01/BTCUSD.csv.gz",
+      "bytes": 198794,
+      "sha256": "2b550f0116ade7755df990aac3c1c56f5e6541b7516a34c079edca520162a5c8"
+    },
+    {
+      "date": "2023-07-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2023-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2023/07/01/BTCUSD.csv.gz",
+      "bytes": 3687487,
+      "sha256": "f1049bae266875d8ad8b9f9d4f16189f725502d972c6b2ceed2f960592e4c451"
+    },
+    {
+      "date": "2023-07-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2023-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2023/07/01/BTCUSD.csv.gz",
+      "bytes": 150964,
+      "sha256": "e4cbc5c2025584170fc89f6b6402edf3fef89b837bec817e0c00c3b66fbe2776"
+    },
+    {
+      "date": "2023-10-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2023-10-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2023/10/01/BTCUSD.csv.gz",
+      "bytes": 2302837,
+      "sha256": "41201ac4d834bb92f57269a58a4798b35fc79ff90e5d09fa53704f37c0b45b1e"
+    },
+    {
+      "date": "2023-10-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2023-10-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2023/10/01/BTCUSD.csv.gz",
+      "bytes": 206477,
+      "sha256": "39c342aebefc4d77d0adc09be64773d6a1d35fc85ca61a5ac3035a7c2ad36a12"
+    },
+    {
+      "date": "2024-01-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2024-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/01/01/BTCUSD.csv.gz",
+      "bytes": 3535343,
+      "sha256": "79cf2c7aed1923384aca5d009a8e3502584236d4f2baace70e67fbf77b960a6b"
+    },
+    {
+      "date": "2024-01-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2024-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2024/01/01/BTCUSD.csv.gz",
+      "bytes": 160593,
+      "sha256": "e21d6ef2f18408617447c0156560b970881873d282ee813a394d98c250126856"
+    },
+    {
+      "date": "2024-03-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2024-03-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/03/01/BTCUSD.csv.gz",
+      "bytes": 8105350,
+      "sha256": "094880ab9b6195761f54f074376bc4a5d5fdcc9cbc9382e86b29a9697c8ad2cf"
+    },
+    {
+      "date": "2024-03-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2024-03-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2024/03/01/BTCUSD.csv.gz",
+      "bytes": 483693,
+      "sha256": "a373f270552838a57350c618cf339a7dcae11adf845a9f6fa5ea97691eb4dc74"
+    },
+    {
+      "date": "2024-05-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2024-05-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/05/01/BTCUSD.csv.gz",
+      "bytes": 9256742,
+      "sha256": "32ebde36f9d0750e942d4ffd620caeccce207bb60ce9de51d1c049b209b906b6"
+    },
+    {
+      "date": "2024-05-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2024-05-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2024/05/01/BTCUSD.csv.gz",
+      "bytes": 575829,
+      "sha256": "5fd7d382be33d3bea27f4d1278edfbca9aa2080a6c436290f23aa82a9e864f04"
+    },
+    {
+      "date": "2024-07-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2024-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/07/01/BTCUSD.csv.gz",
+      "bytes": 6505677,
+      "sha256": "a1e524976191aa0c814b0ed4f61f2904b8728f96ab5fe2c9c35a4a8a32ace278"
+    },
+    {
+      "date": "2024-07-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2024-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2024/07/01/BTCUSD.csv.gz",
+      "bytes": 251630,
+      "sha256": "8d4b106990dd57da1e1f121934075133eb080f630cb39e11e65a7743a11af127"
+    },
+    {
+      "date": "2024-09-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2024-09-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/09/01/BTCUSD.csv.gz",
+      "bytes": 6608821,
+      "sha256": "052b083bb748356ea7c787fd8d881d1e7e21d7052f889ff69ab2fe50e681acee"
+    },
+    {
+      "date": "2024-09-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2024-09-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2024/09/01/BTCUSD.csv.gz",
+      "bytes": 422189,
+      "sha256": "124a5cb9faa4ac24c169eba467947e1e67561a683f64c869eaa39df69784d330"
+    },
+    {
+      "date": "2024-11-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2024-11-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/11/01/BTCUSD.csv.gz",
+      "bytes": 7311814,
+      "sha256": "8bfcc68eb60f627d31350932e97667d0e504697e9d062e5d142236a8e5a9ccbf"
+    },
+    {
+      "date": "2024-11-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2024-11-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2024/11/01/BTCUSD.csv.gz",
+      "bytes": 636977,
+      "sha256": "367a872bad780e17f203edf02a4f898d163678a033d6584fd2411385b287a25d"
+    },
+    {
+      "date": "2025-01-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/01/01/BTCUSD.csv.gz",
+      "bytes": 5782215,
+      "sha256": "62c0a1f289f1a2c5fb72804c732193c8ceaca17586c5852b2b2fd614cd076232"
+    },
+    {
+      "date": "2025-01-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/01/01/BTCUSD.csv.gz",
+      "bytes": 129457,
+      "sha256": "8d523f51cdaa86f1b6949ddce907643ed93f0eaebe823b43256a10bb6c4d4efb"
+    },
+    {
+      "date": "2025-01-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-01-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/01/01/ETHUSD.csv.gz",
+      "bytes": 6617504,
+      "sha256": "6ea4bbd064ed208e1b9a3254ea3ef45fadcb9ea8471b6852e8341e99666f0e3a"
+    },
+    {
+      "date": "2025-01-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-01-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/01/01/ETHUSD.csv.gz",
+      "bytes": 55609,
+      "sha256": "de4893e9c1cf02142cdcae8c6e2b602a40c38d9c88955361679f31d819bf76b0"
+    },
+    {
+      "date": "2025-02-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-02-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/02/01/BTCUSD.csv.gz",
+      "bytes": 5319162,
+      "sha256": "553685d2d4a4e3ade10533f485a48138d4cb98d698d6a089d2b6d744b07cc68b"
+    },
+    {
+      "date": "2025-02-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-02-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/02/01/BTCUSD.csv.gz",
+      "bytes": 768007,
+      "sha256": "f7ca3755e4fde27f982f79af9d38c8255bdc79b8559d48a0a1c06ece128ad1d7"
+    },
+    {
+      "date": "2025-02-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-02-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/02/01/ETHUSD.csv.gz",
+      "bytes": 8860953,
+      "sha256": "e9d00e4326d30a30ed81655a6780327dac28fc6183b6a1ff79a622acfbe8eb79"
+    },
+    {
+      "date": "2025-02-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-02-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/02/01/ETHUSD.csv.gz",
+      "bytes": 134025,
+      "sha256": "162ba3df8d0cb13064cac09262e357d1e499e7f743627e6b1ecedc23571bb646"
+    },
+    {
+      "date": "2025-03-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-03-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/03/01/BTCUSD.csv.gz",
+      "bytes": 7656276,
+      "sha256": "b0a4c820a3d8d1e862a268c341c9f66924205cd983f4114bc9c51e4e62ec7af1"
+    },
+    {
+      "date": "2025-03-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-03-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/03/01/BTCUSD.csv.gz",
+      "bytes": 605344,
+      "sha256": "f112388b2f2e862a838bbf9e258cfe8038ce47d269705572bf39095f8d05ab1c"
+    },
+    {
+      "date": "2025-03-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-03-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/03/01/ETHUSD.csv.gz",
+      "bytes": 11528087,
+      "sha256": "353a6a87153ff4e1f3bb2d12ed46b05cc451477b77b2090ede8a119b4aaa16c4"
+    },
+    {
+      "date": "2025-03-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-03-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/03/01/ETHUSD.csv.gz",
+      "bytes": 557470,
+      "sha256": "9878ef05a0c858856294018a89fd696cf103e6c1e15712c36451cc56fab094d8"
+    },
+    {
+      "date": "2025-04-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-04-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/04/01/BTCUSD.csv.gz",
+      "bytes": 7788584,
+      "sha256": "65507cfb1249c71c1ed4e7b9e9b7676f17eb7715fc7238225658d5afb9ae1f98"
+    },
+    {
+      "date": "2025-04-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-04-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/04/01/BTCUSD.csv.gz",
+      "bytes": 509350,
+      "sha256": "55b2509b49a994dbf27cb4ab45bb062b9d111b55b67644d83fe518e28c7afa0a"
+    },
+    {
+      "date": "2025-04-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-04-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/04/01/ETHUSD.csv.gz",
+      "bytes": 9961261,
+      "sha256": "49ec74608c8e07094fc61b693c7008493b9709d72c553c3bbd7f11d75369c215"
+    },
+    {
+      "date": "2025-04-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-04-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/04/01/ETHUSD.csv.gz",
+      "bytes": 268742,
+      "sha256": "f0f71eec899d31ed55fa6452f89fb6c512cae05750be6967d66a9a29d723ac4a"
+    },
+    {
+      "date": "2025-05-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-05-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/05/01/BTCUSD.csv.gz",
+      "bytes": 5649290,
+      "sha256": "02720388e089f36bd9faac71f999199e5ac24b21431a98cee3555dc166a012fe"
+    },
+    {
+      "date": "2025-05-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-05-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/05/01/BTCUSD.csv.gz",
+      "bytes": 593641,
+      "sha256": "0da4dd48348c36bb0800791635a894d998e27c9b652082c14dcfddda4cc5d78f"
+    },
+    {
+      "date": "2025-05-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-05-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/05/01/ETHUSD.csv.gz",
+      "bytes": 8590251,
+      "sha256": "8f3622199524f8077acc27c8b61147fcc95c6e9d0a35a575c4bcebeeb85511bd"
+    },
+    {
+      "date": "2025-05-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-05-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/05/01/ETHUSD.csv.gz",
+      "bytes": 189836,
+      "sha256": "87c98654055f88fbf7802e8e3a101f4aef3fd08e029b109833cfc35b60034bfb"
+    },
+    {
+      "date": "2025-06-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-06-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/06/01/BTCUSD.csv.gz",
+      "bytes": 6127150,
+      "sha256": "9b595c88bfd8b6fbd62e6af81786b3fbf21c3c904e80ab7d656c8bc63b917de1"
+    },
+    {
+      "date": "2025-06-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-06-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/06/01/BTCUSD.csv.gz",
+      "bytes": 285562,
+      "sha256": "0c5294c93d547bed43ca4d39b24d5477c1fd8aac8a30094bb893fdef2ebc8ef5"
+    },
+    {
+      "date": "2025-06-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-06-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/06/01/ETHUSD.csv.gz",
+      "bytes": 8781944,
+      "sha256": "bf9b83c9e28b4ef0989879b3fda2a84d9a40222cca8a6be5065b21aeae8de3e7"
+    },
+    {
+      "date": "2025-06-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-06-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/06/01/ETHUSD.csv.gz",
+      "bytes": 128957,
+      "sha256": "d63eda910f557525073833b179bd75407c5dabc7cbbfe67dc6a6de7ad6fdb324"
+    },
+    {
+      "date": "2025-07-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/07/01/BTCUSD.csv.gz",
+      "bytes": 6185224,
+      "sha256": "f041695b79e40b9fd75c64b46943cf78c5078b01e38439032342bcf47374d8ab"
+    },
+    {
+      "date": "2025-07-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/07/01/BTCUSD.csv.gz",
+      "bytes": 509314,
+      "sha256": "269920ad5d95fcd6f4e384d25d66cb18608d9c463264a3bb0491b9c7cbcfab15"
+    },
+    {
+      "date": "2025-07-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-07-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/07/01/ETHUSD.csv.gz",
+      "bytes": 8422161,
+      "sha256": "e10c77ced62b32bf0d413bed19a5aabc2071618f857ac6650a839fd0e746504b"
+    },
+    {
+      "date": "2025-07-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-07-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/07/01/ETHUSD.csv.gz",
+      "bytes": 242594,
+      "sha256": "016acec6463d3f300840226caaa4fbed3dbb0598e8568e1f436ae6b044563038"
+    },
+    {
+      "date": "2025-08-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-08-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/08/01/BTCUSD.csv.gz",
+      "bytes": 9348514,
+      "sha256": "d1d8421dde50ad082c1e92101dfe6d100e8eee4ccfd78a2a15e90fdb6544a3ab"
+    },
+    {
+      "date": "2025-08-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-08-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/08/01/BTCUSD.csv.gz",
+      "bytes": 1071338,
+      "sha256": "4efecd57036c8d27834fbd915494ede5dfa7392fdd9aadb2bf25ae4f9ec41beb"
+    },
+    {
+      "date": "2025-08-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-08-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/08/01/ETHUSD.csv.gz",
+      "bytes": 11355632,
+      "sha256": "0e54b876a794609ebdb79c91910b0fc3b37f54ced874ce80df3b3d1a3a2dd024"
+    },
+    {
+      "date": "2025-08-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-08-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/08/01/ETHUSD.csv.gz",
+      "bytes": 463505,
+      "sha256": "43032b6d6bf8dbbe76234c3ae3c18036c1c377bb95914a3431dfe11ec6347b1f"
+    },
+    {
+      "date": "2025-09-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-09-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/09/01/BTCUSD.csv.gz",
+      "bytes": 8926577,
+      "sha256": "5c1f825f5f3d7b404e9a6334b634888ba109c6c7d82bd91b5b9f5b274b41d66c"
+    },
+    {
+      "date": "2025-09-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-09-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/09/01/BTCUSD.csv.gz",
+      "bytes": 579087,
+      "sha256": "06c2cbba6d58b32db6bf98b084b0ffee99757eba753e1c73b40e1fdf34bb3f24"
+    },
+    {
+      "date": "2025-09-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-09-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/09/01/ETHUSD.csv.gz",
+      "bytes": 11521725,
+      "sha256": "7cf937dc8a1e50500b32300cb7b87405ded0f5a13d45fd4132081119d7032ce6"
+    },
+    {
+      "date": "2025-09-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-09-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/09/01/ETHUSD.csv.gz",
+      "bytes": 317627,
+      "sha256": "7e46e0f76e59e806a2c031ed7d1a8075aa5b2ff2349a8d19be35392dcd720c4a"
+    },
+    {
+      "date": "2025-10-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-10-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/10/01/BTCUSD.csv.gz",
+      "bytes": 7866270,
+      "sha256": "bd9eaeaf60d23bbac99358b361b5ffddc0c3853ab09179c78029e0a41402c22a"
+    },
+    {
+      "date": "2025-10-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-10-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/10/01/BTCUSD.csv.gz",
+      "bytes": 739529,
+      "sha256": "5cfd40d344afc42a87a82defcd5367e9a1da181d7e4239f5cfdd7c50aa96a9ac"
+    },
+    {
+      "date": "2025-10-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-10-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/10/01/ETHUSD.csv.gz",
+      "bytes": 8364463,
+      "sha256": "cb0c34a72fc273a5749f87cc1a08d6bed8db77db47eabdb27d0f902aeabd79c4"
+    },
+    {
+      "date": "2025-10-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-10-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/10/01/ETHUSD.csv.gz",
+      "bytes": 635185,
+      "sha256": "fab087f80264e2e427f77e8e8b98df7aa5ff8e42f2baafd2f527733dd07a1614"
+    },
+    {
+      "date": "2025-11-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-11-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/11/01/BTCUSD.csv.gz",
+      "bytes": 5867070,
+      "sha256": "78b540782280e3b0f9e7bcaac82e1def83f88f86599208c4430247d1b8f33ca7"
+    },
+    {
+      "date": "2025-11-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-11-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/11/01/BTCUSD.csv.gz",
+      "bytes": 354056,
+      "sha256": "aeeb783875f08b59880788c6afce482af2a11a6a044d9b6514c8733b02de3dab"
+    },
+    {
+      "date": "2025-11-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-11-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/11/01/ETHUSD.csv.gz",
+      "bytes": 5486435,
+      "sha256": "0bb19b9d0a46253c0e0051b69ef9ae4b2ccd1ab4793f099523760d828d0e87cb"
+    },
+    {
+      "date": "2025-11-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-11-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/11/01/ETHUSD.csv.gz",
+      "bytes": 271711,
+      "sha256": "189f1575863126097ad414b41ce667a3877a11c9544f01535bde468bbc748436"
+    },
+    {
+      "date": "2025-12-01",
+      "asset": "BTCUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-12-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/12/01/BTCUSD.csv.gz",
+      "bytes": 9666894,
+      "sha256": "5b5928a51cce27e47e1c4c21b2d7d80c5d9ff5a8aa82f893736308d10cd706ca"
+    },
+    {
+      "date": "2025-12-01",
+      "asset": "BTCUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-12-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/12/01/BTCUSD.csv.gz",
+      "bytes": 1635272,
+      "sha256": "424f17edbcc6d113f4ad17412c44ce26b6c6a80019e313e8e38906ce5a41f05a"
+    },
+    {
+      "date": "2025-12-01",
+      "asset": "ETHUSD",
+      "kind": "book_snapshot_5",
+      "name": "bitstamp_book_snapshot_5_2025-12-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2025/12/01/ETHUSD.csv.gz",
+      "bytes": 9743820,
+      "sha256": "96bbce646a5b95055580d23b4f72926c25800024f5411644fec259f9950bc615"
+    },
+    {
+      "date": "2025-12-01",
+      "asset": "ETHUSD",
+      "kind": "trades",
+      "name": "bitstamp_trades_2025-12-01_ETHUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/trades/2025/12/01/ETHUSD.csv.gz",
+      "bytes": 1272741,
+      "sha256": "431183e2bc236407e5156fa8a3f0c3a19ba7d61f04b5f3394cff6822d8b1a5e7"
+    }
+  ]
+}
