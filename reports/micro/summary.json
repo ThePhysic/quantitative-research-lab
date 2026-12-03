@@ -1,0 +1,26 @@
+{
+  "protocol_sha256": "527f45892c483c7c84b3d0c1b392bb5702a02240f1d27b4b6e8bb103470f4b63",
+  "manifest_sha256": "d9f5842efa12fb05d193caa4e5e1648937bb985bce0ca5da5c6bc780fdc6dca5",
+  "comparisons": {
+    "BTCUSD": {
+      "effect": 0.032010964775772185,
+      "ci": [
+        0.0017362510038342709,
+        0.0653509991761645
+      ],
+      "sign_flip_p": 0.08642578125,
+      "positive_dates": 8,
+      "dates": 12
+    },
+    "ETHUSD": {
+      "effect": 0.02723414138411358,
+      "ci": [
+        -0.005469413645231496,
+        0.06712000144688497
+      ],
+      "sign_flip_p": 0.21923828125,
+      "positive_dates": 6,
+      "dates": 12
+    }
+  }
+}

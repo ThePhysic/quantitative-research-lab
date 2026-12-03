@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from qlab.micro import comparison, splits
+from qlab.micro import splits
 from qlab.micro_data import protocol, specifications
 from qlab.micro_features import features, FULL, SECOND
-from qlab.micro_models import fitted_models, metrics, replay
+from qlab.micro_models import metrics, replay
 
 
 def fixture():
@@ -73,3 +73,32 @@ def test_multiclass_brier_includes_flat_examples():
     out = metrics([1,2], np.array([[0,1,0],[.2,.3,.5]]))
     assert out["brier"] == pytest.approx((.04+.09+.25)/2)
     assert out["up_probability"] == .25
+
+def test_snapshot_invariants_and_gap_segmentation(tmp_path):
+    from qlab.micro_features import load_session
+    start = pd.Timestamp("2024-01-01",tz="UTC").value // 1000
+    seconds = list(range(35)) + list(range(70,101))
+    rows = []
+    for sec in seconds:
+        row = dict(symbol="BTCUSD",exchange="bitstamp",local_timestamp=start+sec*SECOND)
+        for k in range(5):
+            row[f"bids[{k}].price"] = 100.0-k
+            row[f"asks[{k}].price"] = 101.0+k
+            row[f"bids[{k}].amount"] = row[f"asks[{k}].amount"] = 1.0
+        if sec == 17:
+            row["asks[0].price"] = 99.0  # Crossed touch invalidates state and begins a boundary.
+        rows.append(row)
+    rows.insert(1, rows[0].copy())
+    qfile, tfile = tmp_path/"books.csv",tmp_path/"trades.csv"
+    pd.DataFrame(rows).to_csv(qfile,index=False)
+    pd.DataFrame([dict(symbol="BTCUSD",exchange="bitstamp",local_timestamp=start+SECOND,
+                       id=10,side="buy",price=100.5,amount=2)]*2).to_csv(tfile,index=False)
+    cfg = dict(protocol(),hours=[0])
+    obs, books, quality = load_session(dict(book_snapshot_5=qfile,trades=tfile),"2024-01-01","BTCUSD",cfg)
+    assert quality["invalid_states"] == quality["duplicate_trades"] == quality["tied_receipts"] == 1
+    assert len(books) == 3
+    for key,part in obs.groupby("segment"):
+        assert (part.t >= books[key][0,0]+10*SECOND).all()
+        end = books[key][-1,0]
+        clock = part.loc[part["mode"]=="clock"]
+        assert clock.loc[clock.t+20*SECOND>end,"y20"].isna().all()

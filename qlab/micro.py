@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from itertools import product
 import json
 from pathlib import Path
@@ -10,7 +11,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from .micro_data import MANIFEST, PROTOCOL, RAW, ROOT, acquire, hashfile, protocol, verified_files
+from .micro_data import MANIFEST, PROTOCOL, RAW, ROOT, acquire, protocol, verified_files
 from .micro_features import load_session
 from .micro_models import SCENARIOS, fitted_models, metrics, replay
 
@@ -97,17 +98,22 @@ def run(raw=RAW, output=OUTPUT):
     trades = pd.DataFrame(trading).groupby(["asset","date","scenario"],as_index=False).sum(numeric_only=True)
     quality = pd.DataFrame(coverage)
     regimes = pd.DataFrame(strata)
-    summary = dict(protocol_sha256=hashfile(PROTOCOL), manifest_sha256=hashfile(MANIFEST),
-                   comparisons={a:comparison(results,a,cfg) for a in cfg["test_assets"]})
+    summary = {}
     # Canonical protocol hashes ignore checkout line endings.
-    import hashlib
     for name, path in (("protocol_sha256",PROTOCOL),("manifest_sha256",MANIFEST)):
         summary[name] = hashlib.sha256(path.read_text(encoding="utf8").encode()).hexdigest()
+    summary["comparisons"] = {a:comparison(results,a,cfg) for a in cfg["test_assets"]}
     for filename, frame in [("trials",results),("execution",trades),("coverage",quality),("strata",regimes)]:
         frame.to_csv(output / f"{filename}.csv", index=False,float_format="%.10g",lineterminator="\n")
     (output/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
+    render(output)
+
+
+def render(output):
     from .micro_paper import paper
-    paper(output,results,trades,quality,regimes,summary)
+    frames = [pd.read_csv(output / f"{name}.csv") for name in ("trials","execution","coverage","strata")]
+    summary = json.loads((output / "summary.json").read_text(encoding="utf8"))
+    paper(output,*frames,summary)
 
 
 def main():
@@ -118,9 +124,13 @@ def main():
     research = sub.add_parser("run")
     research.add_argument("--raw",type=Path,default=RAW)
     research.add_argument("--output",type=Path,default=OUTPUT)
+    report = sub.add_parser("report",help="Render the paper from saved aggregate results")
+    report.add_argument("--output",type=Path,default=OUTPUT)
     args = parser.parse_args()
     if args.command == "fetch":
         acquire(raw=args.raw)
+    elif args.command == "report":
+        render(args.output)
     else:
         run(args.raw,args.output)
 

@@ -49,14 +49,13 @@ def paper(output, results, trades, quality, regimes, summary):
     fig.savefig(output/"brier.png",dpi=150,metadata={"Software":"Quantitative Research Lab"})
     plt.close(fig)
     baseline = agg[agg.scenario == "one_bp"].set_index("asset")
-    sign = lambda n: "positive" if n > 0 else "negative" if n < 0 else "zero"
     note = ("Both instruments had negative net marked P&L." if (baseline.pnl_usd < 0).all() else
             "Outcomes differ by instrument; the table shows each realized scenario.")
     text = f"""# Predictive information in Bitstamp order book dynamics
 
 ## Abstract
 
-Does recent order book and trade information improve a forecast that already observes the spread and recent midpoint return? We fit models on seven BTC/USD development dates, walk forward across three further dates, then freeze the model for twelve first-of-month dates in 2025. The full logistic model had {label} five-second multiclass Brier loss on BTC/USD, with a date-mean reduction of **{primary['effect']:.5f}** (95% paired date-bootstrap interval [{primary['ci'][0]:.5f}, {primary['ci'][1]:.5f}]). {inference} The same fitted model produced a reduction of **{transfer['effect']:.5f}** on previously unseen ETH/USD. A long-only replay crossing the observed spread at one basis point per side earned {baseline.loc['BTCUSD','net_bp']:.2f} bp per dollar bought for BTC/USD and {baseline.loc['ETHUSD','net_bp']:.2f} bp for ETH/USD. {note}
+Does recent order book and trade information improve a forecast that already observes the spread and recent midpoint return? We fit models on seven BTC/USD development dates, walk forward across three further dates, then freeze the model for twelve first-of-month dates in 2025. The full logistic model had {label} five-second multiclass Brier loss on BTC/USD, with a date-mean reduction of **{primary['effect']:.5f}** (95% paired date-bootstrap interval [{primary['ci'][0]:.5f}, {primary['ci'][1]:.5f}]). {inference} The two-sided sign-flip test gave p={primary['sign_flip_p']:.3f}, leaving the inference sensitive to how uncertainty is estimated. The same fitted model produced a reduction of **{transfer['effect']:.5f}** on previously unseen ETH/USD (interval [{transfer['ci'][0]:.5f}, {transfer['ci'][1]:.5f}]). A long-only replay crossing the observed spread at one basis point per side earned {baseline.loc['BTCUSD','net_bp']:.2f} bp per dollar bought for BTC/USD and {baseline.loc['ETHUSD','net_bp']:.2f} bp for ETH/USD. {note}
 
 ## Question and prior work
 
@@ -72,7 +71,7 @@ All first days of January, April, July and October 2023 and January, March and M
 
 ¹ Unique trade IDs after deduplication. ² Counts from the full daily files, after resolving ties. Coverage records separately list duplicate trades and unknown sides.
 
-At a decision time \(t\), the midpoint is \((a+b)/2\), and the relative spread is \(10^4(a-b)/m\) bp. The baseline sees this spread and the trailing ten-second log midpoint return in bp. The book family adds top-level and five-level size imbalances \((B-A)/(B+A)\), the quantity-weighted microprice displacement in bp (half the relative spread times top imbalance), and log one plus five-level USD depth. The flow family includes log one plus trailing ten-second USD trade notional and signed taker notional divided by total notional. Unknown aggressors contribute zero signed notional; an empty window has flow zero. Equal-time trades are excluded to avoid ambiguous cross-feed ordering. The three outcome classes are down, unchanged and up. Clock targets compare the latest valid midpoint as of the decision with that as of the horizon. Event targets advance distinct quote receipt timestamps. Every feature has a complete trailing window; every scored label stays within one segment.
+At a decision time $t$, the midpoint is $(a+b)/2$, and the relative spread is $10^4(a-b)/m$ bp. The baseline sees this spread and the trailing ten-second log midpoint return in bp. The book family adds top-level and five-level size imbalances $(B-A)/(B+A)$, the quantity-weighted microprice displacement in bp (half the relative spread times top imbalance), and log one plus five-level USD depth. The flow family includes log one plus trailing ten-second USD trade notional and signed taker notional divided by total notional. Unknown aggressors contribute zero signed notional; an empty window has flow zero. Equal-time trades are excluded to avoid ambiguous cross-feed ordering. The three outcome classes are down, unchanged and up. Clock targets compare the latest valid midpoint as of the decision with that as of the horizon. Event targets advance distinct quote receipt timestamps. Every feature has a complete trailing window; every scored label stays within one segment.
 
 Logistic regressions use training-only standardization, L2 regularization (C=1) and at most 300 iterations. The histogram gradient booster uses 60 iterations, learning rate 0.08, 15 leaves and at least 50 training observations per leaf. Baselines assign the training prior, predict no change, or assign directional probabilities from signed microprice displacement (top imbalance outside ±0.30). No model or threshold selection uses the final dates. Entire training, validation and test dates are disjoint, eliminating overlapping label intervals across folds. Overlapping examples remain dependent within dates.
 
@@ -90,13 +89,15 @@ The primary statistic averages the baseline's Brier loss minus full logistic los
 
 {table(means.reset_index(),["Asset","Model","Brier","Balanced accuracy","Mean P(up)","Observed up rate"])}
 
+BTC's five-second Brier reduction from adding flow to history and spread was {means.loc[('BTCUSD','linear_history_spread'),'brier'] - means.loc[('BTCUSD','linear_history_flow'),'brier']:.4f}; adding only book features gave {means.loc[('BTCUSD','linear_history_spread'),'brier'] - means.loc[('BTCUSD','linear_history_book'),'brier']:.4f}. The relative contributions reversed on ETH. The BTC-trained full linear model on ETH still had higher loss than the unconditional BTC training prior. These comparisons qualify the apparent transfer gain over the selected baseline.
+
 Each date receives equal weight. Balanced accuracy averages recalls of classes observed on the date. The up probabilities and outcomes show aggregate marginal calibration, which does not establish conditional calibration. The no-change baseline makes hard predictions. Its clipped log losses and all date-level results are in the trial registry. The model pairs isolate the incremental value of book and executed-flow families conditional on history and spread. These observational comparisons do not identify a causal supply or demand shock.
 
 **Horizon and sampling sensitivity**
 
 {table(grid,["Asset","Clock","Horizon"]+list(grid.columns[3:]))}
 
-Clock decisions are every five seconds aligned to UTC; event decisions are every fifth distinct snapshot within each segment. Horizons are seconds or quote updates accordingly. A fixed event horizon can elapse faster in a busy market.
+Clock decisions are every five seconds aligned to UTC; event decisions are every fifth distinct snapshot within each segment. Horizons are seconds or quote updates accordingly. A fixed event horizon can elapse faster in a busy market. Boosting scored better than the full linear model for both instruments at both clock horizons, yet scored worse for both at twenty quote updates. The observed advantage of nonlinear modeling depended on how the target was defined.
 
 **Spread conditioning**
 
@@ -108,7 +109,7 @@ The fixed BTC-trained logistic model opens one long spot position at a time when
 
 {table(agg[["asset","scenario","entries","depth_limited_entries","terminal_positions","fees_usd","pnl_usd","net_bp"]],["Asset","Scenario","Entries","Partial entries","Open marks","Fees ($)","Marked net ($)","Net bp / bought"],2)}
 
-The touch control uses no fee, nominal $1,000 and zero extra delay. The one- and five-bp scenarios vary fees only. The 250 ms and one-second variants use one bp per side, the $100,000 variant uses 250 ms and one bp, and extra slippage uses the $1,000, 250 ms case. A financing, inventory and queue-level execution model would need participant-specific data. Asset models and event-level records are retained locally only. This study's trading outcome is hypothetical.
+The touch control uses no fee, nominal $1,000 and zero extra delay. The one- and five-bp scenarios vary fees only. The 250 ms and one-second variants use one bp per side, the $100,000 variant uses 250 ms and one bp, and extra slippage uses the $1,000, 250 ms case. Even the zero-fee scenario lost money for both instruments. At the larger size almost every requested entry was depth-limited. These outcomes give no sampled evidence of an implementable edge under the registered decision rule. A financing, inventory and queue-level execution model would need participant-specific data. Fitted models remain in process memory; raw market files remain local. This study's trading outcome is hypothetical.
 
 ## Reproduction
 
