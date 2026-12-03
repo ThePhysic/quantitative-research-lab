@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from qlab import p1_adapter
-from qlab.benchmark import direct, rolling
+from qlab.benchmark import benchmark, direct, rolling
 from qlab.tasks import _design, causal_features, grade, observe, prepare, research_report, solve, verify_report
 
 
@@ -23,9 +23,10 @@ def panel(phi, seed, n=2200):
 def test_known_signal_null_and_future_mutation(tmp_path):
     out = []
     for phi in [0.75, 1.0]:
+        target = tmp_path / str(phi)
         f = panel(phi, 1609)
         cut = f.date.iloc[1450].strftime("%Y-%m-%d")
-        public, hidden = prepare(f, tmp_path/"candidate", tmp_path/"evaluator", cut, "TEST")
+        public, hidden = prepare(f, target/"candidate", target/"evaluator", cut, "TEST")
         ref = solve(public)
         result = grade(public, hidden, ref)
         assert result["methodology_pass"]
@@ -36,7 +37,7 @@ def test_known_signal_null_and_future_mutation(tmp_path):
         out.append(result["out_of_sample"]["baseline_minus_model_mse"])
         mutated = f.copy()
         mutated.loc[mutated.date >= cut, "close"] *= 1.5
-        public2, _ = prepare(mutated, tmp_path/"candidate2", tmp_path/"evaluator2", cut, "TEST")
+        public2, _ = prepare(mutated, target/"candidate2", target/"evaluator2", cut, "TEST")
         assert public2 == public and solve(public2) == ref
         bad = deepcopy(ref)
         bad["last_feature"] += 1.0
@@ -101,3 +102,46 @@ def test_p1_reference_and_incorrect_research_trajectories(split):
         other.step((first + 1) % 3)
         other.step(other.reference())
         assert other.verify()["violations"] == ["causal_feature"]
+
+
+def test_late_fixing_delays_the_contiguous_history_and_isolates_packets(tmp_path):
+    frame = panel(.8, 32, 350)
+    frame.loc[200, "available_at"] = frame.available_at.iloc[231]
+    cut = str(frame.date.iloc[216].date())
+    public, private = tmp_path/"candidate", tmp_path/"evaluator"
+    packet, key = prepare(frame, public, private, cut, "TEST")
+    assert len(packet["training"]) == 200
+    assert [r["available_at"] for r in key["full"][200:232]] == [frame.available_at.iloc[231].isoformat()] * 32
+    response = observe(packet, {"as_of": packet["training"][-1]["available_at"], "limit": 1})
+    response["records"][0]["close"] = 0
+    assert packet["training"][-1]["close"] > 0
+    assert prepare(frame, public, private, cut, "TEST") == (packet, key)
+    changed = frame.copy()
+    changed.loc[210, "close"] *= 2
+    assert prepare(changed, tmp_path/"new", tmp_path/"key2", cut, "TEST")[0] == packet
+    with pytest.raises(ValueError, match="different key"):
+        prepare(changed, public, private, cut, "TEST")
+    with pytest.raises(ValueError, match="candidate directory"):
+        prepare(frame, private, public, cut, "TEST")
+    assert sorted(p.name for p in public.iterdir()) == ["task.json"]
+
+
+def test_optimized_variance_survives_transition_to_nearly_constant_prices():
+    rng = np.random.default_rng(202)
+    history = np.exp(rng.normal(4, .4, 4100))
+    for width in (1e-7, 1e-9, 1e-11, 1e-13, 0):
+        prices = np.r_[history, 100*np.exp(rng.normal(0, width, 120)), 101.]
+        np.testing.assert_allclose(rolling(prices, 120), direct(prices, 120),
+                                   rtol=1e-12, atol=1e-12, equal_nan=True)
+
+
+def test_benchmark_identifies_dates_assets_and_vacuous_runs():
+    frame = panel(.5, 2, 24)
+    first = benchmark(frame, 1)
+    assert first["valid"] > 0
+    assert first["input_sha256"] == benchmark(frame.iloc[::-1], 1)["input_sha256"]
+    shifted = frame.assign(date=frame.date + pd.Timedelta(days=1))
+    for other in (shifted, frame.assign(asset="OTHER")):
+        assert first["input_sha256"] != benchmark(other, 1)["input_sha256"]
+    with pytest.raises(ValueError, match="no finite"):
+        benchmark(frame.assign(close=1.), 1)

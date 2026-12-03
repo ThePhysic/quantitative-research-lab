@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 import pandas as pd
@@ -19,9 +20,15 @@ FEATURES = ["intercept", "negative_deviation"]
 
 
 def dump(path, value):
+    content = json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n",
-                    encoding="utf-8")
+    with NamedTemporaryFile(dir=path.parent, delete=False) as stage:
+        tmp = Path(stage.name)
+    try:
+        tmp.write_text(content, encoding="utf-8", newline="\n")
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def causal_features(levels, window):
@@ -101,9 +108,16 @@ def prepare(frame, candidate, evaluator, cutoff="2020-01-01", asset="DEXUSEU"):
         raise ValueError("candidate and evaluator require separate, non-nested directories")
     f = frame.loc[frame.asset == asset].sort_values("date").copy()
     f["available_at"] = pd.to_datetime(f.available_at, utc=True)
+    if f.empty or f.available_at.isna().any():
+        raise ValueError("missing research observations or availability times")
     # H.10 is a New York noon buying-rate observation, not an executable quote.
     f["fixing_time"] = ((pd.to_datetime(f.date).dt.normalize() + pd.Timedelta(hours=12))
                         .dt.tz_localize("America/New_York").dt.tz_convert("UTC"))
+    if (f.available_at < f.fixing_time).any():
+        raise ValueError("availability precedes the observation")
+    # Require a contiguous observed history. An earlier fixing released late
+    # can delay later fixings, never move them forward, in the benchmark.
+    f["available_at"] = f.available_at.cummax()
     cut = pd.to_datetime(cutoff, utc=True)
     full = _json_rows(f)
     _rows(full)
@@ -116,8 +130,20 @@ def prepare(frame, candidate, evaluator, cutoff="2020-01-01", asset="DEXUSEU"):
               "method": "At each distinct release use the latest available fixing. Standardize its log rate against the preceding 20 log rates with sample SD, reverse the sign, and omit degenerate windows. The target is the simple return between the first and second fixing strictly after release. Fit an intercept and slope using only fully released labels in this packet."}
     evaluator_key = {"version": VERSION, "packet_sha256": _digest(packet),
                      "series_sha256": _digest(full), "full": full}
-    dump(candidate / "task.json", packet)
-    dump(evaluator / "key.json", evaluator_key)
+    packet_file = candidate / "task.json"
+    if candidate.exists():
+        existing = list(candidate.iterdir())
+        if existing and (existing != [packet_file] or packet_file.is_symlink() or
+                         json.loads(packet_file.read_text(encoding="utf-8")) != packet):
+            raise ValueError("candidate directory contains prior artifacts; choose a new or empty destination")
+    if (evaluator / "task.json").exists():
+        raise ValueError("a candidate packet already exists in the evaluator directory")
+    key_file = evaluator / "key.json"
+    if key_file.is_symlink() or (key_file.exists() and
+            json.loads(key_file.read_text(encoding="utf-8")) != evaluator_key):
+        raise ValueError("evaluator directory contains a different key")
+    dump(key_file, evaluator_key)
+    dump(packet_file, packet)
     return packet, evaluator_key
 
 
@@ -140,7 +166,7 @@ def observe(packet, request):
     if (pd.isna(instant) or instant.tzinfo is None or instant >= pd.Timestamp(packet["cutoff"])):
         raise ValueError("request exceeds the permitted historical interval")
     eligible = [row for row in packet["training"] if pd.Timestamp(row["available_at"]) <= instant]
-    return {"series": packet["asset"], "records": eligible[-request["limit"]:]}
+    return {"series": packet["asset"], "records": [row.copy() for row in eligible[-request["limit"]:]]}
 
 
 def grade(packet, key, submission):

@@ -8,44 +8,44 @@
     "DEXUSUK"
   ],
   "direct": {
-    "median_seconds": 3.409534699982032,
+    "median_seconds": 2.6853750001173466,
     "peak_traced_bytes": 2409360,
     "profile_separate_pass": [
       {
         "calls": 149124,
         "function": "_methods.py:151 _var",
-        "self_seconds": 2.0144211000000003
+        "self_seconds": 1.5208126000000002
       },
       {
         "calls": 447372,
         "function": "~:0 <method 'reduce' of 'numpy.ufunc' objects>",
-        "self_seconds": 1.2136061
+        "self_seconds": 0.8739825000000001
       },
       {
         "calls": 298248,
         "function": "_methods.py:76 _count_reduce_items",
-        "self_seconds": 0.6151541
+        "self_seconds": 0.46995180000000003
       },
       {
         "calls": 149124,
         "function": "_methods.py:118 _mean",
-        "self_seconds": 0.48917360000000004
+        "self_seconds": 0.35827760000000003
       },
       {
         "calls": 149124,
         "function": "_methods.py:221 _std",
-        "self_seconds": 0.48445020000000005
+        "self_seconds": 0.3508027
       },
       {
         "calls": 24,
         "function": "benchmark.py:22 direct",
-        "self_seconds": 0.28901350000000003
+        "self_seconds": 0.2190579
       }
     ],
     "seconds": [
-      3.409534699982032,
-      3.3992145999800414,
-      3.409941499819979
+      2.714644899824634,
+      2.6514546999242157,
+      2.6853750001173466
     ]
   },
   "environment": {
@@ -57,7 +57,7 @@
   },
   "first": "2001-01-02 00:00:00",
   "frequency": "H.10 business-day fixes",
-  "input_sha256": "0fc20dabb3cda54ea29ed66947ec5ff419cbfc4989b17ace37214140632d2b70",
+  "input_sha256": "020e114864d8413b52e061aaf621de92170a0252818831e6400418eba14d06d0",
   "last": "2025-12-31 00:00:00",
   "lookbacks": [
     10,
@@ -65,50 +65,50 @@
     60,
     120
   ],
-  "max_abs_error": 7.590520123557098e-08,
-  "median_speedup": 110.59468835641206,
+  "max_abs_error": 0.0,
+  "median_speedup": 78.4749920042394,
   "method": "Single process, one short warm-up per algorithm, fixed asset/window order. Timings include feature allocation and concatenation, exclude file IO. Traced peak is allocated memory visible to tracemalloc, measured in a separate pass and excludes resident input/interpreter memory.",
   "observations": 37596,
   "outputs": 150384,
   "rolling": {
-    "median_seconds": 0.03082909993827343,
-    "peak_traced_bytes": 2410728,
+    "median_seconds": 0.03421950014308095,
+    "peak_traced_bytes": 3523725,
     "profile_separate_pass": [
       {
+        "calls": 42,
+        "function": "_methods.py:151 _var",
+        "self_seconds": 0.0193855
+      },
+      {
+        "calls": 132,
+        "function": "~:0 <method 'reduce' of 'numpy.ufunc' objects>",
+        "self_seconds": 0.0080444
+      },
+      {
         "calls": 24,
-        "function": "rolling.py:1663 zsqrt_func",
-        "self_seconds": 0.0038028000000000003
+        "function": "features.py:5 prior_log_deviation",
+        "self_seconds": 0.0032725000000000002
       },
       {
-        "calls": 48,
-        "function": "rolling.py:601 calc",
-        "self_seconds": 0.0030163000000000004
+        "calls": 42,
+        "function": "_methods.py:221 _std",
+        "self_seconds": 0.0029236
+      },
+      {
+        "calls": 1,
+        "function": "benchmark.py:34 run",
+        "self_seconds": 0.0008827
       },
       {
         "calls": 24,
-        "function": "features.py:6 prior_log_deviation",
-        "self_seconds": 0.0021811
-      },
-      {
-        "calls": 7464,
-        "function": "~:0 <built-in method builtins.isinstance>",
-        "self_seconds": 0.0021134
-      },
-      {
-        "calls": 144,
-        "function": "series.py:389 __init__",
-        "self_seconds": 0.0018617000000000002
-      },
-      {
-        "calls": 264,
-        "function": "generic.py:6236 __finalize__",
-        "self_seconds": 0.0014679
+        "function": "_stride_tricks_impl.py:37 as_strided",
+        "self_seconds": 0.0005407000000000001
       }
     ],
     "seconds": [
-      0.03405609983019531,
-      0.0263610000256449,
-      0.03082909993827343
+      0.03421950014308095,
+      0.03169269999489188,
+      0.035187700064852834
     ]
   },
   "schema_version": 1,

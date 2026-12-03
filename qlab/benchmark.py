@@ -60,21 +60,36 @@ def measure(run, fn, repeats):
 
 
 def benchmark(frame, repeats=3):
-    if repeats < 1:
+    if type(repeats) is not int or repeats < 1:
         raise ValueError("repeats must be positive")
-    grouped = frame.sort_values(["asset", "date"]).groupby("asset", sort=True)
-    series = [g.close.to_numpy() for _, g in grouped]
+    ordered = frame[["asset", "date", "close"]].sort_values(["asset", "date"])
+    if (ordered.empty or ordered.isna().any().any() or ordered.duplicated(["asset", "date"]).any()
+            or not np.isfinite(ordered.close).all() or (ordered.close <= 0).any()):
+        raise ValueError("expected unique dated asset observations with positive finite prices")
+    series = []
+    fingerprint = hashlib.sha256()
+    for asset, observations in ordered.groupby("asset", sort=True):
+        prices = observations.close.to_numpy(dtype="<f8")
+        dates = pd.DatetimeIndex(observations.date).as_unit("ns").asi8.astype("<i8")
+        label = asset.encode("utf-8")
+        fingerprint.update(len(label).to_bytes(8, "little") + label)
+        fingerprint.update(len(dates).to_bytes(8, "little"))
+        fingerprint.update(dates.tobytes())
+        fingerprint.update(prices.tobytes())
+        series.append(prices)
     run = workload(series)
     for fn in (direct, rolling):
         fn(series[0][:250], WINDOWS[0])
     a, baseline = measure(run, direct, repeats)
     b, optimized = measure(run, rolling, repeats)
     np.testing.assert_allclose(a, b, rtol=1e-7, atol=1e-8, equal_nan=True)
+    if not np.isfinite(a).any():
+        raise ValueError("benchmark has no finite reference outputs")
     return {"schema_version": 1, "workload": "Prior-window log-rate deviations, sample SD",
             "assets": sorted(frame.asset.unique()), "observations": len(frame),
             "lookbacks": list(WINDOWS), "outputs": len(a), "valid": int(np.isfinite(a).sum()),
             "first": str(frame.date.min()), "last": str(frame.date.max()), "frequency": "H.10 business-day fixes",
-            "input_sha256": hashlib.sha256(b"".join(v.astype("<f8").tobytes() for v in series)).hexdigest(),
+            "input_sha256": fingerprint.hexdigest(),
             "direct": baseline, "rolling": optimized,
             "max_abs_error": float(np.nanmax(np.abs(a-b))),
             "median_speedup": baseline["median_seconds"] / optimized["median_seconds"],
@@ -91,7 +106,7 @@ def main():
     from .daily import load_daily
     result = benchmark(load_daily(), args.repeats)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

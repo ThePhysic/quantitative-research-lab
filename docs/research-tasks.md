@@ -6,13 +6,15 @@ Evaluate whether a published EUR/USD log-rate deviation predicts the simple retu
 
 The trusted task builder assigns observations with modeled availability before 2020-01-01T00:00Z to the candidate. Each distinct release produces at most one decision. Standardize the latest log rate against its **preceding** 20 observed log rates, using sample standard deviation. Fit the negative standardized deviation and an intercept by OLS. Train only on labels whose endpoint observations have been released. Compare with the training-mean return. The candidate commits coefficients, sample count, baseline, last causal feature and last training-label endpoint. The evaluator recomputes features by direct summation, fits the reference by centered covariance, and applies the candidate's fixed coefficients to the subsequent observations. It evaluates squared forecast error and paired eight-release circular-block uncertainty.
 
+The task requires a contiguous observed price history. If an older fixing arrives late, each subsequent fixing is withheld until the whole prefix is available. The original timestamps remain in the source panel. Task preparation can reuse a pair of directories for an identical packet and key. Keep submissions outside the packet directory.
+
 Run from a source checkout with the locked environment active.
 
 ```sh
 python -m qlab.tasks prepare artifacts/p1/candidate private/p1-evaluator
 python -m qlab.tasks observe artifacts/p1/candidate/task.json 2012-01-06T23:59:00Z --limit 3
-python -m qlab.tasks solve artifacts/p1/candidate/task.json artifacts/p1/candidate/submission.json
-python -m qlab.tasks grade artifacts/p1/candidate/task.json private/p1-evaluator/key.json artifacts/p1/candidate/submission.json artifacts/p1/grade.json
+python -m qlab.tasks solve artifacts/p1/candidate/task.json artifacts/p1/submission.json
+python -m qlab.tasks grade artifacts/p1/candidate/task.json private/p1-evaluator/key.json artifacts/p1/submission.json artifacts/p1/grade.json
 python -m qlab.tasks report artifacts/p1/grade.json artifacts/p1/report.json
 python -m qlab.tasks audit-report artifacts/p1/grade.json artifacts/p1/report.json
 ```

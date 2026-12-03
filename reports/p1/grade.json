@@ -8,14 +8,14 @@
   },
   "methodology_pass": true,
   "out_of_sample": {
-    "baseline_minus_model_mse": -8.152636494235409e-08,
+    "baseline_minus_model_mse": -8.15263649420312e-08,
     "block_releases": 8,
     "bootstrap_repeats": 2000,
     "bootstrap_seed": 1731,
     "interpretation": "The fitted model does not improve realized squared error.",
     "paired_circular_block_interval_95": [
-      -3.145322208340349e-07,
-      1.4753206258190548e-07
+      -3.1453222083313817e-07,
+      1.4753206258168753e-07
     ],
     "release_decisions": 313,
     "scope": "One currency and one period. This descriptive loss comparison does not establish statistical significance or trading value."
