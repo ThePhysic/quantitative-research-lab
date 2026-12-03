@@ -47,7 +47,8 @@ def validate(registry):
             raise ValueError(f"incomplete experiment: {name}")
         freeze = spec.get("registration")
         if freeze is not None and (not re.fullmatch("[0-9a-f]{40}", freeze["commit"])
-                                  or freeze["path"] not in spec["inputs"]):
+                                  or any(p not in spec["inputs"] for p in
+                                         [freeze["path"], *freeze.get("companion_paths", [])])):
             raise ValueError(f"invalid registration: {name}")
         if spec["trials"] not in [p["reference"] for p in spec["outputs"]]:
             raise ValueError(f"unregistered trials: {name}")
@@ -95,9 +96,10 @@ def verify_registrations(registry, root=ROOT):
         result = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=root)
         if result.returncode:
             raise ValueError(f"registration commit unavailable in checkout history: {commit}")
-        blob = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=root)
-        if hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() != registry["sha256"][path]:
-            raise ValueError(f"frozen protocol no longer matches registration: {path}")
+        for frozen in [path, *reg.get("companion_paths", [])]:
+            blob = subprocess.check_output(["git", "show", f"{commit}:{frozen}"], cwd=root)
+            if hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() != registry["sha256"][frozen]:
+                raise ValueError(f"frozen protocol no longer matches registration: {frozen}")
         n += 1
     return n
 
