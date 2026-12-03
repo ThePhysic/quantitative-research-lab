@@ -1,0 +1,126 @@
+"""Render a standalone working paper from the scored forecasts and exports."""
+from __future__ import annotations
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def write_paper(out, outputs, scores, primary, export, cfg):
+    models = ["static"] + [f"filtered_{window}" for window in cfg["tail_windows"]]
+    test = outputs.loc[outputs.date >= cfg["test_start"]]
+    basket = test[test.asset == "equal_weight"]
+    adaptive = basket[basket.model == models[1]]
+    basket_scores = {r["model"]: r for r in scores if r["split"] == "test" and r["asset"] == "equal_weight"}
+    names = {"static": "Fixed", **{f"filtered_{w}": f"Filtered {w}" for w in cfg["tail_windows"]}}
+    probability = 100 * cfg["confidence"]
+    tails = 100 * (1 - cfg["confidence"])
+    fig, axes = plt.subplots(2, 1, figsize=(9, 5.5), constrained_layout=True)
+    axes[0].plot(adaptive.date, 100 * adaptive.loss, color="#526d7a", lw=.55, label="Observed spot loss")
+    for m, color in zip(models[:2], ["#912c1f", "#db7819"]):
+        s = basket[basket.model == m]
+        axes[0].plot(s.date, 100*s["var"], color=color, lw=1, label=f"{names[m]} VaR")
+    axes[0].set_ylabel("Basket loss (%)")
+    axes[0].legend(ncol=3, fontsize=8, frameon=False)
+    for m, color in zip(models[:2], ["#912c1f", "#db7819"]):
+        s = basket[basket.model == m]
+        axes[1].plot(s.date, 100*s.exception.rolling(126).mean(), color=color, lw=1, label=names[m])
+    axes[1].axhline(100*(1-cfg["confidence"]), color="#555555", lw=.8, linestyle="--")
+    axes[1].set_ylabel("126-interval breach rate (%)")
+    axes[1].set_xlabel("Held-out mark date")
+    axes[0].set_title("Equal-weight USD spot basket")
+    fig.savefig(out / "basket.png", dpi=150, metadata={"Software": "qlab"})
+    plt.close(fig)
+    p = primary["test"]
+    lo, hi = p["intervals"][str(cfg["block_length"])]
+    verdict = "supports" if hi < 0 else "does not support"
+    summary = []
+    for m, score in basket_scores.items():
+        fmt = lambda v: "—" if v is None else f"{100*v:.2f}%"
+        summary.append(f"| {names[m]} | {score['exceptions']}/{score['n']} | {fmt(score['exception_rate'])} "
+                       f"| {fmt(score['conditional_after_exception'])} | {fmt(score['mean_exception_loss'])} "
+                       f"| {fmt(score['mean_es_on_exceptions'])} | {score['mean_quantile_score']*1e4:.3f} |")
+    scenarios = []
+    for s in export["stress_scenarios"]:
+        corr = np.asarray(s["daily_correlation"])
+        scenarios.append(f"| {s['name'].replace('_', ' ')} | {s['n_intervals']} | "
+                         f"{100*s['compounded_change']['equal_weight']:.2f}% | "
+                         f"{100*s['max_drawdown']['equal_weight']:.2f}% | "
+                         f"{corr[np.triu_indices(len(corr), 1)].mean():.2f} | {s['worst_basket_interval']['end']} |")
+    profiles = []
+    for asset in cfg["assets"]:
+        a = export["profiles"][asset]
+        profiles.append(f"| {asset} | {100*a['sigma_per_interval']:.3f}% | "
+                        f"{100*a['var_loss_fraction']:.3f}% | {100*a['es_loss_fraction']:.3f}% |")
+    liq = export["liquidity"]
+    liquidity_rows = [f"| {v['asset']} | {v['condition']} | {v['dates']} | {v['quotes']:,} | "
+                      f"{v['mean_bid_crossing_bps']:.3f} | {100*v['mean_unpriced_fraction']:.1f}% |"
+                      for v in liq["profiles"]]
+    text = f"""# Empirical market risk under changing volatility and liquidity
+
+## Abstract
+
+We tested whether a fixed-decay variance forecast tracks the next observed USD spot return of six currencies more closely than a pre-2015 unconditional estimate. Across {p['n_dates']:,} held-out joint dates, the adaptive-minus-static QLIKE difference was {p['mean']:.4f}, with a 95% block-bootstrap interval of [{lo:.4f}, {hi:.4f}]. The preregistered comparison {verdict} a reduction in average variance forecast loss. The test evaluates forecast accuracy in this sample. Tail calibration, correlated losses and the separately observed liquidity sample address different risk questions.
+
+## Observations and hypotheses
+
+The six Federal Reserve H.10 reference series cover EUR, GBP, AUD, CAD, JPY and CHF against USD. Each price measures USD per foreign unit. We retained joint mark dates, inverted USD-base quotes, and computed simple returns between consecutive common endpoints. Returns span variable wall-clock intervals across weekends and market closures. These are current-vintage reference observations with modeled publication times. Revisions and intraday dissemination are unresolved. [Federal Reserve H.10 methodology](https://www.federalreserve.gov/releases/h10/about.htm)
+
+The equal-weight basket assumes constant beginning weights on each interval and ignores financing and trading costs.
+
+An identical unconditional variance can describe two histories with very different recent shocks. We preregistered one directional hypothesis: the specified EWMA forecast would reduce subsequent squared-return QLIKE relative to a static baseline. The research contribution is a reproducible test with explicit publication delays, paired date-level inference, separately scored risk estimates, and reusable scenarios. EWMA and filtered historical simulation are established estimators.
+
+## Forecast and scoring methods
+
+For an interval beginning on a joint mark date, use only observations released strictly before 00:00 UTC that day. Build six individual forecasts and a seventh for the basket. The fixed baseline estimates its second moment and empirical tail from returns available through {cfg['static_end']}. Adaptive second moments use a {cfg["burn_in"]}-observation average for initialization, then update as h = {cfg["ewma_lambda"]:.2f} × previous h + {1-cfg["ewma_lambda"]:.2f} × latest squared return. Assume negligible conditional mean. The fixed design was evaluated from {cfg["validation_start"]} until the frozen evaluation beginning {cfg["test_start"]} and ending {cfg["test_end"]}. Adaptive estimators roll forward using subsequently published observations.
+
+For a variance forecast h and subsequently observed return r, loss equals log(h) + r²/h. Squared returns are noisy proxies for conditional second moments. The reported paired difference is invariant to the additive constant in this score. We first average across the six currency series per date, then resample contiguous blocks of {cfg["block_length"]} joint dates. This preserves contemporaneous dependence in a shared USD numeraire. The interval assumes that the historical distribution of these blocks approximates the uncertainty of interest. A permanent structural break could invalidate that approximation. The validation-period mean difference was {primary['validation']['mean']:.4f}. Sensitivity intervals for blocks of 10 and 40 on the final period are [{p['intervals']['10'][0]:.4f}, {p['intervals']['10'][1]:.4f}] and [{p['intervals']['40'][0]:.4f}, {p['intervals']['40'][1]:.4f}]. [Patton (2011)](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf)
+
+Define loss as the negative simple return. Filter historical losses by their own ex-ante standard deviations, estimate the {probability:g}% empirical quantile and the mean worst {tails:g}% probability mass, and rescale both by the current forecast volatility. Tail integration allocates fractional mass at the quantile when necessary. Compare the fixed baseline and two fixed filtered-history lengths. The shorter history supplies {cfg["tail_windows"][1]*(1-cfg["confidence"]):.2f} observations of tail probability mass. The longer one supplies {cfg["tail_windows"][0]*(1-cfg["confidence"]):.2f}. 
+
+## Held-out basket risk
+
+| Model | Exceptions / intervals | Rate | Rate after an exception | Observed loss on exceptions | Forecast ES on exceptions | Mean quantile loss (bp) |
+|---|---:|---:|---:|---:|---:|---:|
+{chr(10).join(summary)}
+
+The nominal exception rate is {tails:g}%. The conditional rate uses consecutive basket observations within the held-out period and asks whether breaches cluster. Quantile loss penalizes magnitude and direction of quantile errors. Differences between the average exception loss and ES on those dates are diagnostics conditional on each model's exception set; they cannot by themselves establish joint calibration of VaR and ES. All cross-model and asset-specific tail comparisons are descriptive. [Christoffersen (1998)](https://users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf) · [Fissler and Ziegel (2016)](https://doi.org/10.1214/16-AOS1439)
+
+![Basket losses, forecast quantiles, and rolling exception rates](basket.png)
+
+## Dependence and preselected stress windows
+
+| Window | Intervals | Basket cumulative change | Basket max drawdown | Mean pairwise correlation | Worst basket interval end |
+|---|---:|---:|---:|---:|---|
+{chr(10).join(scenarios)}
+
+Scenarios retain the joint six-asset return vector on each window's worst basket date. Window boundaries apply to interval end dates, so the first included return begins at the preceding mark. Daily-rebalanced compounding differs from buy-and-hold cumulative change. Short windows give noisy correlations. Their selection reflects known historical events and provides a retrospective stress comparison. Last-window correlation and covariance matrices, with explicit asset order and calibration dates, accompany the scenarios.
+
+## Displayed liquidity under an immediate sale
+
+{liq["source_description"]}
+
+For each instrument/date, set a hypothetical sale to that session's median displayed best-bid quantity. At each snapshot, permit at most the observed top-level bid quantity and leave the residual unpriced. Conditional on a fully or partly eligible sale, the quoted cost per eligible unit is half the relative spread in basis points. Compare all snapshots with the bottom decile of bid capacity, including ties. Quiet and active states split at the session median of the prior five completed one-minute squared midpoint log returns summed together. Empty minutes invalidate the five-return measure. Average metrics within each date first and then weight dates equally.
+
+| Instrument | Condition | Dates | Quote states | Bid crossing (bp) | Unpriced fraction of order |
+|---|---|---:|---:|---:|---:|
+{chr(10).join(liquidity_rows)}
+
+The unpriced fraction measures a capacity shortfall at the best bid. The hypothetical shock and decile are retrospective. A larger unpriced share under the shallow-depth definition is mechanical. Quiet versus active profiles quantify the extent to which even recently calm prices can coincide with limited displayed liquidity. Spread changes across those same states provide a separate empirical observation. Public displayed quotes omit hidden liquidity, cancellations after observation, queue interactions and the impact of an actual order. The quote profiles apply only to the sampled venue and instrument; applying these costs to the FX basket would require a separate dataset and calibration.
+
+## Dated risk calibration
+
+At forecast origin {export["forecast_origin_utc"]}, the latest modeled publication used was {export["last_publication_used_utc"]}. The table reports estimated spot risk for the mark interval ending {export["forecast_mark_date"]}.
+
+| Instrument | Conditional sigma | {probability:g}% VaR loss | {probability:g}% ES loss |
+|---|---:|---:|---:|
+{chr(10).join(profiles)}
+
+The [P6 calibration](p6-v1.json) includes these estimates, risk-unit definitions, calibration uncertainty, liquidity profiles and dependence matrices. P6 can use the stress vectors and evaluate parameter changes under its own policy. Tail estimates leave positive probability of losses beyond VaR, and exceptionally sparse tails or structural changes can defeat even a well-calibrated historical model.
+
+## Reproduction and scope
+
+Follow the repository data acquisition steps, then run `python -m qlab.risk`. The [frozen design](../../docs/risk-protocol.md), [full score table](scores.json) and [P6 contract](../../docs/risk-exports.md) describe the inputs, signed-loss convention and full set of trials. Results depend on common market dates, selected major currencies, reference marks and availability assumptions. The quoted risk excludes interest differentials, counterparty risk and derivatives basis.
+"""
+    (out / "paper.md").write_text(text, encoding="utf-8", newline="\n")
