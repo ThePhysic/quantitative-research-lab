@@ -3,6 +3,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
 
 def table(frame, names, digits=4):
@@ -49,6 +50,22 @@ def paper(output, results, trades, quality, regimes, summary):
     fig.savefig(output/"brier.png",dpi=150,metadata={"Software":"Quantitative Research Lab"})
     plt.close(fig)
     baseline = agg[agg.scenario == "one_bp"].set_index("asset")
+    quarter_note = ""
+    if all("exploratory_quarter_means" in item for item in comparisons.values()):
+        quarters = pd.DataFrame({asset: item["exploratory_quarter_means"]
+                                 for asset, item in comparisons.items()})
+        quarter_note = f"""**Post-registration dependence check.** Adjacent monthly observations may share market conditions. The table averages the same paired date differences within each calendar quarter. Both instruments improved chiefly in the second half of 2025. Flipping entire quarters together within each instrument gives a two-sided p of {primary['exploratory_quarter_sign_flip_p']:.3f} on BTC and {transfer['exploratory_quarter_sign_flip_p']:.3f} on ETH. Each calculation has only four blocks and assumes independently reversible quarter differences under the null. It has low resolution and leaves dependence across quarters unresolved.
+
+{table(quarters.reset_index(),["Calendar quarter", "BTC Brier reduction", "ETH Brier reduction"])}
+
+"""
+    timing_note = ""
+    if "exploratory_both_clock_one_bp" in summary:
+        both = pd.DataFrame(summary["exploratory_both_clock_one_bp"]).groupby("asset").sum(numeric_only=True)
+        both_bp = 10000 * both.pnl_usd / both.bought_usd.replace(0, np.nan)
+        timing_note = f"""As a post-registration timing sensitivity, we repeated the $1,000 one-bp case requiring each fill's snapshot to have both a receipt time and a source time strictly later than the order's eligibility cutoff. A quote can arrive after a decision even when the exchange generated it earlier. The recorded source time is an exchange timestamp where available, with receipt time as the vendor fallback. Comparing these clocks assumes a common UTC reference and does not measure participant latency or actual exchange arrival. With this filter the marked outcomes were {both_bp['BTCUSD']:.2f} bp per dollar bought on BTC and {both_bp['ETHUSD']:.2f} bp on ETH, versus {baseline.loc['BTCUSD','net_bp']:.2f} and {baseline.loc['ETHUSD','net_bp']:.2f} bp on the registered receipt clock. Per-date totals are in [the study summary](summary.json). [Vendor timestamp definitions](https://docs.tardis.dev/downloadable-csv-files/data-types)
+
+"""
     note = ("Both instruments had negative net marked P&L." if (baseline.pnl_usd < 0).all() else
             "Outcomes differ by instrument; the table shows each realized scenario.")
     text = f"""# Predictive information in Bitstamp order book dynamics
@@ -81,6 +98,8 @@ The primary statistic averages the baseline's Brier loss minus full logistic los
 
 ![Date-level held-out improvement in Brier score](brier.png)
 
+{quarter_note}Forecast scores condition on an observed segment covering the entire label horizon. A gap can therefore remove examples near its start. Execution uses all eligible signal rows, including rows without a scoreable label, and stops each segment at its final observed snapshot.
+
 **BTC walk-forward validation, five-second clock horizon**
 
 {table(val,["Validation date"]+list(val.columns[1:]))}
@@ -111,7 +130,7 @@ The fixed BTC-trained logistic model opens one long spot position at a time when
 
 The touch control uses no fee, nominal $1,000 and zero extra delay. The one- and five-bp scenarios vary fees only. The 250 ms and one-second variants use one bp per side, the $100,000 variant uses 250 ms and one bp, and extra slippage uses the $1,000, 250 ms case. Even the zero-fee scenario lost money for both instruments. At the larger size almost every requested entry was depth-limited. These outcomes give no sampled evidence of an implementable edge under the registered decision rule. A financing, inventory and queue-level execution model would need participant-specific data. Fitted models remain in process memory; raw market files remain local. This study's trading outcome is hypothetical.
 
-## Reproduction
+{timing_note}## Reproduction
 
 From the repository root, run `python -m qlab.micro fetch` and `python -m qlab.micro run`. The first command verifies 68 source objects against [the source lock](../../configs/micro-sources.json). The second writes this paper, its figure, coverage, per-date trial scores, spread strata and execution aggregates. The fixed [protocol](../../configs/micro.json) precedes final evaluation in Git. Full market data, event-level predictions and fitted model weights stay outside the repository. The source provider's terms govern downloads and reuse. [Tardis terms](https://docs.tardis.dev/legal/terms-of-service)
 """

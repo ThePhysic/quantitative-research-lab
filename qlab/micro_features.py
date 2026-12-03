@@ -16,6 +16,8 @@ def load_session(paths, date, asset, cfg):
     trades = pd.read_csv(paths["trades"])
     start = pd.Timestamp(date, tz="UTC").value // 1000
     for frame in (books, trades):
+        if not pd.api.types.is_integer_dtype(frame.local_timestamp.dtype):
+            raise ValueError("Receipt timestamps must be integer microseconds")
         t = frame.local_timestamp.to_numpy(np.int64)
         if (not len(t) or (np.diff(t) < 0).any() or (t < start).any() or
                 (t >= start + 86400 * SECOND).any() or not frame.symbol.eq(asset).all() or
@@ -35,11 +37,17 @@ def load_session(paths, date, asset, cfg):
              (np.diff(ask, axis=1) > 0).all(1))
     t = books.local_timestamp.to_numpy(np.int64)
     breaks = (~valid) | (np.diff(t, prepend=t[0]) > cfg["max_gap_seconds"] * SECOND)
-    states = pd.DataFrame(dict(t=t, bid=bid[:, 0], ask=ask[:, 0], bq=bq[:, 0], aq=aq[:, 0],
+    if not pd.api.types.is_integer_dtype(books.timestamp.dtype):
+        raise ValueError("Snapshot source timestamps must be integer microseconds")
+    states = pd.DataFrame(dict(t=t, source_time=books.timestamp.to_numpy(), bid=bid[:, 0], ask=ask[:, 0], bq=bq[:, 0], aq=aq[:, 0],
                                b5=bq.sum(1), a5=aq.sum(1), segment=np.cumsum(breaks)))[valid]
     if trades.id.isna().any():
         raise ValueError("Bitstamp trade identifiers required to deduplicate executions")
     duplicate_trades = trades.duplicated("id")
+    if duplicate_trades.any():
+        repeated = trades.loc[trades.duplicated("id", keep=False)]
+        if repeated.groupby("id")[["side", "amount", "price"]].nunique(dropna=False).gt(1).any().any():
+            raise ValueError("Conflicting payloads for a repeated Bitstamp trade identifier")
     trades = trades.loc[~duplicate_trades].copy()
     if not trades.side.isin(["buy", "sell", "unknown"]).all():
         raise ValueError("Unknown trade-side encoding")
@@ -65,7 +73,7 @@ def load_session(paths, date, asset, cfg):
             bt = book.t.to_numpy()
             trail = tr[tr.local_timestamp.between(bt[0], bt[-1])]
             summary["segments"] += 1
-            contexts[key] = book[["t","bid","ask","bq","aq"]].to_numpy()
+            contexts[key] = book[["t","bid","ask","bq","aq","source_time"]].to_numpy()
             for mode in ("clock", "event"):
                 result = features(book, trail, mode, cfg)
                 if len(result):

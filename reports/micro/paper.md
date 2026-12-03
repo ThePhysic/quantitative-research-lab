@@ -31,6 +31,17 @@ The primary statistic averages the baseline's Brier loss minus full logistic los
 
 ![Date-level held-out improvement in Brier score](brier.png)
 
+**Post-registration dependence check.** Adjacent monthly observations may share market conditions. The table averages the same paired date differences within each calendar quarter. Both instruments improved chiefly in the second half of 2025. Flipping entire quarters together within each instrument gives a two-sided p of 0.500 on BTC and 0.500 on ETH. Each calculation has only four blocks and assumes independently reversible quarter differences under the null. It has low resolution and leaves dependence across quarters unresolved.
+
+| Calendar quarter | BTC Brier reduction | ETH Brier reduction |
+|---|---|---|
+| 2025Q1 | -0.0032 | -0.0101 |
+| 2025Q2 | -0.0006 | -0.0179 |
+| 2025Q3 | 0.0518 | 0.0464 |
+| 2025Q4 | 0.0800 | 0.0905 |
+
+Forecast scores condition on an observed segment covering the entire label horizon. A gap can therefore remove examples near its start. Execution uses all eligible signal rows, including rows without a scoreable label, and stops each segment at its final observed snapshot.
+
 **BTC walk-forward validation, five-second clock horizon**
 
 | Validation date | boost_full | linear_full | linear_history_spread |
@@ -110,6 +121,8 @@ The fixed BTC-trained logistic model opens one long spot position at a time when
 | ETHUSD | touch_zero_fee | 4015 | 1115 | 14 | 0.00 | -216.69 | -0.69 |
 
 The touch control uses no fee, nominal $1,000 and zero extra delay. The one- and five-bp scenarios vary fees only. The 250 ms and one-second variants use one bp per side, the $100,000 variant uses 250 ms and one bp, and extra slippage uses the $1,000, 250 ms case. Even the zero-fee scenario lost money for both instruments. At the larger size almost every requested entry was depth-limited. These outcomes give no sampled evidence of an implementable edge under the registered decision rule. A financing, inventory and queue-level execution model would need participant-specific data. Fitted models remain in process memory; raw market files remain local. This study's trading outcome is hypothetical.
+
+As a post-registration timing sensitivity, we repeated the $1,000 one-bp case requiring each fill's snapshot to have both a receipt time and a source time strictly later than the order's eligibility cutoff. A quote can arrive after a decision even when the exchange generated it earlier. The recorded source time is an exchange timestamp where available, with receipt time as the vendor fallback. Comparing these clocks assumes a common UTC reference and does not measure participant latency or actual exchange arrival. With this filter the marked outcomes were -2.06 bp per dollar bought on BTC and -2.68 bp on ETH, versus -2.07 and -2.69 bp on the registered receipt clock. Per-date totals are in [the study summary](summary.json). [Vendor timestamp definitions](https://docs.tardis.dev/downloadable-csv-files/data-types)
 
 ## Reproduction
 

@@ -29,28 +29,51 @@ def splits(cfg):
 def comparison(rows, asset, cfg):
     sub = rows.loc[(rows.asset == asset) & (rows.phase == "test") &
                    (rows["mode"] == "clock") & (rows.horizon == cfg["primary_clock_seconds"])]
-    table = sub.pivot(index="date", columns="model", values="brier")
+    models = ["linear_history_spread", "linear_full"]
+    table = sub.pivot(index="date", columns="model", values="brier").reindex(columns=models)
+    scores = table.to_numpy()
+    if (sorted(table.index) != sorted(cfg["test"]) or not np.isfinite(scores).all() or
+            (scores < 0).any() or (scores > 2).any()):
+        raise ValueError("Every registered final date requires both valid multiclass Brier scores")
+    counts = sub.pivot(index="date", columns="model", values="n")[models]
+    sizes = counts.to_numpy()
+    if (not np.isfinite(sizes).all() or (sizes <= 0).any() or (sizes != np.floor(sizes)).any() or
+            not counts[models[0]].eq(counts[models[1]]).all()):
+        raise ValueError("Paired model scores require the same positive sample count")
     effect = (table.linear_history_spread - table.linear_full).to_numpy()
-    if sorted(table.index) != sorted(cfg["test"]):
-        raise ValueError("Missing or unexpected final dates")
     rng = np.random.default_rng(cfg["seed"])
     means = rng.choice(effect, size=(cfg["n_boot"],len(effect))).mean(axis=1)
-    # Enumerate all paired sign reversals under the symmetric null.
-    signs = np.asarray(list(product((-1,1), repeat=len(effect))))
-    p = np.mean(np.abs((signs*effect).mean(1)) >= abs(effect.mean()) - 1e-15)
+    p = sign_flip(effect)
+    quarter = pd.Series(effect, index=pd.to_datetime(table.index)).groupby(
+        pd.to_datetime(table.index).to_period("Q")).mean()
     return dict(effect=float(effect.mean()), ci=np.quantile(means,[.025,.975]).tolist(),
-                sign_flip_p=float(p), positive_dates=int((effect>0).sum()), dates=len(effect))
+                sign_flip_p=p, positive_dates=int((effect>0).sum()), dates=len(effect),
+                exploratory_quarter_means={str(q): value for q, value in quarter.items()},
+                exploratory_quarter_sign_flip_p=sign_flip(quarter.to_numpy()))
+
+
+def sign_flip(effect):
+    """Enumerate sign reversals with relative tolerance for ties at the observed magnitude."""
+    signs = np.asarray(list(product((-1, 1), repeat=len(effect))))
+    null = np.abs((signs * effect).mean(axis=1))
+    observed = abs(effect.mean())
+    return float(np.mean((null >= observed) | np.isclose(null, observed, atol=0, rtol=1e-12)))
 
 
 def execution_rows(decisions, predict, books, date, asset):
     outcomes = []
+    timing = []
     for key, part in decisions.groupby("segment", sort=False):
         probs = predict(part)
         buy = probs[:,2] - probs[:,0] > .10
         for scenario, fee, delay, size, slip in SCENARIOS:
             result = replay(books[key], part.t.to_numpy(),buy,fee,delay,size,slip)
             outcomes.append(dict(date=date,asset=asset,scenario=scenario,**result))
-    return outcomes
+            if scenario == "one_bp":
+                both_clocks = replay(books[key], part.t.to_numpy(), buy, fee, delay, size, slip,
+                                     require_source_time=True)
+                timing.append(dict(date=date, asset=asset, **both_clocks))
+    return outcomes, timing
 
 
 def run(raw=RAW, output=OUTPUT):
@@ -64,7 +87,7 @@ def run(raw=RAW, output=OUTPUT):
         coverage.append(quality)
     data = pd.concat(frames,ignore_index=True)
     del frames
-    trials, trading, strata = [], [], []
+    trials, trading, timing, strata = [], [], [], []
     with threadpool_limits(limits=1):
         for phase, train_dates, target_dates in splits(cfg):
             for mode in ("clock","event"):
@@ -92,7 +115,9 @@ def run(raw=RAW, output=OUTPUT):
                                         strata.append(dict(**common,regime=regime,
                                                            **metrics(labeled.loc[mask,label],probs[mask])))
                         if phase == "test" and mode == "clock" and h == 5:
-                            trading.extend(execution_rows(candidates,models["linear_full"],books,date,asset))
+                            registered, sensitivity = execution_rows(candidates,models["linear_full"],books,date,asset)
+                            trading.extend(registered)
+                            timing.extend(sensitivity)
     output.mkdir(parents=True,exist_ok=True)
     results = pd.DataFrame(trials)
     trades = pd.DataFrame(trading).groupby(["asset","date","scenario"],as_index=False).sum(numeric_only=True)
@@ -103,9 +128,11 @@ def run(raw=RAW, output=OUTPUT):
     for name, path in (("protocol_sha256",PROTOCOL),("manifest_sha256",MANIFEST)):
         summary[name] = hashlib.sha256(path.read_text(encoding="utf8").encode()).hexdigest()
     summary["comparisons"] = {a:comparison(results,a,cfg) for a in cfg["test_assets"]}
+    summary["exploratory_both_clock_one_bp"] = pd.DataFrame(timing).groupby(
+        ["asset", "date"], as_index=False).sum(numeric_only=True).to_dict(orient="records")
     for filename, frame in [("trials",results),("execution",trades),("coverage",quality),("strata",regimes)]:
         frame.to_csv(output / f"{filename}.csv", index=False,float_format="%.10g",lineterminator="\n")
-    (output/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
+    (output/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n",encoding="utf8")
     render(output)
 
 

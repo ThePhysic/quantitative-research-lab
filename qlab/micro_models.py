@@ -45,7 +45,15 @@ def fitted_models(train, label, seed):
 
 
 def metrics(y, probs):
-    y = np.asarray(y, dtype=int)
+    y = np.asarray(y)
+    probs = np.asarray(probs, dtype=float)
+    if y.ndim != 1 or not len(y) or not np.isin(y, [0, 1, 2]).all():
+        raise ValueError("Expected nonempty down, flat or up labels")
+    if (probs.shape != (len(y), 3) or not np.isfinite(probs).all() or
+            (probs < 0).any() or (probs > 1).any() or
+            not np.allclose(probs.sum(axis=1), 1, atol=1e-12, rtol=0)):
+        raise ValueError("Expected one three-class probability distribution per label")
+    y = y.astype(int)
     chosen = np.argmax(probs, axis=1)
     true = np.eye(3)[y]
     recalls = [(chosen[y == k] == k).mean() for k in range(3) if (y == k).any()]
@@ -67,9 +75,20 @@ SCENARIOS = (
 )
 
 
-def replay(book, decisions, buy, fee_bp, latency_ms, budget, slippage_bp, hold_seconds=5):
+def replay(book, decisions, buy, fee_bp, latency_ms, budget, slippage_bp, hold_seconds=5,
+           *, require_source_time=False):
     """One long intent at a time. Resting exits use fresh bids until inventory is exhausted."""
-    t, bid, ask, bq, aq = book.T
+    t, bid, ask, bq, aq = book[:, :5].T
+    if require_source_time and book.shape[1] != 6:
+        raise ValueError("Source-clock sensitivity requires snapshot source timestamps")
+    source_time = book[:, 5] if require_source_time else None
+
+    def next_eligible(index, cutoff):
+        # Source clocks can move backwards between increasing receipt timestamps.
+        if source_time is not None:
+            while index < len(t) and source_time[index] <= cutoff:
+                index += 1
+        return index
     busy_until = -np.inf
     cash = 0.0
     bought = 0.0
@@ -83,7 +102,8 @@ def replay(book, decisions, buy, fee_bp, latency_ms, budget, slippage_bp, hold_s
             continue
         orders += 1
         # Strictly later observed quotes on both legs, even in zero-latency control.
-        i = t.searchsorted(when + delay, side="right")
+        entry_cutoff = when + delay
+        i = next_eligible(t.searchsorted(entry_cutoff, side="right"), entry_cutoff)
         if i == len(t):
             break
         fill_px = ask[i] * (1 + slippage_bp / 10000)
@@ -95,7 +115,8 @@ def replay(book, decisions, buy, fee_bp, latency_ms, budget, slippage_bp, hold_s
         fees += spent * fee_bp / 10000
         cash -= spent
         fills += 1
-        j = t.searchsorted(t[i] + hold_seconds * SECOND + delay, side="right")
+        exit_cutoff = t[i] + hold_seconds * SECOND + delay
+        j = next_eligible(t.searchsorted(exit_cutoff, side="right"), exit_cutoff)
         while units > 0 and j < len(t):
             quantity = min(units, bq[j])
             proceeds = quantity * bid[j] * (1 - slippage_bp/10000)
@@ -104,7 +125,7 @@ def replay(book, decisions, buy, fee_bp, latency_ms, budget, slippage_bp, hold_s
             sold += proceeds
             units -= quantity
             busy_until = t[j]
-            j += 1
+            j = next_eligible(j + 1, exit_cutoff)
         if units > 0:
             break
     mark = units * bid[-1]
