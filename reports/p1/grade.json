@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "baseline": true,
+    "causal_feature": true,
+    "fit": true,
+    "label_boundary": true,
+    "sample_count": true
+  },
+  "methodology_pass": true,
+  "out_of_sample": {
+    "baseline_minus_model_mse": -8.152636494235409e-08,
+    "block_releases": 8,
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 1731,
+    "interpretation": "The fitted model does not improve realized squared error.",
+    "paired_circular_block_interval_95": [
+      -3.145322208340349e-07,
+      1.4753206258190548e-07
+    ],
+    "release_decisions": 313,
+    "scope": "One currency and one period. This descriptive loss comparison does not establish statistical significance or trading value."
+  },
+  "packet_sha256": "bab00233b6a72232a577c7e6a16fa44cd36b3151538b8a9d530abc423b640309",
+  "series_sha256": "6f82753ffce2c412cd7b71332236510bc501983a1b8bc4db67bfef491be8fbd2",
+  "train_release_decisions": 985,
+  "version": "p5.mean-reversion/1"
+}

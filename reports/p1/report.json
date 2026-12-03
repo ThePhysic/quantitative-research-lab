@@ -1,0 +1,13 @@
+{
+  "comparison": "training-mean baseline MSE minus reversal OLS MSE",
+  "economic_evidence": "not evaluated by this forecasting task",
+  "hypothesis": "causal log-rate deviation predicts the subsequent one-fixing return",
+  "interval_95": [
+    -3.145322208340349e-07,
+    1.4753206258190548e-07
+  ],
+  "loss_difference": -8.152636494235409e-08,
+  "model_squared_error": "unresolved",
+  "out_of_sample_decisions": 313,
+  "packet_sha256": "bab00233b6a72232a577c7e6a16fa44cd36b3151538b8a9d530abc423b640309"
+}

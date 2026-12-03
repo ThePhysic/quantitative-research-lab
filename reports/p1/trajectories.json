@@ -1,0 +1,88 @@
+[
+  {
+    "group": "synthetic-ar1-train-7",
+    "outcome": {
+      "components": {
+        "causal_feature": 1.0,
+        "financial_accounting": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "spec": {
+      "seed": 7,
+      "split": "train"
+    },
+    "steps": [
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "-1.25221877",
+            "-1.12001852",
+            "1.12001852"
+          ],
+          "context": "Available prices in event order: [100.0, 100.72386, 99.53206, 100.73465, 99.50009, 101.37296, 100.77515, 99.69019, 99.52812]. Use the last rate and the five preceding log rates, with sample standard deviation.",
+          "instruction": "Select the current causal standardized log-price deviation."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "-0.65747272",
+            "-0.64750000",
+            "-1.97241816"
+          ],
+          "context": "An IOC buy for 3 units encounters 1 units at the first eligible ask of 99.7272. Mark at 99.0797. Charge 1 bp of executed notional. Initial position is zero.",
+          "instruction": "Select the marked net P&L in USD after the buy order."
+        }
+      }
+    ]
+  },
+  {
+    "group": "synthetic-ar1-train-7",
+    "outcome": {
+      "components": {
+        "causal_feature": 0.0,
+        "financial_accounting": 1.0
+      },
+      "reward": 0.5,
+      "success": false,
+      "violations": [
+        "causal_feature"
+      ]
+    },
+    "spec": {
+      "seed": 7,
+      "split": "train"
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "-1.25221877",
+            "-1.12001852",
+            "1.12001852"
+          ],
+          "context": "Available prices in event order: [100.0, 100.72386, 99.53206, 100.73465, 99.50009, 101.37296, 100.77515, 99.69019, 99.52812]. Use the last rate and the five preceding log rates, with sample standard deviation.",
+          "instruction": "Select the current causal standardized log-price deviation."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "-0.65747272",
+            "-0.64750000",
+            "-1.97241816"
+          ],
+          "context": "An IOC buy for 3 units encounters 1 units at the first eligible ask of 99.7272. Mark at 99.0797. Charge 1 bp of executed notional. Initial position is zero.",
+          "instruction": "Select the marked net P&L in USD after the buy order."
+        }
+      }
+    ]
+  }
+]
