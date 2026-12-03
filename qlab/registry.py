@@ -113,7 +113,11 @@ def equivalent(a, b, name="root"):
         if type(a) != type(b) or a != b:
             raise ValueError(f"different Boolean value at {name}")
     elif isinstance(a,(float,int)) and isinstance(b,(float,int)):
-        if not math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-10):
+        if type(a) is int:
+            same = a == b
+        else:
+            same = math.isfinite(a) and math.isfinite(b) and math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-10)
+        if not same:
             raise ValueError(f"different numeric value at {name}: {a} vs {b}")
     elif type(a) != type(b) or a != b:
         raise ValueError(f"different value at {name}")
@@ -123,6 +127,10 @@ def _csv(path):
     with path.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.reader(stream))
     def scalar(x):
+        if re.fullmatch(r"[+-]?(0|[1-9]\d*)", x):
+            return int(x)
+        if re.fullmatch(r"[+-]?0\d+", x):
+            return x  # identifiers with significant leading zeros
         try:
             v = float(x)
             return v if math.isfinite(v) else x
@@ -135,12 +143,23 @@ def compare_one(reference, generated, kind):
     if not generated.is_file():
         raise ValueError(f"missing regenerated artifact {generated.name}")
     if kind == "figure":
-        from PIL import Image
+        from PIL import Image, ImageChops, ImageStat
         with Image.open(reference) as original, Image.open(generated) as reproduced:
             if original.format != "PNG" or reproduced.format != "PNG" or original.size != reproduced.size:
                 raise ValueError(f"figure format or size changed: {reference.name}")
-            reproduced.verify()
-        return "figure dimensions and PNG integrity"
+            # Compare the actual visible canvas. Area averaging tolerates small
+            # antialiasing differences while preserving local missing traces.
+            def canvas(im):
+                rgba = im.convert("RGBA")
+                white = Image.new("RGBA", rgba.size, "white")
+                white.alpha_composite(rgba)
+                return white.convert("RGB")
+            delta = ImageChops.difference(canvas(original), canvas(reproduced))
+            tile_size = (math.ceil(delta.width / 32), math.ceil(delta.height / 32))
+            tiles = delta.resize(tile_size, Image.Resampling.BOX)
+            if max(ImageStat.Stat(delta).mean) > 1.0 or max(hi for _, hi in tiles.getextrema()) > 6:
+                raise ValueError(f"rendered figure differs: {reference.name}")
+        return "rendered figure content"
     if kind == "csv":
         equivalent(_csv(reference), _csv(generated), reference.name)
     elif kind in {"json", "benchmark"}:
@@ -149,15 +168,23 @@ def compare_one(reference, generated, kind):
             for v in (a, b):
                 for name in ("direct", "rolling"):
                     timed = v[name]
-                    if (not timed["seconds"] or not all(t > 0 for t in timed["seconds"])
+                    profile = timed.get("profile_separate_pass")
+                    if (not timed["seconds"] or not all(math.isfinite(t) and t > 0 for t in timed["seconds"])
                         or not math.isclose(statistics.median(timed["seconds"]), timed["median_seconds"])
-                        or timed["peak_traced_bytes"] <= 0):
+                        or type(timed["peak_traced_bytes"]) is not int or timed["peak_traced_bytes"] <= 0
+                        or not profile or any(not p["function"] or type(p["calls"]) is not int or p["calls"] < 1
+                            or not math.isfinite(p["self_seconds"]) or p["self_seconds"] < 0 for p in profile)):
                         raise ValueError("invalid timing or memory measurements")
                 if (not math.isclose(v["direct"]["median_seconds"] / v["rolling"]["median_seconds"],
                                      v["median_speedup"]) or not 0 <= v["max_abs_error"] <= 1e-6):
                     raise ValueError("inconsistent benchmark summary")
+                if not all(isinstance(v["environment"].get(k), str) and v["environment"][k]
+                           for k in ("cpu", "system", "python", "numpy", "pandas")):
+                    raise ValueError("missing benchmark environment")
+            if not all(len(b[n]["seconds"]) == len(a[n]["seconds"]) for n in ("direct", "rolling")):
+                raise ValueError("benchmark repetition count changed")
             stable = ("schema_version", "workload", "assets", "observations", "lookbacks",
-                      "outputs", "valid", "first", "last", "frequency", "input_sha256")
+                      "outputs", "valid", "first", "last", "frequency", "input_sha256", "method")
             a, b = ({key: record[key] for key in stable} for record in (a, b))
         elif reference.name == "study.json":
             # The mean study records interpreter/package metadata beside its measured results.
