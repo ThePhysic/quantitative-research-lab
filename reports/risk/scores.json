@@ -1,0 +1,756 @@
+{
+  "primary": {
+    "test": {
+      "intervals": {
+        "10": [
+          -0.20793864231933434,
+          -0.055645949219459374
+        ],
+        "20": [
+          -0.21689097122358925,
+          -0.05204815137548586
+        ],
+        "40": [
+          -0.2256379000796047,
+          -0.04766533332787618
+        ]
+      },
+      "mean": -0.13968412981900072,
+      "n_dates": 1499
+    },
+    "validation": {
+      "intervals": {
+        "10": [
+          -0.22279199173212996,
+          -0.037949723061665976
+        ],
+        "20": [
+          -0.2361402780993379,
+          -0.03666521790902076
+        ],
+        "40": [
+          -0.2502659720834967,
+          -0.020557430429316462
+        ]
+      },
+      "mean": -0.14427217577363505,
+      "n_dates": 1249
+    }
+  },
+  "scores": [
+    {
+      "asset": "DEXCAUS",
+      "calibration_ci95": [
+        0.01801200800533689,
+        0.038692461641094064
+      ],
+      "conditional_after_exception": 0.0975609756097561,
+      "exception_rate": 0.027351567711807873,
+      "exceptions": 41,
+      "mean_es_on_exceptions": 0.009635514295247168,
+      "mean_exception_loss": 0.010038183259095505,
+      "mean_qlike": -9.941980131289096,
+      "mean_quantile_score": 0.0003045275830023252,
+      "model": "filtered_250",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXCAUS",
+      "calibration_ci95": [
+        0.015993995997331558,
+        0.035356904603068715
+      ],
+      "conditional_after_exception": 0.10810810810810811,
+      "exception_rate": 0.024683122081387593,
+      "exceptions": 37,
+      "mean_es_on_exceptions": 0.010054035998356185,
+      "mean_exception_loss": 0.010270281113848872,
+      "mean_qlike": -9.941980131289096,
+      "mean_quantile_score": 0.00029715768988914347,
+      "model": "filtered_500",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXCAUS",
+      "calibration_ci95": [
+        0.004669779853235491,
+        0.01667778519012675
+      ],
+      "conditional_after_exception": 0.06666666666666667,
+      "exception_rate": 0.01000667111407605,
+      "exceptions": 15,
+      "mean_es_on_exceptions": 0.01684956428078396,
+      "mean_exception_loss": 0.014453004032432267,
+      "mean_qlike": -9.738014122604598,
+      "mean_quantile_score": 0.0003215077411183148,
+      "model": "static",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXJPUS",
+      "calibration_ci95": [
+        0.02401601067378252,
+        0.04269513008672448
+      ],
+      "conditional_after_exception": 0.061224489795918366,
+      "exception_rate": 0.03268845897264843,
+      "exceptions": 49,
+      "mean_es_on_exceptions": 0.013461061315948047,
+      "mean_exception_loss": 0.01279374365116166,
+      "mean_qlike": -9.27931560138915,
+      "mean_quantile_score": 0.0003946153414040049,
+      "model": "filtered_250",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXJPUS",
+      "calibration_ci95": [
+        0.022014676450967312,
+        0.0400266844563042
+      ],
+      "conditional_after_exception": 0.043478260869565216,
+      "exception_rate": 0.030687124749833223,
+      "exceptions": 46,
+      "mean_es_on_exceptions": 0.013576795264132862,
+      "mean_exception_loss": 0.01312346168404933,
+      "mean_qlike": -9.27931560138915,
+      "mean_quantile_score": 0.0003941706280735634,
+      "model": "filtered_500",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXJPUS",
+      "calibration_ci95": [
+        0.0200133422281521,
+        0.038692461641094064
+      ],
+      "conditional_after_exception": 0.022727272727272728,
+      "exception_rate": 0.02935290193462308,
+      "exceptions": 44,
+      "mean_es_on_exceptions": 0.017243506463912123,
+      "mean_exception_loss": 0.015588805747930295,
+      "mean_qlike": -9.17658032888542,
+      "mean_quantile_score": 0.00039912638466417933,
+      "model": "static",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXSZUS",
+      "calibration_ci95": [
+        0.018679119412941963,
+        0.03669112741827885
+      ],
+      "conditional_after_exception": 0.04878048780487805,
+      "exception_rate": 0.027351567711807873,
+      "exceptions": 41,
+      "mean_es_on_exceptions": 0.010855052470269523,
+      "mean_exception_loss": 0.010567228909208836,
+      "mean_qlike": -9.601123452548382,
+      "mean_quantile_score": 0.00030693159270148043,
+      "model": "filtered_250",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXSZUS",
+      "calibration_ci95": [
+        0.01467645096731154,
+        0.03135423615743829
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.02268178785857238,
+      "exceptions": 34,
+      "mean_es_on_exceptions": 0.010986017858625874,
+      "mean_exception_loss": 0.011059289823223935,
+      "mean_qlike": -9.601123452548382,
+      "mean_quantile_score": 0.00030750437265041975,
+      "model": "filtered_500",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXSZUS",
+      "calibration_ci95": [
+        0.004669779853235491,
+        0.014009339559706471
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.00867244829886591,
+      "exceptions": 13,
+      "mean_es_on_exceptions": 0.018049363089626066,
+      "mean_exception_loss": 0.015433982205707745,
+      "mean_qlike": -9.44087546807047,
+      "mean_quantile_score": 0.00035848950500651065,
+      "model": "static",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSAL",
+      "calibration_ci95": [
+        0.02068045363575717,
+        0.040693795863909275
+      ],
+      "conditional_after_exception": 0.1111111111111111,
+      "exception_rate": 0.030020013342228154,
+      "exceptions": 45,
+      "mean_es_on_exceptions": 0.014675516764850023,
+      "mean_exception_loss": 0.016005472440099647,
+      "mean_qlike": -8.973681015973591,
+      "mean_quantile_score": 0.0005080895299328181,
+      "model": "filtered_250",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSAL",
+      "calibration_ci95": [
+        0.016010673782521682,
+        0.03402268178785857
+      ],
+      "conditional_after_exception": 0.08333333333333333,
+      "exception_rate": 0.02401601067378252,
+      "exceptions": 36,
+      "mean_es_on_exceptions": 0.01581966789128283,
+      "mean_exception_loss": 0.017272256373852775,
+      "mean_qlike": -8.973681015973591,
+      "mean_quantile_score": 0.0004931472876601999,
+      "model": "filtered_500",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSAL",
+      "calibration_ci95": [
+        0.0066711140760507,
+        0.02268178785857238
+      ],
+      "conditional_after_exception": 0.09523809523809523,
+      "exception_rate": 0.014009339559706471,
+      "exceptions": 21,
+      "mean_es_on_exceptions": 0.025943839691738545,
+      "mean_exception_loss": 0.022520375168091255,
+      "mean_qlike": -8.881305239502547,
+      "mean_quantile_score": 0.0004991121902622678,
+      "model": "static",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSEU",
+      "calibration_ci95": [
+        0.015343562374916611,
+        0.03402268178785857
+      ],
+      "conditional_after_exception": 0.08333333333333333,
+      "exception_rate": 0.02401601067378252,
+      "exceptions": 36,
+      "mean_es_on_exceptions": 0.00935303751453558,
+      "mean_exception_loss": 0.01014117898786744,
+      "mean_qlike": -9.73690469851394,
+      "mean_quantile_score": 0.00031786159789345806,
+      "model": "filtered_250",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSEU",
+      "calibration_ci95": [
+        0.016010673782521682,
+        0.03403935957304861
+      ],
+      "conditional_after_exception": 0.05405405405405406,
+      "exception_rate": 0.024683122081387593,
+      "exceptions": 37,
+      "mean_es_on_exceptions": 0.010300066714057051,
+      "mean_exception_loss": 0.010592699828942941,
+      "mean_qlike": -9.73690469851394,
+      "mean_quantile_score": 0.0003155560629502377,
+      "model": "filtered_500",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSEU",
+      "calibration_ci95": [
+        0.0020013342228152103,
+        0.01067378252168112
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.00600400266844563,
+      "exceptions": 9,
+      "mean_es_on_exceptions": 0.01648552014043441,
+      "mean_exception_loss": 0.015953598306741677,
+      "mean_qlike": -9.575198126634222,
+      "mean_quantile_score": 0.00034526945117847565,
+      "model": "static",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSUK",
+      "calibration_ci95": [
+        0.02134756504336224,
+        0.04536357571714476
+      ],
+      "conditional_after_exception": 0.20408163265306123,
+      "exception_rate": 0.03268845897264843,
+      "exceptions": 49,
+      "mean_es_on_exceptions": 0.012641330258997163,
+      "mean_exception_loss": 0.012397536009774699,
+      "mean_qlike": -9.468144708052483,
+      "mean_quantile_score": 0.0004122211815097836,
+      "model": "filtered_250",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSUK",
+      "calibration_ci95": [
+        0.01801200800533689,
+        0.038692461641094064
+      ],
+      "conditional_after_exception": 0.14285714285714285,
+      "exception_rate": 0.028018679119412943,
+      "exceptions": 42,
+      "mean_es_on_exceptions": 0.013528754373382593,
+      "mean_exception_loss": 0.013554845258590511,
+      "mean_qlike": -9.468144708052483,
+      "mean_quantile_score": 0.0004056362282512902,
+      "model": "filtered_500",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXUSUK",
+      "calibration_ci95": [
+        0.01734489659773182,
+        0.0400266844563042
+      ],
+      "conditional_after_exception": 0.14285714285714285,
+      "exception_rate": 0.028018679119412943,
+      "exceptions": 42,
+      "mean_es_on_exceptions": 0.016715092868467347,
+      "mean_exception_loss": 0.01533769639060412,
+      "mean_qlike": -9.351071543155381,
+      "mean_quantile_score": 0.0003949489435021264,
+      "model": "static",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "equal_weight",
+      "calibration_ci95": [
+        0.0200133422281521,
+        0.03937625083388917
+      ],
+      "conditional_after_exception": 0.11363636363636363,
+      "exception_rate": 0.02935290193462308,
+      "exceptions": 44,
+      "mean_es_on_exceptions": 0.00916087114445378,
+      "mean_exception_loss": 0.009660565642330202,
+      "mean_qlike": -9.89313640057005,
+      "mean_quantile_score": 0.0003003294345799798,
+      "model": "filtered_250",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "equal_weight",
+      "calibration_ci95": [
+        0.018679119412941963,
+        0.03737491661107396
+      ],
+      "conditional_after_exception": 0.11904761904761904,
+      "exception_rate": 0.028018679119412943,
+      "exceptions": 42,
+      "mean_es_on_exceptions": 0.009832230600641584,
+      "mean_exception_loss": 0.010003487529189475,
+      "mean_qlike": -9.89313640057005,
+      "mean_quantile_score": 0.00029651452493511697,
+      "model": "filtered_500",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "equal_weight",
+      "calibration_ci95": [
+        0.00867244829886591,
+        0.024683122081387593
+      ],
+      "conditional_after_exception": 0.08333333333333333,
+      "exception_rate": 0.016010673782521682,
+      "exceptions": 24,
+      "mean_es_on_exceptions": 0.012960500607233671,
+      "mean_exception_loss": 0.012851782762407947,
+      "mean_qlike": -9.867682690169731,
+      "mean_quantile_score": 0.0002936328286344711,
+      "model": "static",
+      "n": 1499,
+      "split": "test"
+    },
+    {
+      "asset": "DEXCAUS",
+      "calibration_ci95": [
+        0.016813450760608487,
+        0.032025620496397116
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.02401921537229784,
+      "exceptions": 30,
+      "mean_es_on_exceptions": 0.010432100955464875,
+      "mean_exception_loss": 0.010535466153395078,
+      "mean_qlike": -9.681380346377487,
+      "mean_quantile_score": 0.00030349161683574684,
+      "model": "filtered_250",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXCAUS",
+      "calibration_ci95": [
+        0.014411529223378704,
+        0.029623698959167333
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.021617293835068056,
+      "exceptions": 27,
+      "mean_es_on_exceptions": 0.010036929254556999,
+      "mean_exception_loss": 0.010332907837857678,
+      "mean_qlike": -9.681380346377487,
+      "mean_quantile_score": 0.00030233276163704704,
+      "model": "filtered_500",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXCAUS",
+      "calibration_ci95": [
+        0.0032025620496397116,
+        0.012810248198558846
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.007205764611689352,
+      "exceptions": 9,
+      "mean_es_on_exceptions": 0.016849564280783963,
+      "mean_exception_loss": 0.016469585029455378,
+      "mean_qlike": -9.551148838554433,
+      "mean_quantile_score": 0.0003275337307104678,
+      "model": "static",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXJPUS",
+      "calibration_ci95": [
+        0.013610888710968775,
+        0.032025620496397116
+      ],
+      "conditional_after_exception": 0.03571428571428571,
+      "exception_rate": 0.02241793434747798,
+      "exceptions": 28,
+      "mean_es_on_exceptions": 0.012220597974901515,
+      "mean_exception_loss": 0.011794552062807606,
+      "mean_qlike": -9.531513395361571,
+      "mean_quantile_score": 0.0003427450053472211,
+      "model": "filtered_250",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXJPUS",
+      "calibration_ci95": [
+        0.01200960768614892,
+        0.02722177742193755
+      ],
+      "conditional_after_exception": 0.041666666666666664,
+      "exception_rate": 0.01921537229783827,
+      "exceptions": 24,
+      "mean_es_on_exceptions": 0.013128296957451732,
+      "mean_exception_loss": 0.012558607415605138,
+      "mean_qlike": -9.531513395361571,
+      "mean_quantile_score": 0.00034602713277581557,
+      "model": "filtered_500",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXJPUS",
+      "calibration_ci95": [
+        0.008006405124099279,
+        0.02722177742193755
+      ],
+      "conditional_after_exception": 0.09523809523809523,
+      "exception_rate": 0.016813450760608487,
+      "exceptions": 21,
+      "mean_es_on_exceptions": 0.017243506463912112,
+      "mean_exception_loss": 0.015938622424493752,
+      "mean_qlike": -9.347510285128257,
+      "mean_quantile_score": 0.00036964061997022427,
+      "model": "static",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXSZUS",
+      "calibration_ci95": [
+        0.020016012810248198,
+        0.03682946357085669
+      ],
+      "conditional_after_exception": 0.05714285714285714,
+      "exception_rate": 0.02802241793434748,
+      "exceptions": 35,
+      "mean_es_on_exceptions": 0.011081002481127474,
+      "mean_exception_loss": 0.010586252541354453,
+      "mean_qlike": -9.063500517045151,
+      "mean_quantile_score": 0.00034317723756847657,
+      "model": "filtered_250",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXSZUS",
+      "calibration_ci95": [
+        0.01521216973578863,
+        0.032025620496397116
+      ],
+      "conditional_after_exception": 0.034482758620689655,
+      "exception_rate": 0.02321857485988791,
+      "exceptions": 29,
+      "mean_es_on_exceptions": 0.011214248371371345,
+      "mean_exception_loss": 0.011065563553203811,
+      "mean_qlike": -9.063500517045151,
+      "mean_quantile_score": 0.00034097407472133374,
+      "model": "filtered_500",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXSZUS",
+      "calibration_ci95": [
+        0.0032025620496397116,
+        0.01521216973578863
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.008807045636509208,
+      "exceptions": 11,
+      "mean_es_on_exceptions": 0.018049363089626066,
+      "mean_exception_loss": 0.01825900187542264,
+      "mean_qlike": -9.045269411690114,
+      "mean_quantile_score": 0.00038106019688310776,
+      "model": "static",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSAL",
+      "calibration_ci95": [
+        0.016012810248198558,
+        0.032045636509207255
+      ],
+      "conditional_after_exception": 0.03333333333333333,
+      "exception_rate": 0.02401921537229784,
+      "exceptions": 30,
+      "mean_es_on_exceptions": 0.014730383615796141,
+      "mean_exception_loss": 0.014701421631026638,
+      "mean_qlike": -9.29750780514584,
+      "mean_quantile_score": 0.0003980455922438322,
+      "model": "filtered_250",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSAL",
+      "calibration_ci95": [
+        0.012810248198558846,
+        0.02802241793434748
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.020016012810248198,
+      "exceptions": 25,
+      "mean_es_on_exceptions": 0.014571065192123199,
+      "mean_exception_loss": 0.01454226506939735,
+      "mean_qlike": -9.29750780514584,
+      "mean_quantile_score": 0.00039305967320118167,
+      "model": "filtered_500",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSAL",
+      "calibration_ci95": [
+        0.0032025620496397116,
+        0.014411529223378704
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.008006405124099279,
+      "exceptions": 10,
+      "mean_es_on_exceptions": 0.025943839691738545,
+      "mean_exception_loss": 0.020822683994481516,
+      "mean_qlike": -9.008148236664283,
+      "mean_quantile_score": 0.0004485262126598952,
+      "model": "static",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSEU",
+      "calibration_ci95": [
+        0.014411529223378704,
+        0.0344275420336269
+      ],
+      "conditional_after_exception": 0.13333333333333333,
+      "exception_rate": 0.02401921537229784,
+      "exceptions": 30,
+      "mean_es_on_exceptions": 0.010259512731555077,
+      "mean_exception_loss": 0.01073293802136613,
+      "mean_qlike": -9.668068693494549,
+      "mean_quantile_score": 0.00033524514314151656,
+      "model": "filtered_250",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSEU",
+      "calibration_ci95": [
+        0.016813450760608487,
+        0.03522818254603683
+      ],
+      "conditional_after_exception": 0.03125,
+      "exception_rate": 0.025620496397117692,
+      "exceptions": 32,
+      "mean_es_on_exceptions": 0.01201229985719369,
+      "mean_exception_loss": 0.011462445740227142,
+      "mean_qlike": -9.668068693494549,
+      "mean_quantile_score": 0.0003281965248726152,
+      "model": "filtered_500",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSEU",
+      "calibration_ci95": [
+        0.007205764611689352,
+        0.02241793434747798
+      ],
+      "conditional_after_exception": 0.0,
+      "exception_rate": 0.014411529223378704,
+      "exceptions": 18,
+      "mean_es_on_exceptions": 0.01648552014043441,
+      "mean_exception_loss": 0.01594680244097095,
+      "mean_qlike": -9.450539265243684,
+      "mean_quantile_score": 0.0003671538713347459,
+      "model": "static",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSUK",
+      "calibration_ci95": [
+        0.017594075260208168,
+        0.0344275420336269
+      ],
+      "conditional_after_exception": 0.0625,
+      "exception_rate": 0.025620496397117692,
+      "exceptions": 32,
+      "mean_es_on_exceptions": 0.01424479550371884,
+      "mean_exception_loss": 0.015336333802433984,
+      "mean_qlike": -9.22453988898178,
+      "mean_quantile_score": 0.0004348823180989514,
+      "model": "filtered_250",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSUK",
+      "calibration_ci95": [
+        0.01521216973578863,
+        0.03282626100880705
+      ],
+      "conditional_after_exception": 0.06666666666666667,
+      "exception_rate": 0.02401921537229784,
+      "exceptions": 30,
+      "mean_es_on_exceptions": 0.0150112035224416,
+      "mean_exception_loss": 0.015612879891862223,
+      "mean_qlike": -9.22453988898178,
+      "mean_quantile_score": 0.00043273555777151665,
+      "model": "filtered_500",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "DEXUSUK",
+      "calibration_ci95": [
+        0.013610888710968775,
+        0.03362690152121697
+      ],
+      "conditional_after_exception": 0.06896551724137931,
+      "exception_rate": 0.02321857485988791,
+      "exceptions": 29,
+      "mean_es_on_exceptions": 0.016715092868467347,
+      "mean_exception_loss": 0.017396154609422405,
+      "mean_qlike": -9.198261554483798,
+      "mean_quantile_score": 0.0004220691888381077,
+      "model": "static",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "equal_weight",
+      "calibration_ci95": [
+        0.016813450760608487,
+        0.03522818254603683
+      ],
+      "conditional_after_exception": 0.09375,
+      "exception_rate": 0.025620496397117692,
+      "exceptions": 32,
+      "mean_es_on_exceptions": 0.007919259763710485,
+      "mean_exception_loss": 0.008080899497793429,
+      "mean_qlike": -10.193544806586466,
+      "mean_quantile_score": 0.0002476370961084886,
+      "model": "filtered_250",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "equal_weight",
+      "calibration_ci95": [
+        0.013610888710968775,
+        0.029623698959167333
+      ],
+      "conditional_after_exception": 0.07407407407407407,
+      "exception_rate": 0.021617293835068056,
+      "exceptions": 27,
+      "mean_es_on_exceptions": 0.008789220739557143,
+      "mean_exception_loss": 0.008390058313612501,
+      "mean_qlike": -10.193544806586466,
+      "mean_quantile_score": 0.00023882084041336425,
+      "model": "filtered_500",
+      "n": 1249,
+      "split": "validation"
+    },
+    {
+      "asset": "equal_weight",
+      "calibration_ci95": [
+        0.0032025620496397116,
+        0.013610888710968775
+      ],
+      "conditional_after_exception": 0.1,
+      "exception_rate": 0.008006405124099279,
+      "exceptions": 10,
+      "mean_es_on_exceptions": 0.012960500607233671,
+      "mean_exception_loss": 0.013156247979370702,
+      "mean_qlike": -10.000402487056634,
+      "mean_quantile_score": 0.000271051246280435,
+      "model": "static",
+      "n": 1249,
+      "split": "validation"
+    }
+  ]
+}

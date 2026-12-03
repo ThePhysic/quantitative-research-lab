@@ -1,0 +1,910 @@
+{
+  "asset_order": [
+    "DEXUSEU",
+    "DEXUSUK",
+    "DEXUSAL",
+    "DEXCAUS",
+    "DEXJPUS",
+    "DEXSZUS"
+  ],
+  "assumptions": [
+    "Zero conditional mean",
+    "No carry, fees or funding",
+    "Fixed six-currency universe",
+    "Equal-weight basket rebalanced each joint date",
+    "Forecasts use modeled release availability of current-vintage H.10 data"
+  ],
+  "confidence": 0.975,
+  "currency": "USD",
+  "dependence": {
+    "correlation": [
+      [
+        1.0,
+        0.7996230356069233,
+        0.6008893640332831,
+        0.6447677274156803,
+        0.59719824786527,
+        0.8261836754262616
+      ],
+      [
+        0.7996230356069233,
+        1.0,
+        0.6634461099962983,
+        0.5758172996768394,
+        0.5538011012845583,
+        0.648760932220026
+      ],
+      [
+        0.6008893640332831,
+        0.6634461099962983,
+        1.0,
+        0.697312689648613,
+        0.35789779398740557,
+        0.444712576569817
+      ],
+      [
+        0.6447677274156803,
+        0.5758172996768394,
+        0.697312689648613,
+        1.0,
+        0.3977691735715598,
+        0.5619051721779655
+      ],
+      [
+        0.59719824786527,
+        0.5538011012845583,
+        0.35789779398740557,
+        0.3977691735715598,
+        1.0,
+        0.6708428567259829
+      ],
+      [
+        0.8261836754262616,
+        0.648760932220026,
+        0.444712576569817,
+        0.5619051721779655,
+        0.6708428567259829,
+        1.0
+      ]
+    ],
+    "covariance": [
+      [
+        2.4144905231537368e-05,
+        1.7938035220723646e-05,
+        1.8546196110867683e-05,
+        1.1777021908420005e-05,
+        1.8386127616537465e-05,
+        2.1403897542905495e-05
+      ],
+      [
+        1.7938035220723646e-05,
+        2.084268409001124e-05,
+        1.9025236027373497e-05,
+        9.771944019542904e-06,
+        1.5841256672790525e-05,
+        1.5615827881746124e-05
+      ],
+      [
+        1.8546196110867683e-05,
+        1.9025236027373497e-05,
+        3.945437395809003e-05,
+        1.62815064516603e-05,
+        1.4085283497613356e-05,
+        1.4727549504034158e-05
+      ],
+      [
+        1.1777021908420005e-05,
+        9.771944019542904e-06,
+        1.62815064516603e-05,
+        1.3817799212094183e-05,
+        9.264234820398553e-06,
+        1.1012501227320154e-05
+      ],
+      [
+        1.8386127616537465e-05,
+        1.5841256672790525e-05,
+        1.4085283497613356e-05,
+        9.264234820398553e-06,
+        3.925707932331898e-05,
+        2.2160690776775046e-05
+      ],
+      [
+        2.1403897542905495e-05,
+        1.5615827881746124e-05,
+        1.4727549504034158e-05,
+        1.1012501227320154e-05,
+        2.2160690776775046e-05,
+        2.7797580889972888e-05
+      ]
+    ],
+    "first": "2024-12-20",
+    "last": "2025-12-19",
+    "observations": 250
+  },
+  "filtered_history": 500,
+  "forecast_mark_date": "2025-12-31",
+  "forecast_origin_utc": "2025-12-30T00:00:00Z",
+  "horizon": "one joint observed FX mark interval",
+  "last_publication_used_utc": "2025-12-23T12:00:00Z",
+  "liquidity": {
+    "cost_convention": "Bps versus midpoint for an immediate sale at best bid",
+    "profiles": [
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date_mean_median_bid_size": 0.342061453125,
+        "date_mean_median_spread_bps": 3.287333615952331,
+        "dates": 8,
+        "mean_bid_crossing_bps": 1.693073017013349,
+        "mean_unpriced_fraction": 0.3101110626164067,
+        "quotes": 594680
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date_mean_median_bid_size": 0.3924137525,
+        "date_mean_median_spread_bps": 3.0326902864219494,
+        "dates": 8,
+        "mean_bid_crossing_bps": 1.573590933552067,
+        "mean_unpriced_fraction": 0.2993110157768128,
+        "quotes": 1116569
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date_mean_median_bid_size": 0.41320684500000004,
+        "date_mean_median_spread_bps": 2.8121884181670755,
+        "dates": 8,
+        "mean_bid_crossing_bps": 1.4371486181306568,
+        "mean_unpriced_fraction": 0.2871545975746247,
+        "quotes": 516691
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date_mean_median_bid_size": 0.0074802950000000005,
+        "date_mean_median_spread_bps": 2.7039200166097013,
+        "dates": 8,
+        "mean_bid_crossing_bps": 1.3901259796360401,
+        "mean_unpriced_fraction": 0.9721354497444477,
+        "quotes": 115156
+      }
+    ],
+    "sessions": [
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2021-01-01",
+        "mean_bid_crossing_bps": 2.575558770219763,
+        "mean_unpriced_fraction": 0.34249714216399574,
+        "median_bid_size": 1.20394965,
+        "median_spread_bps": 4.967494317489324,
+        "quotes": 185890,
+        "shock_size": 1.20394965
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2021-01-01",
+        "mean_bid_crossing_bps": 2.6138967053120954,
+        "mean_unpriced_fraction": 0.9713382532909881,
+        "median_bid_size": 0.025,
+        "median_spread_bps": 5.078562213241713,
+        "quotes": 18697,
+        "shock_size": 1.20394965
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2021-01-01",
+        "mean_bid_crossing_bps": 2.299120526577716,
+        "mean_unpriced_fraction": 0.3081652573016771,
+        "median_bid_size": 1.33343591,
+        "median_spread_bps": 4.454216781612885,
+        "quotes": 90189,
+        "shock_size": 1.20394965
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2021-01-01",
+        "mean_bid_crossing_bps": 2.8320636317775767,
+        "mean_unpriced_fraction": 0.3738741809061541,
+        "median_bid_size": 0.9113315049999999,
+        "median_spread_bps": 5.490581036368875,
+        "quotes": 94894,
+        "shock_size": 1.20394965
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2021-07-01",
+        "mean_bid_crossing_bps": 2.830287789145674,
+        "mean_unpriced_fraction": 0.2156528544328275,
+        "median_bid_size": 0.1858,
+        "median_spread_bps": 5.445761993827895,
+        "quotes": 149709,
+        "shock_size": 0.1858
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2021-07-01",
+        "mean_bid_crossing_bps": 2.7079310516870114,
+        "mean_unpriced_fraction": 0.8829736494954866,
+        "median_bid_size": 0.0139,
+        "median_spread_bps": 5.0522222223572335,
+        "quotes": 15578,
+        "shock_size": 0.1858
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2021-07-01",
+        "mean_bid_crossing_bps": 2.698353105072299,
+        "mean_unpriced_fraction": 0.2090964051366219,
+        "median_bid_size": 0.1851,
+        "median_spread_bps": 5.2322126806289235,
+        "quotes": 73053,
+        "shock_size": 0.1858
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2021-07-01",
+        "mean_bid_crossing_bps": 2.956209460628733,
+        "mean_unpriced_fraction": 0.22295490251273112,
+        "median_bid_size": 0.1861,
+        "median_spread_bps": 5.688433810098284,
+        "quotes": 75998,
+        "shock_size": 0.1858
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2022-01-01",
+        "mean_bid_crossing_bps": 2.014811537751054,
+        "mean_unpriced_fraction": 0.24343050014026768,
+        "median_bid_size": 0.10540755,
+        "median_spread_bps": 4.085192043092704,
+        "quotes": 117634,
+        "shock_size": 0.10540755
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2022-01-01",
+        "mean_bid_crossing_bps": 1.6373803554755957,
+        "mean_unpriced_fraction": 0.9954280887399493,
+        "median_bid_size": 0.0005,
+        "median_spread_bps": 3.267299837813151,
+        "quotes": 14407,
+        "shock_size": 0.10540755
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2022-01-01",
+        "mean_bid_crossing_bps": 1.883903757525041,
+        "mean_unpriced_fraction": 0.2491358977614349,
+        "median_bid_size": 0.1,
+        "median_spread_bps": 3.8832360910728445,
+        "quotes": 55199,
+        "shock_size": 0.10540755
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2022-01-01",
+        "mean_bid_crossing_bps": 2.1316284335169557,
+        "mean_unpriced_fraction": 0.23675787977935614,
+        "median_bid_size": 0.10567222,
+        "median_spread_bps": 4.295674480880735,
+        "quotes": 61849,
+        "shock_size": 0.10540755
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2022-07-01",
+        "mean_bid_crossing_bps": 3.2822317236046668,
+        "mean_unpriced_fraction": 0.3521509264563191,
+        "median_bid_size": 0.275,
+        "median_spread_bps": 6.41525738077876,
+        "quotes": 141774,
+        "shock_size": 0.275
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2022-07-01",
+        "mean_bid_crossing_bps": 2.4821060586866848,
+        "mean_unpriced_fraction": 0.9960837672244288,
+        "median_bid_size": 0.00090393,
+        "median_spread_bps": 4.927332180179663,
+        "quotes": 14305,
+        "shock_size": 0.275
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2022-07-01",
+        "mean_bid_crossing_bps": 2.9222278222886944,
+        "mean_unpriced_fraction": 0.30104284560994915,
+        "median_bid_size": 0.275,
+        "median_spread_bps": 5.9364948974106,
+        "quotes": 66279,
+        "shock_size": 0.275
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2022-07-01",
+        "mean_bid_crossing_bps": 3.5800730358844186,
+        "mean_unpriced_fraction": 0.39545464902425137,
+        "median_bid_size": 0.20791109,
+        "median_spread_bps": 6.958940534407561,
+        "quotes": 74819,
+        "shock_size": 0.275
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2023-01-01",
+        "mean_bid_crossing_bps": 0.3297805655439357,
+        "mean_unpriced_fraction": 0.23444348668958923,
+        "median_bid_size": 0.78531959,
+        "median_spread_bps": 0.604649756628473,
+        "quotes": 58923,
+        "shock_size": 0.78531959
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2023-01-01",
+        "mean_bid_crossing_bps": 0.3106109051593892,
+        "mean_unpriced_fraction": 0.9638804777703194,
+        "median_bid_size": 0.01789209,
+        "median_spread_bps": 0.6037006852002778,
+        "quotes": 5901,
+        "shock_size": 0.78531959
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2023-01-01",
+        "mean_bid_crossing_bps": 0.3313518457415139,
+        "mean_unpriced_fraction": 0.22890377260925734,
+        "median_bid_size": 0.80148547,
+        "median_spread_bps": 0.6047228857376108,
+        "quotes": 27688,
+        "shock_size": 0.78531959
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2023-01-01",
+        "mean_bid_crossing_bps": 0.3282465384525784,
+        "mean_unpriced_fraction": 0.23811743284202733,
+        "median_bid_size": 0.76663007,
+        "median_spread_bps": 0.6044304753845688,
+        "quotes": 30877,
+        "shock_size": 0.78531959
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2023-07-01",
+        "mean_bid_crossing_bps": 0.4423380870949218,
+        "mean_unpriced_fraction": 0.3528120383732009,
+        "median_bid_size": 0.02145295,
+        "median_spread_bps": 0.6593696426216537,
+        "quotes": 139110,
+        "shock_size": 0.02145295
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2023-07-01",
+        "mean_bid_crossing_bps": 0.47143716969282573,
+        "mean_unpriced_fraction": 0.9735406338393167,
+        "median_bid_size": 0.00057199,
+        "median_spread_bps": 0.9809210848987199,
+        "quotes": 13911,
+        "shock_size": 0.02145295
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2023-07-01",
+        "mean_bid_crossing_bps": 0.4052028082883763,
+        "mean_unpriced_fraction": 0.35388483912669044,
+        "median_bid_size": 0.01792236,
+        "median_spread_bps": 0.6568360208873855,
+        "quotes": 60385,
+        "shock_size": 0.02145295
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2023-07-01",
+        "mean_bid_crossing_bps": 0.47007372061747976,
+        "mean_unpriced_fraction": 0.35297390626799446,
+        "median_bid_size": 0.02264674,
+        "median_spread_bps": 0.9810493958370804,
+        "quotes": 78043,
+        "shock_size": 0.02145295
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2024-01-01",
+        "mean_bid_crossing_bps": 0.7530056176309815,
+        "mean_unpriced_fraction": 0.33463411843177926,
+        "median_bid_size": 0.22,
+        "median_spread_bps": 1.6079201552791464,
+        "quotes": 129802,
+        "shock_size": 0.22
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2024-01-01",
+        "mean_bid_crossing_bps": 0.6840335734240728,
+        "mean_unpriced_fraction": 0.9968428278650647,
+        "median_bid_size": 0.00060308,
+        "median_spread_bps": 1.4062719737720906,
+        "quotes": 12984,
+        "shock_size": 0.22
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2024-01-01",
+        "mean_bid_crossing_bps": 0.6972926255891438,
+        "mean_unpriced_fraction": 0.3210468842373161,
+        "median_bid_size": 0.22,
+        "median_spread_bps": 1.4138272303124557,
+        "quotes": 56831,
+        "shock_size": 0.22
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2024-01-01",
+        "mean_bid_crossing_bps": 0.8008597694353115,
+        "mean_unpriced_fraction": 0.3464172377815261,
+        "median_bid_size": 0.22,
+        "median_spread_bps": 1.6402854096612811,
+        "quotes": 72329,
+        "shock_size": 0.22
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "all",
+        "date": "2024-07-01",
+        "mean_bid_crossing_bps": 0.36071337742554016,
+        "mean_unpriced_fraction": 0.3188670595265229,
+        "median_bid_size": 0.34238028,
+        "median_spread_bps": 0.47587700165763824,
+        "quotes": 193727,
+        "shock_size": 0.34238028
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "shallow",
+        "date": "2024-07-01",
+        "mean_bid_crossing_bps": 0.21361201765064508,
+        "mean_unpriced_fraction": 0.996995899730028,
+        "median_bid_size": 0.00047127,
+        "median_spread_bps": 0.3150499354147632,
+        "quotes": 19373,
+        "shock_size": 0.34238028
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "quiet",
+        "date": "2024-07-01",
+        "mean_bid_crossing_bps": 0.259736453962469,
+        "mean_unpriced_fraction": 0.32596087881405034,
+        "median_bid_size": 0.37271102,
+        "median_spread_bps": 0.3159607576738969,
+        "quotes": 87067,
+        "shock_size": 0.34238028
+      },
+      {
+        "asset": "bitstamp:BTCUSD",
+        "condition": "active",
+        "date": "2024-07-01",
+        "mean_bid_crossing_bps": 0.44542954579373956,
+        "mean_unpriced_fraction": 0.314338311817213,
+        "median_bid_size": 0.3162,
+        "median_spread_bps": 0.6392737849802624,
+        "quotes": 105871,
+        "shock_size": 0.34238028
+      }
+    ],
+    "size_convention": "Native displayed bid quantity; session-median shock in same units",
+    "source_description": "The separate liquidity sample covers all 1,116,569 vendor-reconstructed book updates on Bitstamp BTC/USD on January 1 and July 1 of 2021 through 2024. The top-level validity checks excluded 0 rows. The archive groups rows by UTC receipt date. Price is USD per BTC and bid quantity is BTC. Sessions sample eight dates with sparse seasonal coverage. [Source metadata and checksums](../../configs/risk-quotes.json) \u00b7 [Provider schema](https://docs.tardis.dev/downloadable-csv-files/data-types)"
+  },
+  "loss_convention": "negative simple USD spot return on long asset",
+  "profiles": {
+    "DEXCAUS": {
+      "calibration": {
+        "exception_rate_ci95": [
+          0.015993995997331558,
+          0.035356904603068715
+        ],
+        "exceptions": 37,
+        "test_intervals": 1499
+      },
+      "es_loss_fraction": 0.006559768078732359,
+      "sigma_per_interval": 0.0025427463705727927,
+      "var_loss_fraction": 0.004906898858351248
+    },
+    "DEXJPUS": {
+      "calibration": {
+        "exception_rate_ci95": [
+          0.022014676450967312,
+          0.0400266844563042
+        ],
+        "exceptions": 46,
+        "test_intervals": 1499
+      },
+      "es_loss_fraction": 0.01428909142606354,
+      "sigma_per_interval": 0.00528726883966631,
+      "var_loss_fraction": 0.012166676684470992
+    },
+    "DEXSZUS": {
+      "calibration": {
+        "exception_rate_ci95": [
+          0.01467645096731154,
+          0.03135423615743829
+        ],
+        "exceptions": 34,
+        "test_intervals": 1499
+      },
+      "es_loss_fraction": 0.00992668004789393,
+      "sigma_per_interval": 0.004062903412359992,
+      "var_loss_fraction": 0.007461738956981999
+    },
+    "DEXUSAL": {
+      "calibration": {
+        "exception_rate_ci95": [
+          0.016010673782521682,
+          0.03402268178785857
+        ],
+        "exceptions": 36,
+        "test_intervals": 1499
+      },
+      "es_loss_fraction": 0.01101243199835794,
+      "sigma_per_interval": 0.0036775584892809925,
+      "var_loss_fraction": 0.007222417431515077
+    },
+    "DEXUSEU": {
+      "calibration": {
+        "exception_rate_ci95": [
+          0.016010673782521682,
+          0.03403935957304861
+        ],
+        "exceptions": 37,
+        "test_intervals": 1499
+      },
+      "es_loss_fraction": 0.009357963831414927,
+      "sigma_per_interval": 0.003033390717787682,
+      "var_loss_fraction": 0.006852557822878866
+    },
+    "DEXUSUK": {
+      "calibration": {
+        "exception_rate_ci95": [
+          0.01801200800533689,
+          0.038692461641094064
+        ],
+        "exceptions": 42,
+        "test_intervals": 1499
+      },
+      "es_loss_fraction": 0.01096350642838008,
+      "sigma_per_interval": 0.0037586912336685183,
+      "var_loss_fraction": 0.008207152874777314
+    },
+    "equal_weight": {
+      "calibration": {
+        "exception_rate_ci95": [
+          0.018679119412941963,
+          0.03737491661107396
+        ],
+        "exceptions": 42,
+        "test_intervals": 1499
+      },
+      "es_loss_fraction": 0.008418462671422726,
+      "sigma_per_interval": 0.002916912207332337,
+      "var_loss_fraction": 0.0057481813684376335
+    }
+  },
+  "provenance": {
+    "config_sha256": "51dff0493cd43eb9a2598acdc692e86b55e5b506b0413f8954ad3e6010e56066",
+    "daily_panel_sha256": "c309998c8918fbf5b5cafe6080be2766afc4bb8910b8c9561a7e1c33e22c37e5",
+    "liquidity_session_profiles_sha256": "7d3a89e1931db4420d196171280c95f72352725d286df3570ede743b7fa25002"
+  },
+  "schema_version": "1.0.0",
+  "stress_scenarios": [
+    {
+      "compounded_change": {
+        "DEXCAUS": -0.13988673139158603,
+        "DEXJPUS": 0.13859208045254579,
+        "DEXSZUS": -0.09420468557336659,
+        "DEXUSAL": -0.23554828915099857,
+        "DEXUSEU": -0.13463767127956983,
+        "DEXUSUK": -0.15623969213853783,
+        "equal_weight": -0.10496500201051717
+      },
+      "daily_correlation": [
+        [
+          1.0,
+          0.8144078352685871,
+          0.6727506568961853,
+          0.777431510321349,
+          -0.47110904245676816,
+          0.6907915654973693
+        ],
+        [
+          0.8144078352685871,
+          1.0,
+          0.7003731984824224,
+          0.7447022121838225,
+          -0.6138578750544992,
+          0.43136851232853274
+        ],
+        [
+          0.6727506568961853,
+          0.7003731984824224,
+          1.0,
+          0.7469982471354206,
+          -0.8150581109084069,
+          0.18146053478507407
+        ],
+        [
+          0.777431510321349,
+          0.7447022121838225,
+          0.7469982471354206,
+          1.0,
+          -0.5854781398505602,
+          0.38757486533490193
+        ],
+        [
+          -0.47110904245676816,
+          -0.6138578750544992,
+          -0.8150581109084069,
+          -0.5854781398505602,
+          1.0,
+          0.09099002009625538
+        ],
+        [
+          0.6907915654973693,
+          0.43136851232853274,
+          0.18146053478507407,
+          0.38757486533490193,
+          0.09099002009625538,
+          1.0
+        ]
+      ],
+      "end": "2008-11-28",
+      "max_drawdown": {
+        "DEXCAUS": -0.20120537783959214,
+        "DEXJPUS": -0.07802547770700652,
+        "DEXSZUS": -0.11636839094549367,
+        "DEXUSAL": -0.29078593950718223,
+        "DEXUSEU": -0.15545904865305038,
+        "DEXUSUK": -0.20309300571182276,
+        "equal_weight": -0.1376797813807017
+      },
+      "n_intervals": 61,
+      "name": "global_financial_crisis",
+      "ordinary_correlation": {
+        "median": 0.46489000527064944,
+        "n_windows": 5902,
+        "p10": 0.2830733394498506,
+        "p90": 0.6342735895761522
+      },
+      "start": "2008-09-02",
+      "worst_basket_interval": {
+        "end": "2008-10-06",
+        "shocks": {
+          "DEXCAUS": -0.019225537317493435,
+          "DEXJPUS": 0.04444005530317985,
+          "DEXSZUS": -0.014053770949720712,
+          "DEXUSAL": -0.07883870967741946,
+          "DEXUSEU": -0.022292993630573243,
+          "DEXUSUK": -0.020293122886133053,
+          "equal_weight": -0.01837734652636001
+        }
+      }
+    },
+    {
+      "compounded_change": {
+        "DEXCAUS": -0.03594277909567922,
+        "DEXJPUS": 0.011034224798952552,
+        "DEXSZUS": 0.00020684662322922875,
+        "DEXUSAL": 0.004311008468052435,
+        "DEXUSEU": -0.006090355422234572,
+        "DEXUSUK": -0.013773673501330741,
+        "equal_weight": -0.006129204948393974
+      },
+      "daily_correlation": [
+        [
+          1.0,
+          0.6510042906807054,
+          0.581123551977273,
+          0.5390585720251747,
+          0.6823061553407743,
+          0.953267282907593
+        ],
+        [
+          0.6510042906807054,
+          1.0,
+          0.821269164578076,
+          0.682528558571897,
+          0.5377203790017201,
+          0.6528882992958696
+        ],
+        [
+          0.581123551977273,
+          0.821269164578076,
+          1.0,
+          0.7226500741327037,
+          0.46246058061335843,
+          0.5404311386795632
+        ],
+        [
+          0.5390585720251747,
+          0.682528558571897,
+          0.7226500741327037,
+          1.0,
+          0.30001290111628337,
+          0.45667681695285495
+        ],
+        [
+          0.6823061553407743,
+          0.5377203790017201,
+          0.46246058061335843,
+          0.30001290111628337,
+          1.0,
+          0.7124570918016646
+        ],
+        [
+          0.953267282907593,
+          0.6528882992958696,
+          0.5404311386795632,
+          0.45667681695285495,
+          0.7124570918016646,
+          1.0
+        ]
+      ],
+      "end": "2020-04-30",
+      "max_drawdown": {
+        "DEXCAUS": -0.08288052823440395,
+        "DEXJPUS": -0.08004307250538434,
+        "DEXSZUS": -0.05777417393067075,
+        "DEXUSAL": -0.1351067027351971,
+        "DEXUSEU": -0.06462346760070026,
+        "DEXUSUK": -0.12274809160305367,
+        "equal_weight": -0.08667254640284483
+      },
+      "n_intervals": 44,
+      "name": "pandemic_dislocation",
+      "ordinary_correlation": {
+        "median": 0.4655196024935067,
+        "n_windows": 5970,
+        "p10": 0.2751274048287515,
+        "p90": 0.6410208342416734
+      },
+      "start": "2020-03-02",
+      "worst_basket_interval": {
+        "end": "2020-03-12",
+        "shocks": {
+          "DEXCAUS": -0.008724493474655759,
+          "DEXJPUS": -0.008138544525409297,
+          "DEXSZUS": -0.016666666666666496,
+          "DEXUSAL": -0.035626535626535616,
+          "DEXUSEU": -0.017641843971631044,
+          "DEXUSUK": -0.02684876231861566,
+          "equal_weight": -0.018941141097252312
+        }
+      }
+    },
+    {
+      "compounded_change": {
+        "DEXCAUS": -0.04224032292943114,
+        "DEXJPUS": -0.03448740401454975,
+        "DEXSZUS": -0.0384117822668919,
+        "DEXUSAL": -0.07095906782192996,
+        "DEXUSEU": -0.02639208237528745,
+        "DEXUSUK": -0.017100762957117044,
+        "equal_weight": -0.038148768414765
+      },
+      "daily_correlation": [
+        [
+          1.0,
+          0.8812530031006737,
+          0.6002314679157457,
+          0.7333457163538541,
+          0.3717921920831134,
+          0.5221830402417852
+        ],
+        [
+          0.8812530031006737,
+          1.0,
+          0.6435644215546421,
+          0.7077954171964882,
+          0.3794517647948417,
+          0.34303298216455885
+        ],
+        [
+          0.6002314679157457,
+          0.6435644215546421,
+          1.0,
+          0.7736913872368734,
+          0.5402538683836884,
+          0.4230816352179167
+        ],
+        [
+          0.7333457163538541,
+          0.7077954171964882,
+          0.7736913872368734,
+          1.0,
+          0.35823219241543347,
+          0.6277931772999035
+        ],
+        [
+          0.3717921920831134,
+          0.3794517647948417,
+          0.5402538683836884,
+          0.35823219241543347,
+          1.0,
+          0.0014024563566045257
+        ],
+        [
+          0.5221830402417852,
+          0.34303298216455885,
+          0.4230816352179167,
+          0.6277931772999035,
+          0.0014024563566045257,
+          1.0
+        ]
+      ],
+      "end": "2022-10-14",
+      "max_drawdown": {
+        "DEXCAUS": -0.04224032292943114,
+        "DEXJPUS": -0.0424356729085279,
+        "DEXSZUS": -0.04189471589212834,
+        "DEXUSAL": -0.07234486873508339,
+        "DEXUSEU": -0.03868839348195541,
+        "DEXUSUK": -0.06155195089872867,
+        "equal_weight": -0.038148768414765
+      },
+      "n_intervals": 18,
+      "name": "uk_fiscal_event",
+      "ordinary_correlation": {
+        "median": 0.46361502322623205,
+        "n_windows": 6074,
+        "p10": 0.2395261123275466,
+        "p90": 0.675693152022173
+      },
+      "start": "2022-09-20",
+      "worst_basket_interval": {
+        "end": "2022-09-26",
+        "shocks": {
+          "DEXCAUS": -0.011931611495089145,
+          "DEXJPUS": -0.008791969539633016,
+          "DEXSZUS": -0.010882708585247647,
+          "DEXUSAL": -0.011768302002139741,
+          "DEXUSEU": -0.009877559419693371,
+          "DEXUSUK": -0.019961541983334885,
+          "equal_weight": -0.012202282170856301
+        }
+      }
+    }
+  ],
+  "study_id": "risk-fx-liquidity-v1",
+  "volatility_decay": 0.94
+}

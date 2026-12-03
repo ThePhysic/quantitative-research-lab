@@ -1,6 +1,8 @@
 """Construct and validate P6 research calibration artifacts."""
 from __future__ import annotations
 
+from itertools import combinations
+
 import numpy as np
 import pandas as pd
 
@@ -43,12 +45,28 @@ def primary_comparison(outputs, cfg):
 
 def stress_scenarios(returns, cfg):
     scenarios = []
+    stress_day = pd.Series(False, index=returns.index)
+    for start, end in cfg["stress_windows"].values():
+        stress_day.loc[start:end] = True
     for name, (start, end) in cfg["stress_windows"].items():
         sub = returns.loc[start:end]
         if len(sub) < 2:
             raise ValueError(f"Empty stress window {name}")
         worst = sub.equal_weight.idxmin()
+        # Match the length of each event, excluding rolling windows touching
+        # any registered stress episode. Overlapping windows are descriptive.
+        n = len(sub)
+        ordinary = stress_day.rolling(n).sum().eq(0)
+        pair_corr = pd.concat(
+            [returns[a].rolling(n).corr(returns[b]) for a, b in combinations(cfg["assets"], 2)], axis=1)
+        ordinary_mean_corr = pair_corr.dropna().mean(axis=1).loc[ordinary]
+        if ordinary_mean_corr.empty:
+            raise ValueError(f"No ordinary windows comparable in length to {name}")
         scenarios.append(dict(
+            ordinary_correlation=dict(n_windows=len(ordinary_mean_corr),
+                median=float(ordinary_mean_corr.median()),
+                p10=float(ordinary_mean_corr.quantile(.1)),
+                p90=float(ordinary_mean_corr.quantile(.9))),
             name=name, start=str(sub.index.min().date()), end=str(sub.index.max().date()),
             n_intervals=len(sub), compounded_change=(1 + sub).prod().sub(1).to_dict(),
             max_drawdown=sub.apply(drawdown).to_dict(),
@@ -133,6 +151,10 @@ def validate_export(obj):
         if (scenario["n_intervals"] < 2 or set(shock) != sub_assets
                 or not np.isfinite(list(shock.values())).all()):
             raise ValueError("Invalid stress interval")
+        ordinary = scenario["ordinary_correlation"]
+        if (ordinary["n_windows"] < 1 or
+                not -1.00000001 <= ordinary["p10"] <= ordinary["median"] <= ordinary["p90"] <= 1.00000001):
+            raise ValueError("Invalid ordinary-window correlation profile")
         corr = np.asarray(scenario["daily_correlation"])
         if (corr.shape != (len(assets), len(assets)) or not np.isfinite(corr).all()
                 or not np.allclose(corr, corr.T) or not np.allclose(np.diag(corr), 1)):

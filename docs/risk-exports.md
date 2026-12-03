@@ -1,6 +1,6 @@
 # Consuming the empirical risk exports
 
-Run `python -m qlab.risk` from the checkout after acquiring the frozen daily inputs and running `python -m qlab.risk_data` to acquire the eight SHA-256-pinned Bitstamp samples. Both commands accept a cache override (`--cache` for acquisition and `--quote-cache` for analysis). Historical quote files are local-only. The vendor permits own internal research and qualifying non-reconstructible aggregates under clauses 9.1?9.5. [Tardis terms](https://docs.tardis.dev/legal/terms-of-service) The CLI accepts `--config` and `--out`. Its default output contains the generated paper, figure, full score table and a self-describing JSON artifact with schema version 1.0.0. An optional `--quotes PATH` accepts alternate top-of-book rows in a CSV with columns `date, asset, bid, ask, bid_size`. Supply a separate output directory for alternate experiments.
+Run `python -m qlab.risk` from the checkout after acquiring the frozen daily inputs and running `python -m qlab.risk_data` to acquire the eight SHA-256-pinned Bitstamp samples. Both commands accept a cache override (`--cache` for acquisition and `--quote-cache` for analysis). Historical quote files are local-only. The vendor permits own internal research and qualifying non-reconstructible aggregates under clauses 9.1–9.5. [Tardis terms](https://docs.tardis.dev/legal/terms-of-service) The CLI accepts `--config` and `--out`. Its default output contains the generated paper, figure, full score table and a self-describing JSON artifact with schema version 1.0.0. An optional `--quotes PATH` accepts alternate top-of-book rows in a CSV with columns `date, asset, bid, ask, bid_size`. Supply a separate output directory for alternate experiments.
 
 ## P6 interface
 
@@ -24,7 +24,7 @@ daily_tail_loss = calibration["profiles"][asset]["es_loss_fraction"]
 | `forecast_mark_date` | End date of the forecast interval |
 | `profiles` | Conditional standard deviation and upper-tail VaR and ES in fractions of long USD exposure; block-bootstrap held-out exception-rate interval |
 | `dependence` | Sample covariance (squared simple-return units) and Pearson correlation of the 250 most recent joint returns available at the origin |
-| `stress_scenarios` | Historical windows, compounded returns, signed peak-to-trough drawdowns, dependence and simultaneous worst-basket-day simple returns |
+| `stress_scenarios` | Historical windows, compounded returns, signed peak-to-trough drawdowns, dependence, rolling background correlations over matched lengths, and simultaneous worst-basket-day simple returns |
 | `liquidity` | Instrument/date/condition profiles with relative spread in basis points, bid capacity in native quantity, and an unpriced fraction on a specified hypothetical sale |
 | `provenance` | SHA-256 fingerprints of the normalized FX observations, session liquidity summaries and frozen study configuration |
 

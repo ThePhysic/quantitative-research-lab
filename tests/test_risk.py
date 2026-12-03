@@ -117,3 +117,26 @@ def test_quote_volatility_strata_use_preceding_complete_minutes():
     rows = summarize_quotes(quotes).set_index("condition")
     assert rows.loc["active","quotes"] + rows.loc["quiet","quotes"] == len(prices) - 6
 
+def test_individual_impossible_release_is_rejected_even_with_later_joint_publication():
+    data = fixture()
+    first = data.index[0]
+    data.loc[first, "available_at"] = data.loc[first, "date"] - pd.Timedelta(days=1)
+    with pytest.raises(ValueError, match="before observation"):
+        build_panel(data, ["first", "second"])
+
+
+def test_comparable_rolling_correlation_excludes_stress():
+    from qlab.risk_exports import stress_scenarios
+
+    ret, _, _ = build_panel(fixture(), ["first", "second"])
+    span = ret.index[70:80]
+    cfg = {"assets": ["first", "second"],
+           "stress_windows": {"episode": [str(span[0].date()), str(span[-1].date())]}}
+    entry = stress_scenarios(ret, cfg)[0]["ordinary_correlation"]
+    correlations = []
+    for stop in range(10, len(ret) + 1):
+        window = ret.iloc[stop - 10:stop]
+        if window.index.intersection(span).empty:
+            correlations.append(np.corrcoef(window["first"], window["second"])[0, 1])
+    assert entry["n_windows"] == len(correlations)
+    assert entry["median"] == pytest.approx(np.median(correlations))

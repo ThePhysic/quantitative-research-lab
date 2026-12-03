@@ -54,9 +54,9 @@ def build_panel(daily, assets):
         raise ValueError("Missing availability")
     dates = pd.to_datetime(prices.index, utc=True).tz_localize(None)
     times = availability.apply(lambda column: pd.to_datetime(column, utc=True).dt.tz_localize(None))
-    ready = pd.DatetimeIndex(times.max(axis=1).cummax())
-    if np.any(ready < dates):
+    if times.lt(pd.Series(dates, index=times.index), axis=0).any().any():
         raise ValueError("Marks reported available before observation")
+    ready = pd.DatetimeIndex(times.max(axis=1).cummax())
     returns = prices.pct_change(fill_method=None).iloc[1:].copy()
     returns.index = dates[1:]
     returns["equal_weight"] = returns.mean(axis=1)

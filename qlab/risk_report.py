@@ -16,7 +16,7 @@ def write_paper(out, outputs, scores, primary, export, cfg):
     names = {"static": "Fixed", **{f"filtered_{w}": f"Filtered {w}" for w in cfg["tail_windows"]}}
     probability = 100 * cfg["confidence"]
     tails = 100 * (1 - cfg["confidence"])
-    fig, axes = plt.subplots(2, 1, figsize=(9, 5.5), constrained_layout=True)
+    fig, axes = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True, constrained_layout=True)
     axes[0].plot(adaptive.date, 100 * adaptive.loss, color="#526d7a", lw=.55, label="Observed spot loss")
     for m, color in zip(models[:2], ["#912c1f", "#db7819"]):
         s = basket[basket.model == m]
@@ -26,7 +26,8 @@ def write_paper(out, outputs, scores, primary, export, cfg):
     for m, color in zip(models[:2], ["#912c1f", "#db7819"]):
         s = basket[basket.model == m]
         axes[1].plot(s.date, 100*s.exception.rolling(126).mean(), color=color, lw=1, label=names[m])
-    axes[1].axhline(100*(1-cfg["confidence"]), color="#555555", lw=.8, linestyle="--")
+    axes[1].axhline(100*(1-cfg["confidence"]), color="#555555", lw=.8, linestyle="--", label="Nominal rate")
+    axes[1].legend(ncol=3, fontsize=8, frameon=False)
     axes[1].set_ylabel("126-interval breach rate (%)")
     axes[1].set_xlabel("Held-out mark date")
     axes[0].set_title("Equal-weight USD spot basket")
@@ -35,6 +36,8 @@ def write_paper(out, outputs, scores, primary, export, cfg):
     p = primary["test"]
     lo, hi = p["intervals"][str(cfg["block_length"])]
     verdict = "supports" if hi < 0 else "does not support"
+    fixed_tail = basket_scores["static"]
+    filtered_tail = basket_scores[models[1]]
     summary = []
     for m, score in basket_scores.items():
         fmt = lambda v: "—" if v is None else f"{100*v:.2f}%"
@@ -44,10 +47,13 @@ def write_paper(out, outputs, scores, primary, export, cfg):
     scenarios = []
     for s in export["stress_scenarios"]:
         corr = np.asarray(s["daily_correlation"])
+        reference = s["ordinary_correlation"]
         scenarios.append(f"| {s['name'].replace('_', ' ')} | {s['n_intervals']} | "
                          f"{100*s['compounded_change']['equal_weight']:.2f}% | "
                          f"{100*s['max_drawdown']['equal_weight']:.2f}% | "
-                         f"{corr[np.triu_indices(len(corr), 1)].mean():.2f} | {s['worst_basket_interval']['end']} |")
+                         f"{corr[np.triu_indices(len(corr), 1)].mean():.2f} | "
+                         f"{reference['median']:.2f} [{reference['p10']:.2f}, {reference['p90']:.2f}] | "
+                         f"{s['worst_basket_interval']['end']} |")
     profiles = []
     for asset in cfg["assets"]:
         a = export["profiles"][asset]
@@ -69,7 +75,7 @@ The six Federal Reserve H.10 reference series cover EUR, GBP, AUD, CAD, JPY and 
 
 The equal-weight basket assumes constant beginning weights on each interval and ignores financing and trading costs.
 
-An identical unconditional variance can describe two histories with very different recent shocks. We preregistered one directional hypothesis: the specified EWMA forecast would reduce subsequent squared-return QLIKE relative to a static baseline. The research contribution is a reproducible test with explicit publication delays, paired date-level inference, separately scored risk estimates, and reusable scenarios. EWMA and filtered historical simulation are established estimators.
+An unconditional variance assigns the same estimate to histories with very different recent shocks. Our directional hypothesis was that the specified EWMA forecast would reduce subsequent squared-return QLIKE relative to a static baseline. The research contribution is a reproducible test with explicit publication delays, paired date-level inference, separately scored risk estimates, and reusable scenarios. EWMA and filtered historical simulation are established estimators.
 
 ## Forecast and scoring methods
 
@@ -85,17 +91,17 @@ Define loss as the negative simple return. Filter historical losses by their own
 |---|---:|---:|---:|---:|---:|---:|
 {chr(10).join(summary)}
 
-The nominal exception rate is {tails:g}%. The conditional rate uses consecutive basket observations within the held-out period and asks whether breaches cluster. Quantile loss penalizes magnitude and direction of quantile errors. Differences between the average exception loss and ES on those dates are diagnostics conditional on each model's exception set; they cannot by themselves establish joint calibration of VaR and ES. All cross-model and asset-specific tail comparisons are descriptive. [Christoffersen (1998)](https://users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf) · [Fissler and Ziegel (2016)](https://doi.org/10.1214/16-AOS1439)
+The nominal exception rate is {tails:g}%. The {cfg['tail_windows'][0]}-interval filtered model breached on {filtered_tail['exceptions']} dates and the static model breached on {fixed_tail['exceptions']}. Their average quantile losses were {filtered_tail['mean_quantile_score']*1e4:.3f} and {fixed_tail['mean_quantile_score']*1e4:.3f} bp, respectively. The variance comparison and the tail scores answer distinct questions. The conditional rate uses consecutive basket observations within the held-out period and asks whether breaches cluster. Quantile loss penalizes magnitude and direction of quantile errors. Differences between the average exception loss and ES on those dates are diagnostics conditional on each model's exception set; they cannot by themselves establish joint calibration of VaR and ES. All cross-model and asset-specific tail comparisons are descriptive. [Christoffersen (1998)](https://users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf) · [Fissler and Ziegel (2016)](https://doi.org/10.1214/16-AOS1439)
 
 ![Basket losses, forecast quantiles, and rolling exception rates](basket.png)
 
 ## Dependence and preselected stress windows
 
-| Window | Intervals | Basket cumulative change | Basket max drawdown | Mean pairwise correlation | Worst basket interval end |
-|---|---:|---:|---:|---:|---|
+| Window | Intervals | Basket cumulative change | Basket max drawdown | Mean pairwise correlation | Ordinary-window median [10th, 90th pct.] | Worst basket interval end |
+|---|---:|---:|---:|---:|---:|---|
 {chr(10).join(scenarios)}
 
-Scenarios retain the joint six-asset return vector on each window's worst basket date. Window boundaries apply to interval end dates, so the first included return begins at the preceding mark. Daily-rebalanced compounding differs from buy-and-hold cumulative change. Short windows give noisy correlations. Their selection reflects known historical events and provides a retrospective stress comparison. Last-window correlation and covariance matrices, with explicit asset order and calibration dates, accompany the scenarios.
+Scenarios retain the joint six-asset return vector on each window's worst basket date. Window boundaries apply to interval end dates, so the first included return begins at the preceding mark. Daily-rebalanced compounding differs from buy-and-hold cumulative change. Short windows give noisy correlations. Their selection reflects known historical events and provides a retrospective stress comparison. For context, we compute mean pairwise correlation for rolling windows of the same length that touch none of the three named episodes. Their median and 10th and 90th percentiles describe the distribution across overlapping windows. These background windows may include other historically stressed dates. The correlation and covariance matrices at the terminal forecast origin accompany the scenarios.
 
 ## Displayed liquidity under an immediate sale
 
