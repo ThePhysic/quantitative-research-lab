@@ -7,6 +7,8 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import LinearRegression
 from threadpoolctl import threadpool_limits
 
+from .validation import fold_masks
+
 
 DEV = ("DEXUSEU", "DEXUSUK", "DEXUSAL", "DEXCAUS", "DEXJPUS")
 TRANSFER = "DEXSZUS"
@@ -101,8 +103,13 @@ def fit_forecasts(panel: pd.DataFrame, *, training_panel: pd.DataFrame | None = 
         for fold, start, stop in FOLDS:
             cutoff = pd.Timestamp(year=start, month=1, day=1)
             end = pd.Timestamp(year=stop, month=1, day=1)
-            train = training[training.asset.isin(DEV) & training[f"known{h}"].lt(cutoff)]
-            test = clean[clean.decision.ge(cutoff) & clean[f"exit{h}"].lt(end)]
+            bounds = dict(start=cutoff, stop=end, decision="decision",
+                          label_end=f"exit{h}", label_available=f"known{h}")
+            train_mask, eval_mask = fold_masks(clean, **bounds)
+            if training_panel is not None:
+                train_mask, _ = fold_masks(training, **bounds)
+            train = training[training.asset.isin(DEV) & train_mask]
+            test = clean[eval_mask]
             if fold != "final":
                 test = test[test.asset.isin(DEV)]
             if train.empty or test.empty:
