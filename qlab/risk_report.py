@@ -6,8 +6,32 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from .daily import SERIES
+
 
 def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
+    # Normalized inputs for the variance comparison registered in bd1a629.
+    source = export["provenance"]
+    registered = (source["config_sha256"] == "51dff0493cd43eb9a2598acdc692e86b55e5b506b0413f8954ad3e6010e56066"
+                  and source["daily_panel_sha256"] == "c309998c8918fbf5b5cafe6080be2766afc4bb8910b8c9561a7e1c33e22c37e5")
+    count = len(cfg["assets"])
+    currencies = [SERIES[a][1] if a in SERIES else a for a in cfg["assets"]]
+    names_text = ", ".join(currencies[:-1]) + " and " + currencies[-1]
+    comparison = "preregistered" if registered else "exploratory"
+    histories = ", ".join(f"{w} intervals ({w*(1-cfg['confidence']):.2f} observations of tail mass)"
+                          for w in cfg["tail_windows"])
+    source_note = (f"The {count} Federal Reserve H.10 reference series cover {names_text} against USD. "
+                   "Each price measures USD per foreign unit. We retained joint mark dates, inverted USD-base "
+                   "quotes, and computed simple returns between consecutive common endpoints." if registered else
+                   f"The supplied USD spot series cover {names_text}. We retained common mark dates and computed "
+                   "simple returns between consecutive common endpoints.")
+    vintage_note = ("These are current-vintage reference observations with modeled publication times. "
+                   "Revisions and intraday dissemination are unresolved." if registered else
+                   "Timing and vintage assumptions follow the supplied data.")
+    reproduction = ("Run `python -m qlab.risk` to reproduce the analysis offline." if registered and
+                    source["liquidity_session_profiles_sha256"] == "7d3a89e1931db4420d196171280c95f72352725d286df3570ede743b7fa25002" else
+                    "Reproduction requires the same configuration, daily panel and quote sample. The P6 export "
+                    "records their fingerprints. The default CLI reproduces the registered sample.")
     models = ["static"] + [f"filtered_{window}" for window in cfg["tail_windows"]]
     test = outputs.loc[outputs.date >= cfg["test_start"]]
     basket = test[test.asset == "equal_weight"]
@@ -80,7 +104,7 @@ def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
             "January 31 at noon UTC and substitutes the archived JPY quote. The fixed estimators and split "
             "give an adaptive-minus-static QLIKE of "
             f"{alternate['mean']:.5f} [{alo:.5f}, {ahi:.5f}], compared with {p['mean']:.5f} "
-            f"[{lo:.5f}, {hi:.5f}] in the registered run. Basket filtered-{cfg['tail_windows'][0]} "
+            f"[{lo:.5f}, {hi:.5f}] in the {'registered' if registered else 'baseline'} run. Basket filtered-{cfg['tail_windows'][0]} "
             f"exceptions were {b['audited_exceptions']} versus {b['current_exceptions']}. "
             "The comparison reuses the final data and brackets a timing ambiguity. Unsampled "
             "development history retains its current vintage and modeled availability. "
@@ -89,11 +113,11 @@ def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
 
 ## Abstract
 
-We tested whether a fixed-decay variance forecast tracks the next observed USD spot return of six currencies more closely than a pre-2015 unconditional estimate. Across {p['n_dates']:,} held-out joint dates, the adaptive-minus-static QLIKE difference was {p['mean']:.4f}, with a 95% block-bootstrap interval of [{lo:.4f}, {hi:.4f}]. The preregistered comparison {verdict} a reduction in average variance forecast loss. The test evaluates forecast accuracy in this sample. Tail calibration, correlated losses and the separately observed liquidity sample address different risk questions.
+We tested whether a fixed-decay variance forecast tracks the next observed USD spot return of {count} currencies more closely than an unconditional estimate fitted through {cfg['static_end']}. Across {p['n_dates']:,} held-out joint dates, the adaptive-minus-static QLIKE difference was {p['mean']:.4f}, with a 95% block-bootstrap interval of [{lo:.4f}, {hi:.4f}]. The {comparison} comparison {verdict} a reduction in average variance forecast loss. The test evaluates forecast accuracy in this sample. Tail calibration, correlated losses and the separately observed liquidity sample address different risk questions.
 
 ## Observations and hypotheses
 
-The six Federal Reserve H.10 reference series cover EUR, GBP, AUD, CAD, JPY and CHF against USD. Each price measures USD per foreign unit. We retained joint mark dates, inverted USD-base quotes, and computed simple returns between consecutive common endpoints. Returns span variable wall-clock intervals across weekends and market closures. These are current-vintage reference observations with modeled publication times. Revisions and intraday dissemination are unresolved. [Federal Reserve H.10 methodology](https://www.federalreserve.gov/releases/h10/about.htm)
+{source_note} Returns span variable wall-clock intervals across weekends and market closures. {vintage_note} [Federal Reserve H.10 methodology](https://www.federalreserve.gov/releases/h10/about.htm)
 
 The equal-weight basket assumes constant beginning weights on each interval and ignores financing and trading costs.
 
@@ -101,11 +125,11 @@ An unconditional variance assigns the same estimate to histories with very diffe
 
 ## Forecast and scoring methods
 
-For an interval beginning on a joint mark date, use only observations released strictly before 00:00 UTC that day. Build six individual forecasts and a seventh for the basket. The fixed baseline estimates its second moment and empirical tail from returns available through {cfg['static_end']}. Adaptive second moments use a {cfg["burn_in"]}-observation average for initialization, then update as h = {cfg["ewma_lambda"]:.2f} × previous h + {1-cfg["ewma_lambda"]:.2f} × latest squared return. Assume negligible conditional mean. The fixed design was evaluated from {cfg["validation_start"]} until the frozen evaluation beginning {cfg["test_start"]} and ending {cfg["test_end"]}. Adaptive estimators roll forward using subsequently published observations.
+For an interval beginning on a joint mark date, use only observations released strictly before 00:00 UTC that day. Build {count} individual forecasts and one for the basket. The fixed baseline estimates its second moment and empirical tail from returns available through {cfg['static_end']}. Adaptive second moments use a {cfg["burn_in"]}-observation average for initialization, then update as h = {cfg["ewma_lambda"]:.2f} × previous h + {1-cfg["ewma_lambda"]:.2f} × latest squared return. Assume negligible conditional mean. Validation starts on {cfg["validation_start"]}. The evaluation covers mark dates from {cfg["test_start"]} through {cfg["test_end"]}. Adaptive estimators roll forward using subsequently published observations.
 
-For a variance forecast h and subsequently observed return r, loss equals log(h) + r²/h. Squared returns are noisy proxies for conditional second moments. The reported paired difference is invariant to the additive constant in this score. We first average across the six currency series per date, then resample contiguous blocks of {cfg["block_length"]} joint dates. This preserves contemporaneous dependence in a shared USD numeraire. The interval assumes that the historical distribution of these blocks approximates the uncertainty of interest. A permanent structural break could invalidate that approximation. The validation-period mean difference was {primary['validation']['mean']:.4f}. Sensitivity intervals for blocks of 10 and 40 on the final period are [{p['intervals']['10'][0]:.4f}, {p['intervals']['10'][1]:.4f}] and [{p['intervals']['40'][0]:.4f}, {p['intervals']['40'][1]:.4f}]. [Patton (2011)](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf)
+For a variance forecast h and subsequently observed return r, loss equals log(h) + r²/h. Squared returns are noisy proxies for conditional second moments. The reported paired difference is invariant to the additive constant in this score. We first average across the {count} currency series per date, then resample contiguous blocks of {cfg["block_length"]} joint dates. This preserves contemporaneous dependence in a shared USD numeraire. The interval assumes that the historical distribution of these blocks approximates the uncertainty of interest. A permanent structural break could invalidate that approximation. The validation-period mean difference was {primary['validation']['mean']:.4f}. Sensitivity intervals for blocks of 10 and 40 on the final period are [{p['intervals']['10'][0]:.4f}, {p['intervals']['10'][1]:.4f}] and [{p['intervals']['40'][0]:.4f}, {p['intervals']['40'][1]:.4f}]. [Patton (2011)](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf)
 
-Define loss as the negative simple return. Filter historical losses by their own ex-ante standard deviations, estimate the {probability:g}% empirical quantile and the mean worst {tails:g}% probability mass, and rescale both by the current forecast volatility. Tail integration allocates fractional mass at the quantile when necessary. Compare the fixed baseline and two fixed filtered-history lengths. The shorter history supplies {cfg["tail_windows"][1]*(1-cfg["confidence"]):.2f} observations of tail probability mass. The longer one supplies {cfg["tail_windows"][0]*(1-cfg["confidence"]):.2f}. 
+Define loss as the negative simple return. Filter historical losses by their own ex-ante standard deviations, estimate the {probability:g}% empirical quantile and the mean worst {tails:g}% probability mass, and rescale both by the current forecast volatility. Tail integration allocates fractional mass at the quantile when necessary. The filtered histories use {histories}.
 
 {archival_text}## Held-out basket risk
 
@@ -123,7 +147,7 @@ The nominal exception rate is {tails:g}%. The {cfg['tail_windows'][0]}-interval 
 |---|---:|---:|---:|---:|---:|---|
 {chr(10).join(scenarios)}
 
-Scenarios retain the joint six-asset return vector on each window's worst basket date. Window boundaries apply to interval end dates, so the first included return begins at the preceding mark. Daily-rebalanced compounding differs from buy-and-hold cumulative change. Short windows give noisy correlations. Their selection reflects known historical events and provides a retrospective stress comparison. For context, we compute mean pairwise correlation for rolling windows of the same length that touch none of the three named episodes. Their median and 10th and 90th percentiles describe the distribution across overlapping windows. These background windows may include other historically stressed dates. The correlation and covariance matrices at the terminal forecast origin accompany the scenarios.
+Scenarios retain the joint {count}-asset return vector on each window's worst basket date. Window boundaries apply to interval end dates, so the first included return begins at the preceding mark. Daily-rebalanced compounding differs from buy-and-hold cumulative change. Short windows give noisy correlations. Their selection reflects known historical events and provides a retrospective stress comparison. For context, we compute mean pairwise correlation for rolling windows of the same length that touch none of the named episodes. Their median and 10th and 90th percentiles describe the distribution across overlapping windows. These background windows may include other historically stressed dates. The correlation and covariance matrices at the terminal forecast origin accompany the scenarios.
 
 ## Displayed liquidity under an immediate sale
 
@@ -149,6 +173,6 @@ The [P6 calibration](p6-v1.json) includes these estimates, risk-unit definitions
 
 ## Reproduction and scope
 
-Run `python -m qlab.risk` to reproduce the analysis offline. To independently reconstruct the liquidity summaries from raw quote archives, run `python -m qlab.risk_data` followed by `python -m qlab.risk --quote-cache data/raw/risk --out artifacts/risk-from-raw`. The [frozen design](../../docs/risk-protocol.md), [full score table](scores.json) and [P6 contract](../../docs/risk-exports.md) describe the inputs, signed-loss convention and full set of trials. Results depend on common market dates, selected major currencies, reference marks and availability assumptions. The quoted risk excludes interest differentials, counterparty risk and derivatives basis.
+{reproduction} To independently reconstruct the liquidity summaries from raw quote archives, run `python -m qlab.risk_data` followed by `python -m qlab.risk --quote-cache data/raw/risk --out artifacts/risk-from-raw`. The [frozen design](../../docs/risk-protocol.md), [full score table](scores.json) and [P6 contract](../../docs/risk-exports.md) describe the inputs, signed-loss convention and full set of trials. Results depend on common market dates, selected major currencies, reference marks and availability assumptions. The quoted risk excludes interest differentials, counterparty risk and derivatives basis.
 """
     (out / "paper.md").write_text(text, encoding="utf-8", newline="\n")

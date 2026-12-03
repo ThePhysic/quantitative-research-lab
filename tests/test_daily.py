@@ -47,3 +47,13 @@ def test_daily_and_weekly_publication_transitions():
     assert publication_day(date(2008, 12, 30), [date(2009, 1, 5)]) == date(2009, 1, 6)
     with pytest.raises(ValueError, match="No subsequent"):
         publication_day(date(2015, 1, 2), [])
+
+
+def test_revisions_selected_by_availability_within_latest_mark():
+    panel = pd.DataFrame({"asset": ["X"] * 3, "date": pd.to_datetime(["2020-02-03"] * 2 + ["2020-01-31"]),
+                          "available_at": pd.to_datetime(["2020-02-06", "2020-02-05", "2020-02-07"], utc=True),
+                          "close": [5., 4., 8.]})
+    assert as_of(panel, "2020-02-05T00:00Z").close.item() == 4.
+    assert as_of(panel, "2020-02-08T00:00Z").close.item() == 5.
+    with pytest.raises(ValueError, match="Ambiguous"):
+        as_of(pd.concat([panel, panel.iloc[:1]]), "2020-02-08T00:00Z")

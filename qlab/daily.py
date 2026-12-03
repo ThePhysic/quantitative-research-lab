@@ -133,7 +133,10 @@ def as_of(daily, decision_time):
     cutoff = pd.Timestamp(decision_time)
     if cutoff.tzinfo is None:
         raise ValueError("Specify an explicit timezone for a decision")
-    observed = daily.loc[daily.available_at <= cutoff].sort_values(["asset", "date"])
+    observed = daily.loc[daily.available_at <= cutoff]
+    if observed.duplicated(["asset", "date", "available_at"]).any():
+        raise ValueError("Ambiguous observations share an asset, date and availability")
+    observed = observed.sort_values(["asset", "date", "available_at"])
     return observed.drop_duplicates("asset", keep="last").reset_index(drop=True)
 
 

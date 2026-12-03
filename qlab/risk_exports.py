@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from itertools import combinations
+from numbers import Integral
+import re
 
 import numpy as np
 import pandas as pd
@@ -102,7 +104,8 @@ def make_export(daily, outputs, evaluations, liquidity, cfg, provenance):
         "confidence": cfg["confidence"], "horizon": "one joint observed FX mark interval",
         "currency": "USD", "loss_convention": "negative simple USD spot return on long asset",
         "assumptions": ["Zero conditional mean", "No carry, fees or funding",
-                        "Fixed six-currency universe", "Equal-weight basket rebalanced each joint date",
+                        "Fixed six-currency universe" if len(assets) == 6 else f"Fixed {len(assets)}-currency universe",
+                        "Equal-weight basket rebalanced each joint date",
                         "Forecasts use modeled release availability of current-vintage H.10 data"],
         "volatility_decay": cfg["ewma_lambda"], "filtered_history": cfg["tail_windows"][0],
         "profiles": profiles,
@@ -110,11 +113,40 @@ def make_export(daily, outputs, evaluations, liquidity, cfg, provenance):
                        "last": str(cov_sample.index[-1].date()),
                        "covariance": cov_sample.cov().to_numpy().tolist(),
                        "correlation": cov_sample.corr().to_numpy().tolist()},
-        "stress_scenarios": stress_scenarios(ret, cfg),
+        "stress_scenarios": stress_scenarios(ret.loc[:cfg["test_end"]], cfg),
         "liquidity": liquidity,
     }
     validate_export(export)
     return export
+
+
+def _utc_instant(value):
+    instant = pd.Timestamp(value)
+    if pd.isna(instant) or instant.tzinfo is None:
+        raise ValueError("Expected a timezone-aware instant")
+    return instant.tz_convert("UTC")
+
+
+def _mark_date(value):
+    day = pd.Timestamp(value)
+    if pd.isna(day) or day.tzinfo is not None or day != day.normalize():
+        raise ValueError("Expected an observation date")
+    return day.tz_localize("UTC")
+
+
+def _count(value, minimum):
+    return isinstance(value, Integral) and not isinstance(value, bool) and value >= minimum
+
+
+def _matrix(values, size, name):
+    matrix = np.asarray(values, dtype=float)
+    if (matrix.shape != (size, size) or not np.isfinite(matrix).all()
+            or not np.allclose(matrix, matrix.T, rtol=1e-10, atol=1e-14)
+            or np.linalg.eigvalsh(matrix).min() < -1e-12 * np.max(np.abs(matrix))):
+        raise ValueError(f"Invalid {name} matrix")
+    if name == "correlation" and not np.allclose(np.diag(matrix), 1, atol=1e-12, rtol=0):
+        raise ValueError("Invalid correlation diagonal")
+    return matrix
 
 
 def validate_export(obj):
@@ -122,54 +154,84 @@ def validate_export(obj):
     if obj["schema_version"] != "1.0.0" or not 0 < obj["confidence"] < 1:
         raise ValueError("Unknown version or invalid confidence")
     assets = obj["asset_order"]
-    if len(set(assets)) != len(assets) or set(obj["profiles"]) != set(assets) | {"equal_weight"}:
+    if (len(assets) < 2 or "equal_weight" in assets or len(set(assets)) != len(assets)
+            or set(obj["profiles"]) != set(assets) | {"equal_weight"}):
         raise ValueError("Inconsistent instrument axis")
-    published, origin = map(pd.Timestamp, [obj["last_publication_used_utc"], obj["forecast_origin_utc"]])
-    if published >= origin or origin.tzinfo is None or not obj["provenance"]:
+    published, origin = map(_utc_instant, [obj["last_publication_used_utc"], obj["forecast_origin_utc"]])
+    mark = _mark_date(obj["forecast_mark_date"])
+    digests = ("daily_panel_sha256", "liquidity_session_profiles_sha256", "config_sha256")
+    if (published >= origin or origin >= mark or
+            any(not re.fullmatch("[0-9a-fA-F]{64}", str(obj["provenance"].get(k, ""))) for k in digests)):
         raise ValueError("Invalid availability or provenance")
+    if not (0 < obj["volatility_decay"] < 1 and _count(obj["filtered_history"], 1)):
+        raise ValueError("Invalid volatility filter parameters")
     for asset, profile in obj["profiles"].items():
         sigma, q, es = (profile[key] for key in ("sigma_per_interval", "var_loss_fraction", "es_loss_fraction"))
         if not np.isfinite([sigma, q, es]).all() or sigma <= 0 or es < q - 1e-14:
             raise ValueError(f"Invalid scale or upper-tail integral in {asset}")
-        low, high = profile["calibration"]["exception_rate_ci95"]
-        if not 0 <= low <= high <= 1:
-            raise ValueError("Invalid interval")
-    for name in ("covariance", "correlation"):
-        matrix = np.asarray(obj["dependence"][name], dtype=float)
-        if (matrix.shape != (len(assets), len(assets)) or not np.isfinite(matrix).all()
-                or not np.allclose(matrix, matrix.T) or np.linalg.eigvalsh(matrix).min() < -1e-12):
-            raise ValueError(f"Invalid {name} matrix")
-        if name == "correlation" and not np.allclose(np.diag(matrix), 1):
-            raise ValueError("Invalid correlation diagonal")
-
+        calibration = profile["calibration"]
+        low, high = calibration["exception_rate_ci95"]
+        count, hits = calibration["test_intervals"], calibration["exceptions"]
+        if not (_count(count, 1) and _count(hits, 0) and hits <= count and 0 <= low <= high <= 1):
+            raise ValueError("Invalid exception count or interval")
     dependence = obj["dependence"]
-    if dependence["observations"] < 2 or pd.Timestamp(dependence["last"], tz="UTC") >= origin:
+    first, last = map(_mark_date, (dependence["first"], dependence["last"]))
+    if not (_count(dependence["observations"], 2) and first < last <= published):
         raise ValueError("Invalid historical covariance window")
+    size = len(assets)
+    covariance = _matrix(dependence["covariance"], size, "covariance")
+    correlation = _matrix(dependence["correlation"], size, "correlation")
+    if (np.diag(covariance) <= 0).any():
+        raise ValueError("Nonpositive historical variance")
+    sd = np.sqrt(np.diag(covariance))
+    if not np.allclose(covariance / np.outer(sd, sd), correlation, rtol=1e-8, atol=1e-12):
+        raise ValueError("Covariance and correlation disagree")
     for scenario in obj["stress_scenarios"]:
         sub_assets = set(assets) | {"equal_weight"}
         shock = scenario["worst_basket_interval"]["shocks"]
-        if (scenario["n_intervals"] < 2 or set(shock) != sub_assets
-                or not np.isfinite(list(shock.values())).all()):
+        start, end, worst = map(_mark_date, (scenario["start"], scenario["end"], scenario["worst_basket_interval"]["end"]))
+        if (not _count(scenario["n_intervals"], 2) or not start <= worst <= end <= mark or start == end
+                or set(shock) != sub_assets
+                or not np.isfinite(list(shock.values())).all() or min(shock.values()) < -1):
             raise ValueError("Invalid stress interval")
+        if not np.isclose(shock["equal_weight"], np.mean([shock[a] for a in assets]), atol=1e-14, rtol=1e-10):
+            raise ValueError("Inconsistent equal-weight stress shock")
         ordinary = scenario["ordinary_correlation"]
-        if (ordinary["n_windows"] < 1 or
+        if (not _count(ordinary["n_windows"], 1) or
                 not -1.00000001 <= ordinary["p10"] <= ordinary["median"] <= ordinary["p90"] <= 1.00000001):
             raise ValueError("Invalid ordinary-window correlation profile")
-        corr = np.asarray(scenario["daily_correlation"])
-        if (corr.shape != (len(assets), len(assets)) or not np.isfinite(corr).all()
-                or not np.allclose(corr, corr.T) or not np.allclose(np.diag(corr), 1)):
-            raise ValueError("Invalid stress dependence")
+        _matrix(scenario["daily_correlation"], size, "correlation")
         for field in ("compounded_change", "max_drawdown"):
             values = scenario[field]
             if set(values) != sub_assets or not np.isfinite(list(values.values())).all():
                 raise ValueError("Invalid scenario axis or values")
         if any(not -1 <= value <= 0 for value in scenario["max_drawdown"].values()):
             raise ValueError("Invalid signed spot drawdown")
-    if not obj["liquidity"]["profiles"]:
-        raise ValueError("Empty liquidity profiles")
-    for row in obj["liquidity"]["profiles"]:
-        if (row["dates"] < 1 or row["quotes"] < row["dates"]
-                or not np.isfinite(row["mean_bid_crossing_bps"])
-                or row["mean_bid_crossing_bps"] < 0
-                or not 0 <= row["mean_unpriced_fraction"] <= 1):
-            raise ValueError("Invalid quote capacity or cost")
+        if min(scenario["compounded_change"].values()) < -1:
+            raise ValueError("Invalid compounded long spot return")
+    liquidity = obj["liquidity"]
+    if not liquidity["profiles"] or not liquidity["sessions"]:
+        raise ValueError("Empty liquidity profiles or sessions")
+    keys = ["asset", "condition"]
+    profiles = pd.DataFrame(liquidity["profiles"]).set_index(keys).sort_index()
+    sessions = pd.DataFrame(liquidity["sessions"])
+    if (not profiles.index.is_unique or sessions.duplicated([*keys, "date"]).any()
+            or sessions[[*keys, "date"]].isna().any().any()):
+        raise ValueError("Missing or duplicate liquidity identity")
+    for day in sessions.date.unique():
+        _mark_date(day)
+    for column, strict in (("median_spread_bps", False), ("mean_bid_crossing_bps", False),
+                           ("median_bid_size", True), ("shock_size", True)):
+        values = sessions[column].to_numpy(dtype=float)
+        if not np.isfinite(values).all() or (values <= 0 if strict else values < 0).any():
+            raise ValueError(f"Invalid session {column}")
+    if (not sessions.mean_unpriced_fraction.between(0, 1).all() or
+            not all(_count(n, 1) for n in sessions.quotes)):
+        raise ValueError("Invalid session capacity or count")
+    derived = sessions.groupby(keys).agg(
+        dates=("date", "size"), quotes=("quotes", "sum"), mean_bid_crossing_bps=("mean_bid_crossing_bps", "mean"),
+        mean_unpriced_fraction=("mean_unpriced_fraction", "mean"),
+        date_mean_median_spread_bps=("median_spread_bps", "mean"), date_mean_median_bid_size=("median_bid_size", "mean"))
+    if (not profiles.index.equals(derived.index) or not profiles[["dates", "quotes"]].equals(derived[["dates", "quotes"]])
+            or not np.allclose(profiles[derived.columns], derived, atol=1e-14, rtol=1e-10)):
+        raise ValueError("Liquidity summaries disagree with session data")

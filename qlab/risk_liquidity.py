@@ -12,6 +12,13 @@ def summarize_quotes(quotes):
     retrospective shock in native size units, never a predictive trading signal.
     """
     required = ["bid", "ask", "bid_size"]
+    if quotes[["asset", "date"]].isna().any().any():
+        raise ValueError("Quotes require an asset and session date")
+    quotes = quotes.copy()
+    sessions = pd.to_datetime(quotes.date, utc=True, format="mixed")
+    if sessions.isna().any() or not sessions.eq(sessions.dt.normalize()).all():
+        raise ValueError("Expected a UTC session date")
+    quotes["date"] = sessions
     rows = []
     for (asset, session), group in quotes.groupby(["asset", "date"], sort=True):
         values = group[required].to_numpy(dtype=float)
@@ -28,6 +35,8 @@ def summarize_quotes(quotes):
             times = pd.DatetimeIndex(pd.to_datetime(group.receipt_time, utc=True))
             if times.hasnans or not times.is_monotonic_increasing:
                 raise ValueError("Receipt times must be present and ordered within session")
+            if not (times.normalize() == session).all():
+                raise ValueError("Receipt time outside the declared UTC session")
             marks = pd.Series(np.log(mid), index=times).resample("1min").last()
             prior_vol = marks.diff().pow(2).rolling(5, min_periods=5).sum().shift(1)
             # The statistic uses only completed minutes. The session median is
