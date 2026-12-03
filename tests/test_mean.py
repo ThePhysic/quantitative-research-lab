@@ -64,3 +64,29 @@ def test_resampling_and_multiplicity_math():
     x = block_mean(np.arange(40)-19.5, n_boot=299)
     assert x["mean"] == 0 and x["low"] < 0 < x["high"]
     assert x == block_mean(np.arange(40)-19.5, n_boot=299)
+
+def test_final_targets_and_transfer_asset_never_change_fitted_models():
+    from qlab.mean_core import FEATURE_GROUPS, TRANSFER, fit_forecasts
+
+    dates = pd.date_range("2001-01-05", "2025-12-31", freq="28D")
+    rng = np.random.default_rng(109)
+    frames = []
+    for asset in ASSETS:
+        p = pd.DataFrame({"asset": asset, "decision": dates, "entry": dates + pd.Timedelta(days=3),
+                          "entry_px": 1.})
+        for name in sorted({f for field in FEATURE_GROUPS.values() for f in field}):
+            p[name] = rng.normal(size=len(p))
+        for horizon in (1, 4):
+            p[f"ret{horizon}"] = rng.normal(0, .01, len(p))
+            p[f"exit{horizon}"] = p.entry + pd.Timedelta(weeks=horizon)
+            p[f"known{horizon}"] = p[f"exit{horizon}"] + pd.Timedelta(days=9)
+        frames.append(p)
+    sample = pd.concat(frames, ignore_index=True)
+    before, fit_before = fit_forecasts(sample)
+    changed = sample.asset.eq(TRANSFER) | sample.decision.ge("2021-01-01")
+    sample.loc[changed, ["ret1", "ret4"]] *= -100
+    after, fit_after = fit_forecasts(sample)
+    assert fit_before == fit_after
+    assert not before.actual.equals(after.actual)
+    pd.testing.assert_frame_equal(before.drop(columns="actual"), after.drop(columns="actual"))
+
