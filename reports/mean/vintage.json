@@ -1,0 +1,843 @@
+{
+  "audited_fit_and_evaluation": {
+    "held_out_errors": [
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 116.93146884509696,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "mean",
+        "r2_vs_zero": 0.0015814199012891272,
+        "rmse_bps": 116.83897338612876,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear20",
+        "r2_vs_zero": 0.0008143003826319717,
+        "rmse_bps": 116.8838504792982,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear60",
+        "r2_vs_zero": 0.0018467033002322886,
+        "rmse_bps": 116.8234500876945,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "median20",
+        "r2_vs_zero": 0.00032936368656977244,
+        "rmse_bps": 116.91221076941125,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "regime",
+        "r2_vs_zero": 0.002983272643620194,
+        "rmse_bps": 116.75691933957647,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "boost",
+        "r2_vs_zero": 0.013392338353858224,
+        "rmse_bps": 116.1458367186421,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 115.228995913453,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "mean",
+        "r2_vs_zero": -0.0031379347205264807,
+        "rmse_bps": 115.40964484186087,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear20",
+        "r2_vs_zero": -0.0037660927076224038,
+        "rmse_bps": 115.44577354470209,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear60",
+        "r2_vs_zero": -0.002760856216831309,
+        "rmse_bps": 115.3879516204749,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "median20",
+        "r2_vs_zero": -0.004254747006271931,
+        "rmse_bps": 115.47387083241603,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "regime",
+        "r2_vs_zero": -0.007053519242939288,
+        "rmse_bps": 115.63466678863968,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "boost",
+        "r2_vs_zero": -0.003931242971484394,
+        "rmse_bps": 115.45527033680062,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 221.20532608065346,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "mean",
+        "r2_vs_zero": 0.006729255808209045,
+        "rmse_bps": 220.45979613544404,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear20",
+        "r2_vs_zero": 0.008339818998369442,
+        "rmse_bps": 220.28098865347903,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear60",
+        "r2_vs_zero": 0.0014780256541092607,
+        "rmse_bps": 221.04179205805224,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "median20",
+        "r2_vs_zero": 0.007990459408780626,
+        "rmse_bps": 220.31978747816237,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "regime",
+        "r2_vs_zero": 0.00789111008169241,
+        "rmse_bps": 220.33081966773716,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "boost",
+        "r2_vs_zero": 0.010928328975274737,
+        "rmse_bps": 219.9933033509856,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 226.05372820242303,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "mean",
+        "r2_vs_zero": -0.012839059995771951,
+        "rmse_bps": 227.5002586769682,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear20",
+        "r2_vs_zero": -0.013128788658600454,
+        "rmse_bps": 227.53279525424404,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear60",
+        "r2_vs_zero": -0.01500753862357218,
+        "rmse_bps": 227.74366638957068,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "median20",
+        "r2_vs_zero": -0.013239336585471273,
+        "rmse_bps": 227.54520857867882,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "regime",
+        "r2_vs_zero": -0.016810209814620336,
+        "rmse_bps": 227.94581504747484,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "boost",
+        "r2_vs_zero": -0.002870956912055078,
+        "rmse_bps": 226.3779908899157,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      }
+    ],
+    "portfolio_net_2bp": {
+      "equal": -0.11899273459390003,
+      "shrink0": -0.09966167536209225,
+      "shrink50": -0.12414888693257065
+    },
+    "tests": {
+      "mse_gain": {
+        "high": 6.027015600828019e-08,
+        "holm_p": 1.0,
+        "low": -9.643893061303685e-07,
+        "mean": -4.3649533985093407e-07,
+        "p": 0.9515,
+        "weeks": 260
+      },
+      "signed_reversal": {
+        "high": 0.0009400189007603263,
+        "holm_p": 1.0,
+        "low": -0.0009446176241669332,
+        "mean": -1.4900971058085404e-05,
+        "p": 0.5025,
+        "weeks": 241
+      }
+    }
+  },
+  "availability_changes": 84,
+  "max_absolute_revision_bps": 0.7389890629627693,
+  "price_changes": 1,
+  "primary": {
+    "held_out_errors": [
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 116.93146884509696,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "mean",
+        "r2_vs_zero": 0.0015640250918984577,
+        "rmse_bps": 116.83999118710912,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear20",
+        "r2_vs_zero": 0.0008224780127294995,
+        "rmse_bps": 116.88337217238804,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear60",
+        "r2_vs_zero": 0.0018284766877112446,
+        "rmse_bps": 116.82451670043065,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "median20",
+        "r2_vs_zero": 0.00033027776255989405,
+        "rmse_bps": 116.91215731847181,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "regime",
+        "r2_vs_zero": 0.0030315298458345463,
+        "rmse_bps": 116.75409369468424,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "boost",
+        "r2_vs_zero": 0.014497257588446222,
+        "rmse_bps": 116.08078161904092,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 115.228995913453,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "mean",
+        "r2_vs_zero": -0.003046227435644422,
+        "rmse_bps": 115.40436932255358,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear20",
+        "r2_vs_zero": -0.003651024406162051,
+        "rmse_bps": 115.43915620132734,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear60",
+        "r2_vs_zero": -0.0026775997730619228,
+        "rmse_bps": 115.38316135076064,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "median20",
+        "r2_vs_zero": -0.004143605739795886,
+        "rmse_bps": 115.46748088634376,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "regime",
+        "r2_vs_zero": -0.007011195932669745,
+        "rmse_bps": 115.63223688138632,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "boost",
+        "r2_vs_zero": -0.0035077697404359842,
+        "rmse_bps": 115.4309173874984,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 221.20532608065346,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "mean",
+        "r2_vs_zero": 0.006653542399218559,
+        "rmse_bps": 220.4681983987405,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear20",
+        "r2_vs_zero": 0.008342087990265035,
+        "rmse_bps": 220.2807366437314,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear60",
+        "r2_vs_zero": 0.0014070189617753082,
+        "rmse_bps": 221.04965125790054,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "median20",
+        "r2_vs_zero": 0.007958545487353197,
+        "rmse_bps": 220.32333140165755,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "regime",
+        "r2_vs_zero": 0.0077011745702961765,
+        "rmse_bps": 220.35190941130531,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "boost",
+        "r2_vs_zero": 0.01437742959389332,
+        "rmse_bps": 219.60938693607125,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 226.05372820242303,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "mean",
+        "r2_vs_zero": -0.012472972948613714,
+        "rmse_bps": 227.45914038466788,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear20",
+        "r2_vs_zero": -0.01281211563835627,
+        "rmse_bps": 227.4972325846242,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear60",
+        "r2_vs_zero": -0.014665766554767146,
+        "rmse_bps": 227.70532038010464,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "median20",
+        "r2_vs_zero": -0.01291541696638654,
+        "rmse_bps": 227.50883402909713,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "regime",
+        "r2_vs_zero": -0.01662320023449393,
+        "rmse_bps": 227.92485242782982,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "boost",
+        "r2_vs_zero": -0.0028122255407230234,
+        "rmse_bps": 226.3713620786937,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      }
+    ],
+    "portfolio_net_2bp": {
+      "equal": -0.11899273459390003,
+      "shrink0": -0.09892320106701857,
+      "shrink50": -0.12330062514757012
+    },
+    "tests": {
+      "mse_gain": {
+        "high": 6.166492610354366e-08,
+        "holm_p": 1.0,
+        "low": -9.869100159237411e-07,
+        "mean": -4.46154217185893e-07,
+        "p": 0.952,
+        "weeks": 260
+      },
+      "signed_reversal": {
+        "high": 0.0009400189007603263,
+        "holm_p": 1.0,
+        "low": -0.0009446176241669332,
+        "mean": -1.4900971058085404e-05,
+        "p": 0.5025,
+        "weeks": 241
+      }
+    }
+  },
+  "primary_fit_audited_evaluation": {
+    "held_out_errors": [
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 116.93146884509696,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "mean",
+        "r2_vs_zero": 0.0015640250918984577,
+        "rmse_bps": 116.83999118710912,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear20",
+        "r2_vs_zero": 0.0008224780127294995,
+        "rmse_bps": 116.88337217238804,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear60",
+        "r2_vs_zero": 0.0018284766877112446,
+        "rmse_bps": 116.82451670043065,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "median20",
+        "r2_vs_zero": 0.00033027776255989405,
+        "rmse_bps": 116.91215731847181,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "regime",
+        "r2_vs_zero": 0.0030315298458345463,
+        "rmse_bps": 116.75409369468424,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "boost",
+        "r2_vs_zero": 0.014497257588446222,
+        "rmse_bps": 116.08078161904092,
+        "rows": 260,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 115.228995913453,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "mean",
+        "r2_vs_zero": -0.003046227435644422,
+        "rmse_bps": 115.40436932255358,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear20",
+        "r2_vs_zero": -0.003650938221438471,
+        "rmse_bps": 115.43915124487746,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "linear60",
+        "r2_vs_zero": -0.0026777277561929047,
+        "rmse_bps": 115.38316871459216,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "median20",
+        "r2_vs_zero": -0.004143433176838407,
+        "rmse_bps": 115.46747096474951,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "regime",
+        "r2_vs_zero": -0.00701082524173513,
+        "rmse_bps": 115.63221559869054,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 1,
+        "model": "boost",
+        "r2_vs_zero": -0.0035077697404359842,
+        "rmse_bps": 115.4309173874984,
+        "rows": 1300,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 221.20532608065346,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "mean",
+        "r2_vs_zero": 0.006653542399218559,
+        "rmse_bps": 220.4681983987405,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear20",
+        "r2_vs_zero": 0.008342087990265035,
+        "rmse_bps": 220.2807366437314,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear60",
+        "r2_vs_zero": 0.0014070189617753082,
+        "rmse_bps": 221.04965125790054,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "median20",
+        "r2_vs_zero": 0.007958545487353197,
+        "rmse_bps": 220.32333140165755,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "regime",
+        "r2_vs_zero": 0.0077011745702961765,
+        "rmse_bps": 220.35190941130531,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "boost",
+        "r2_vs_zero": 0.01437742959389332,
+        "rmse_bps": 219.60938693607125,
+        "rows": 257,
+        "sample": "CHF transfer"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "zero",
+        "r2_vs_zero": 0.0,
+        "rmse_bps": 226.05372820242303,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "mean",
+        "r2_vs_zero": -0.012472972948613714,
+        "rmse_bps": 227.45914038466788,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear20",
+        "r2_vs_zero": -0.012812363923854875,
+        "rmse_bps": 227.49726046949021,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "linear60",
+        "r2_vs_zero": -0.014666209010940623,
+        "rmse_bps": 227.70537002680462,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "median20",
+        "r2_vs_zero": -0.012915680215057845,
+        "rmse_bps": 227.50886359296464,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "regime",
+        "r2_vs_zero": -0.016623039049998622,
+        "rmse_bps": 227.92483435921122,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      },
+      {
+        "fold": "final",
+        "horizon": 4,
+        "model": "boost",
+        "r2_vs_zero": -0.0028122255407230234,
+        "rmse_bps": 226.3713620786937,
+        "rows": 1285,
+        "sample": "fitted currencies"
+      }
+    ],
+    "portfolio_net_2bp": {
+      "equal": -0.11899273459390003,
+      "shrink0": -0.09891248008426146,
+      "shrink50": -0.12329011461217765
+    },
+    "tests": {
+      "mse_gain": {
+        "high": 6.170661583563444e-08,
+        "holm_p": 1.0,
+        "low": -9.86912845256063e-07,
+        "mean": -4.4611644124355515e-07,
+        "p": 0.952,
+        "weeks": 260
+      },
+      "signed_reversal": {
+        "high": 0.0009400189007603263,
+        "holm_p": 1.0,
+        "low": -0.0009446176241669332,
+        "mean": -1.4900971058085404e-05,
+        "p": 0.5025,
+        "weeks": 241
+      }
+    }
+  },
+  "scope": "Post-registration sensitivity. Same registered horizons, decision rule, models, portfolio constraints, costs and tests."
+}

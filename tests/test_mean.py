@@ -82,6 +82,7 @@ def test_final_targets_and_transfer_asset_never_change_fitted_models():
             p[f"known{horizon}"] = p[f"exit{horizon}"] + pd.Timedelta(days=9)
         frames.append(p)
     sample = pd.concat(frames, ignore_index=True)
+    registered_training = sample.copy()
     before, fit_before = fit_forecasts(sample)
     changed = sample.asset.eq(TRANSFER) | sample.decision.ge("2021-01-01")
     sample.loc[changed, ["ret1", "ret4"]] *= -100
@@ -90,3 +91,10 @@ def test_final_targets_and_transfer_asset_never_change_fitted_models():
     assert not before.actual.equals(after.actual)
     pd.testing.assert_frame_equal(before.drop(columns="actual"), after.drop(columns="actual"))
 
+
+    # A vintage review can change formerly eligible training labels. In the
+    # fixed-fit sensitivity, the original training panel still determines every coefficient.
+    sample.loc[sample.decision.lt("2021"), ["ret1", "ret4"]] += 1
+    frozen, fit_frozen = fit_forecasts(sample, training_panel=registered_training)
+    assert fit_frozen == fit_before
+    pd.testing.assert_frame_equal(before.drop(columns="actual"), frozen.drop(columns="actual"))

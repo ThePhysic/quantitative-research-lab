@@ -91,15 +91,17 @@ def prepare(daily: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True).sort_values(["decision", "asset"])
 
 
-def fit_forecasts(panel: pd.DataFrame) -> tuple[pd.DataFrame, list]:
+def fit_forecasts(panel: pd.DataFrame, *, training_panel: pd.DataFrame | None = None) -> tuple[pd.DataFrame, list]:
+    """Optionally reproduce original fits against an independently constructed evaluation vintage."""
     forecasts, fits = [], []
     cols = sorted({k for vs in FEATURE_GROUPS.values() for k in vs})
     for h in (1, 4):
         clean = panel.dropna(subset=[*cols, f"ret{h}", f"known{h}"])
+        training = clean if training_panel is None else training_panel.dropna(subset=[*cols, f"ret{h}", f"known{h}"])
         for fold, start, stop in FOLDS:
             cutoff = pd.Timestamp(year=start, month=1, day=1)
             end = pd.Timestamp(year=stop, month=1, day=1)
-            train = clean[clean.asset.isin(DEV) & clean[f"known{h}"].lt(cutoff)]
+            train = training[training.asset.isin(DEV) & training[f"known{h}"].lt(cutoff)]
             test = clean[clean.decision.ge(cutoff) & clean[f"exit{h}"].lt(end)]
             if fold != "final":
                 test = test[test.asset.isin(DEV)]

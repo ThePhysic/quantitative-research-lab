@@ -16,7 +16,7 @@ from .mean_report import render
 from .mean_stats import development_diagnostics, pair_study, summarize
 
 
-def run(daily: pd.DataFrame, output: Path) -> dict:
+def run(daily: pd.DataFrame, output: Path, *, audited_daily: pd.DataFrame | None = None) -> dict:
     root = Path(__file__).resolve().parents[1]
     protocol = (root / "configs" / "mean-protocol.md").read_text(encoding="utf-8")
     frame = daily.loc[daily.asset.isin(ASSETS), ["date", "asset", "available_at", "close"]].copy()
@@ -44,6 +44,12 @@ def run(daily: pd.DataFrame, output: Path) -> dict:
     dated = processed[processed.asset.eq(DEV[0])].set_index("decision").exit1.reindex(
         sorted(pred.query("horizon == 1 and fold == 'final' and asset in @DEV").decision.unique()))
     render(output, result, dated)
+    if audited_daily is not None:
+        from .mean_vintage import sensitivity, section
+        audit = sensitivity(frame, audited_daily, processed, result)
+        (output/"vintage.json").write_text(json.dumps(audit, allow_nan=False, indent=2, sort_keys=True)+"\n", encoding="utf-8")
+        with (output/"paper.md").open("a", encoding="utf-8") as paper:
+            paper.write("\n" + section(audit))
     trials = pd.DataFrame(result["errors"]).sort_values(["fold","horizon","sample","model"])
     trials.to_csv(output/"trials.csv", index=False, lineterminator="\n", float_format="%.12g")
     return result
@@ -55,7 +61,8 @@ def main():
     args = parser.parse_args()
     from .daily import load_daily
 
-    run(load_daily(), args.output)
+    from .daily_vintages import load_audited_daily
+    run(load_daily(), args.output, audited_daily=load_audited_daily())
     print(args.output/"paper.md")
 
 
