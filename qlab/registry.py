@@ -1,0 +1,209 @@
+"""Verify released evidence or reproduce a registered experiment in a fresh directory."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import platform
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "configs/experiments.json"
+TEXT_SUFFIXES = {".md", ".csv", ".toml", ".lock", ".json", ".py", ".yml"}
+
+
+def digest(path: Path) -> str:
+    """Text hashes ignore operating-system newline convention; binaries hash verbatim."""
+    raw = path.read_bytes()
+    if path.suffix in TEXT_SUFFIXES:
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def local(root, relative):
+    rel = Path(relative)
+    path = (root / rel).resolve()
+    if rel.is_absolute() or not path.is_relative_to(root.resolve()):
+        raise ValueError(f"path escapes the checkout: {relative}")
+    return path
+
+
+def validate(registry):
+    if registry.get("schema") != "qlab.experiments/v1" or not registry.get("experiments"):
+        raise ValueError("invalid or empty experiment registry")
+    catalog = registry["sha256"]
+    referenced = set()
+    for name, spec in registry["experiments"].items():
+        if not re.fullmatch(r"[a-z][a-z0-9-]+", name) or not spec.get("commands") or not spec.get("outputs"):
+            raise ValueError(f"incomplete experiment: {name}")
+        freeze = spec.get("registration")
+        if freeze is not None and (not re.fullmatch("[0-9a-f]{40}", freeze["commit"])
+                                  or freeze["path"] not in spec["inputs"]):
+            raise ValueError(f"invalid registration: {name}")
+        if spec["trials"] not in [p["reference"] for p in spec["outputs"]]:
+            raise ValueError(f"unregistered trials: {name}")
+        for command in spec["commands"]:
+            if not command or not re.fullmatch(r"qlab\.[a-zA-Z0-9_]+", command[0]):
+                raise ValueError(f"invalid Python module in {name}")
+        referenced.update(spec["inputs"])
+        for out in spec["outputs"]:
+            referenced.add(out["reference"])
+            local(ROOT, out["generated"])
+            if out["compare"] not in {"json", "csv", "text", "binary", "figure", "benchmark"}:
+                raise ValueError(f"unknown comparison for {out['reference']}")
+    if referenced != set(catalog) or any(not re.fullmatch("[0-9a-f]{64}", h) for h in catalog.values()):
+        raise ValueError("registry references and checksum catalogue disagree")
+    for name in catalog:
+        local(ROOT, name)
+    return registry
+
+
+def verify(registry, names, root=ROOT, *, include_outputs=True):
+    required = set()
+    for name in names:
+        s = registry["experiments"][name]
+        required.update(s["inputs"])
+        if include_outputs:
+            required.update(o["reference"] for o in s["outputs"])
+    failures = []
+    for path in sorted(required):
+        ref = local(root, path)
+        if not ref.is_file() or digest(ref) != registry["sha256"][path]:
+            failures.append(path)
+    if failures:
+        raise ValueError("Missing or modified registered evidence: " + ", ".join(failures))
+    return len(required)
+
+
+def equivalent(a, b, name="root"):
+    if isinstance(a, dict) and isinstance(b, dict) and a.keys() == b.keys():
+        for k in a:
+            equivalent(a[k], b[k], f"{name}.{k}")
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for i, (x, y) in enumerate(zip(a,b)):
+            equivalent(x, y, f"{name}[{i}]")
+    elif type(a) is bool or type(b) is bool:
+        if type(a) != type(b) or a != b:
+            raise ValueError(f"different Boolean value at {name}")
+    elif isinstance(a,(float,int)) and isinstance(b,(float,int)):
+        if not math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-10):
+            raise ValueError(f"different numeric value at {name}: {a} vs {b}")
+    elif type(a) != type(b) or a != b:
+        raise ValueError(f"different value at {name}")
+
+
+def _csv(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.reader(stream))
+    def scalar(x):
+        try:
+            v = float(x)
+            return v if math.isfinite(v) else x
+        except ValueError:
+            return x
+    return [[scalar(x) for x in line] for line in rows]
+
+
+def compare_one(reference, generated, kind):
+    if not generated.is_file():
+        raise ValueError(f"missing regenerated artifact {generated.name}")
+    if kind == "figure":
+        from PIL import Image
+        with Image.open(reference) as original, Image.open(generated) as reproduced:
+            if original.format != "PNG" or reproduced.format != "PNG" or original.size != reproduced.size:
+                raise ValueError(f"figure format or size changed: {reference.name}")
+            reproduced.verify()
+        return "figure dimensions and PNG integrity"
+    if kind == "csv":
+        equivalent(_csv(reference), _csv(generated), reference.name)
+    elif kind in {"json", "benchmark"}:
+        a, b = (json.loads(p.read_text(encoding="utf-8")) for p in (reference,generated))
+        if kind == "benchmark":
+            for v in (a,b):
+                if not all(x > 0 for x in v["direct"]["seconds"]+v["rolling"]["seconds"]):
+                    raise ValueError("invalid timing measurements")
+                if not math.isclose(v["direct"]["median_seconds"]/v["rolling"]["median_seconds"],
+                                    v["median_speedup"]) or v["max_abs_error"] > 1e-6:
+                    raise ValueError("inconsistent benchmark summary")
+                for k in ("direct","rolling","environment","median_speedup"):
+                    del v[k]
+        elif reference.name == "study.json":
+            # The mean study records interpreter/package metadata beside its measured results.
+            for v in (a,b):
+                v.pop("python_version")
+                v.pop("versions")
+        equivalent(a,b,reference.name)
+    elif digest(reference) != digest(generated):
+        raise ValueError(f"output differs: {reference.name}")
+    return kind
+
+
+def compare(spec, out, root=ROOT):
+    for o in spec["outputs"]:
+        yield o["reference"], compare_one(local(root,o["reference"]), local(out,o["generated"]), o["compare"])
+
+
+def run(registry, name, destination, root=ROOT):
+    spec = registry["experiments"][name]
+    verify(registry, [name], root)
+    destination = destination.resolve()
+    if destination.exists():
+        raise ValueError(f"choose a new output directory: {destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".qlab-", dir=destination.parent) as temp:
+        stage = Path(temp)/"results"
+        stage.mkdir()
+        started = datetime.now(timezone.utc)
+        clock = time.perf_counter()
+        for cmd in spec["commands"]:
+            args = [s.replace("{out}",str(stage)) for s in cmd]
+            subprocess.run([sys.executable, "-m", *args], cwd=root, check=True)
+        checks = dict(compare(spec, stage, root))
+        provenance = {"experiment":name, "protocol":spec.get("registration"), "commands":spec["commands"],
+                      "started_utc":started.isoformat(), "elapsed_seconds":time.perf_counter()-clock,
+                      "inputs_sha256":{p:registry["sha256"][p] for p in spec["inputs"]},
+                      "environment":{"python":platform.python_version(), "system":platform.platform(),
+                                     "cpu":platform.processor() or platform.machine()},
+                      "comparisons":checks}
+        (stage/"reproduction.json").write_text(json.dumps(provenance, indent=2)+"\n", encoding="utf-8")
+        stage.rename(destination)
+    return destination
+
+
+def main():
+    registry = validate(json.loads(REGISTRY.read_text(encoding="utf-8")))
+    specs = registry["experiments"]
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list")
+    check = sub.add_parser("verify")
+    check.add_argument("experiment", nargs="?", choices=sorted(specs))
+    for command in ("run","compare"):
+        s = sub.add_parser(command)
+        s.add_argument("experiment", choices=sorted(specs))
+        s.add_argument("output", type=Path)
+    a = p.parse_args()
+    if a.cmd == "list":
+        for name,spec in specs.items():
+            print(f"{name:<14} {spec['title']}")
+    elif a.cmd == "verify":
+        n = verify(registry, [a.experiment] if a.experiment else specs)
+        print(f"Verified {n} registered inputs and artifacts.")
+    elif a.cmd == "run":
+        print(run(registry,a.experiment,a.output))
+    else:
+        verify(registry,[a.experiment])
+        for path, kind in compare(specs[a.experiment], a.output):
+            print(f"{kind:<35} {path}")
+
+
+if __name__ == "__main__":
+    main()
