@@ -7,9 +7,10 @@ uv sync --frozen --extra test
 uv run --offline --frozen --extra test python -m pytest -q
 uv run --offline --frozen --extra test python -m qlab.registry list
 uv run --offline --frozen --extra test python -m qlab.registry verify
+uv run --offline --frozen --extra test python -m qlab.registry history
 ```
 
-The final command checks every registered input, analysis module, protocol, and released artifact against its recorded SHA-256. It works offline from a checkout and requires no exchange credentials. UTF-8 text hashes normalize CRLF to LF. Archive and image hashes cover the exact bytes. Study-specific origin commits, source manifests, horizons, and trial records are linked below. The environment records and full argument vectors are available in the [machine-readable experiment registry](../configs/experiments.json).
+The verify command checks every registered input, analysis module, protocol, and released artifact against its recorded SHA-256. It works offline from a checkout and requires no exchange credentials. UTF-8 text hashes normalize CRLF to LF. Archive and image hashes cover the exact bytes. In a full clone, the history command verifies that each frozen research protocol matches its original Git object and that the registration is an ancestor of the current revision. Study-specific origin commits, source manifests, horizons, and trial records are linked below. The environment records and full argument vectors are available in the [machine-readable experiment registry](../configs/experiments.json).
 
 ## Run the studies
 
@@ -37,6 +38,22 @@ The P1 reproduction directory contains both sides of a local evaluator demonstra
 
 ## Check results and data lineage
 
-Use `python -m qlab.registry compare STUDY OUTPUT` to compare an existing reproduction directory. JSON and CSV comparisons check schema, labels and every registered value using relative tolerance 10⁻⁷ and absolute tolerance 10⁻¹⁰ for numeric values. Benchmark comparisons check the dataset fingerprint, workload size, valid count, numerical-equivalence bound and internal timing arithmetic. Wall time, traced allocation and profiler timing can vary with hardware and load. For regenerated figures the comparison checks PNG integrity and dimensions while the release verification checks exact image content. Inspect plots alongside their registered numerical tables. A clean Windows clone of the frozen mean-reversion study reproduced the complete numerical JSON, trial table, paper and figure exactly after text newline normalization.
+Use `python -m qlab.registry compare STUDY OUTPUT` to compare an existing reproduction directory. JSON and CSV comparisons check schema, labels and every registered value using relative tolerance 10⁻⁷ and absolute tolerance 10⁻¹⁰ for numeric values. Benchmark comparisons check the dataset fingerprint, workload size, valid count, numerical-equivalence bound and internal timing arithmetic. Wall time, traced allocation and profiler timing can vary with hardware and load. For regenerated figures the comparison checks PNG integrity and dimensions while the release verification checks exact image content. Inspect plots alongside their registered numerical tables. Independent Windows clones reproduced the original mean-reversion outputs and all seven microstructure artifacts exactly after text newline normalization. The mean-reversion paper subsequently added a labeled [archived-release sensitivity](../reports/mean/vintage.json). The release registry checks the current versions.
 
 For the independent Federal Reserve acquisition, run `python -m qlab.daily fetch --cache data/raw --snapshot work/rebuilt-h10.csv.gz`. The source manifest and event/publication semantics document the snapshot and its vintage limitations. The order-book study and liquidity stress analysis use a distinct market and instrument from the FX panel. To rederive the eight risk session summaries from full quotes, run `python -m qlab.risk_data --cache data/raw/risk`, then `python -m qlab.risk --quote-cache data/raw/risk --out work/risk-from-raw` and `python -m qlab.registry compare risk work/risk-from-raw`. [H.10 provenance](daily-data.md) · [Quote archive hashes](../configs/risk-quotes.json) · [Risk export contract](risk-exports.md)
+
+## Reuse chronological validation
+
+`qlab.validation.fold_masks` accepts decision, outcome-end and outcome-publication columns along with the evaluation interval. The FX study uses its expanding training window. To use the preceding two years of eligible observations with a seven-day separation before the test interval:
+
+```python
+from qlab.validation import fold_masks
+
+training, evaluating = fold_masks(
+    observations, start="2021-01-01", stop="2022-01-01",
+    decision="decision", label_end="outcome_end", label_available="outcome_available",
+    lookback="730D", embargo="7D",
+)
+```
+
+Labels that overlap the boundary or were still unreleased at the training cutoff are purged. A test observation enters a retrospective score only when its realized label ends inside the test interval. Each training fold fits its own model and fitted transformations.

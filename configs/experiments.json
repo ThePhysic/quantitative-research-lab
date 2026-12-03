@@ -1,0 +1,361 @@
+{
+  "schema": "qlab.experiments/v1",
+  "experiments": {
+    "mean-reversion": {
+      "title": "Conditional FX mean reversion and constrained allocation",
+      "registration": {
+        "commit": "ccfe7ce119df26608dd13c613f7bb02ceb35f88d",
+        "path": "configs/mean-protocol.md"
+      },
+      "inputs": [
+        "pyproject.toml",
+        "uv.lock",
+        "configs/daily.json",
+        "data/snapshots/h10-2001-2025.csv.gz",
+        "qlab/daily.py",
+        "data/manifests/daily-vintage-audit.json",
+        "qlab/daily_vintages.py",
+        "qlab/mean_vintage.py",
+        "qlab/validation.py",
+        "configs/mean-protocol.md",
+        "qlab/mean.py",
+        "qlab/mean_core.py",
+        "qlab/mean_portfolio.py",
+        "qlab/mean_stats.py",
+        "qlab/mean_report.py"
+      ],
+      "commands": [
+        [
+          "qlab.mean",
+          "--output",
+          "{out}"
+        ]
+      ],
+      "trials": "reports/mean/trials.csv",
+      "outputs": [
+        {
+          "reference": "reports/mean/paper.md",
+          "generated": "paper.md",
+          "compare": "text"
+        },
+        {
+          "reference": "reports/mean/study.json",
+          "generated": "study.json",
+          "compare": "json"
+        },
+        {
+          "reference": "reports/mean/trials.csv",
+          "generated": "trials.csv",
+          "compare": "csv"
+        },
+        {
+          "reference": "reports/mean/results.png",
+          "generated": "results.png",
+          "compare": "figure"
+        },
+        {
+          "reference": "reports/mean/vintage.json",
+          "generated": "vintage.json",
+          "compare": "json"
+        }
+      ],
+      "environment_record": "reports/mean/study.json:versions, reports/benchmark.json environment (same research host)"
+    },
+    "risk": {
+      "title": "FX market risk calibration and displayed liquidity stress",
+      "registration": {
+        "commit": "bd1a6295879695b8137d2219d388a515bd8b6da9",
+        "path": "configs/risk.json"
+      },
+      "inputs": [
+        "pyproject.toml",
+        "uv.lock",
+        "configs/daily.json",
+        "data/snapshots/h10-2001-2025.csv.gz",
+        "qlab/daily.py",
+        "data/manifests/daily-vintage-audit.json",
+        "qlab/daily_vintages.py",
+        "docs/risk-protocol.md",
+        "configs/risk.json",
+        "configs/risk-quotes.json",
+        "configs/risk-profiles.json",
+        "data/snapshots/risk-btcusd-liquidity-v1.json",
+        "qlab/risk.py",
+        "qlab/risk_data.py",
+        "qlab/risk_exports.py",
+        "qlab/risk_liquidity.py",
+        "qlab/risk_models.py",
+        "qlab/risk_report.py"
+      ],
+      "commands": [
+        [
+          "qlab.risk",
+          "--out",
+          "{out}"
+        ]
+      ],
+      "trials": "reports/risk/scores.json",
+      "outputs": [
+        {
+          "reference": "reports/risk/paper.md",
+          "generated": "paper.md",
+          "compare": "text"
+        },
+        {
+          "reference": "reports/risk/p6-v1.json",
+          "generated": "p6-v1.json",
+          "compare": "json"
+        },
+        {
+          "reference": "reports/risk/scores.json",
+          "generated": "scores.json",
+          "compare": "json"
+        },
+        {
+          "reference": "reports/risk/basket.png",
+          "generated": "basket.png",
+          "compare": "figure"
+        }
+      ],
+      "environment_record": "uv.lock, reports/benchmark.json environment (same research host)"
+    },
+    "microstructure": {
+      "title": "Incremental predictive information in Bitstamp books and trade flow",
+      "registration": {
+        "commit": "01c1996478c602d394c9b18a6ce37cfb45ddb6b2",
+        "path": "configs/micro.json"
+      },
+      "inputs": [
+        "pyproject.toml",
+        "uv.lock",
+        "configs/micro.json",
+        "configs/micro-sources.json",
+        "qlab/micro.py",
+        "qlab/micro_data.py",
+        "qlab/micro_features.py",
+        "qlab/micro_models.py",
+        "qlab/micro_paper.py"
+      ],
+      "source_cache": "data/raw/micro",
+      "commands": [
+        [
+          "qlab.micro",
+          "fetch",
+          "--raw",
+          "{cache}"
+        ],
+        [
+          "qlab.micro",
+          "run",
+          "--raw",
+          "{cache}",
+          "--output",
+          "{out}"
+        ]
+      ],
+      "trials": "reports/micro/trials.csv",
+      "outputs": [
+        {
+          "reference": "reports/micro/paper.md",
+          "generated": "paper.md",
+          "compare": "text"
+        },
+        {
+          "reference": "reports/micro/coverage.csv",
+          "generated": "coverage.csv",
+          "compare": "csv"
+        },
+        {
+          "reference": "reports/micro/trials.csv",
+          "generated": "trials.csv",
+          "compare": "csv"
+        },
+        {
+          "reference": "reports/micro/execution.csv",
+          "generated": "execution.csv",
+          "compare": "csv"
+        },
+        {
+          "reference": "reports/micro/strata.csv",
+          "generated": "strata.csv",
+          "compare": "csv"
+        },
+        {
+          "reference": "reports/micro/summary.json",
+          "generated": "summary.json",
+          "compare": "json"
+        },
+        {
+          "reference": "reports/micro/brier.png",
+          "generated": "brier.png",
+          "compare": "figure"
+        }
+      ],
+      "environment_record": "uv.lock, reports/benchmark.json environment (same research host)"
+    },
+    "optimization": {
+      "title": "Rolling-feature numerical reference and measured speedup",
+      "registration": null,
+      "inputs": [
+        "pyproject.toml",
+        "uv.lock",
+        "configs/daily.json",
+        "data/snapshots/h10-2001-2025.csv.gz",
+        "qlab/daily.py",
+        "qlab/benchmark.py",
+        "qlab/features.py"
+      ],
+      "commands": [
+        [
+          "qlab.benchmark",
+          "--repeats",
+          "3",
+          "--output",
+          "{out}/benchmark.json"
+        ]
+      ],
+      "trials": "reports/benchmark.json",
+      "outputs": [
+        {
+          "reference": "reports/benchmark.json",
+          "generated": "benchmark.json",
+          "compare": "benchmark"
+        }
+      ],
+      "environment_record": "reports/benchmark.json:environment, direct and rolling timing vectors"
+    },
+    "p1-reference": {
+      "title": "Independent P1 mean-reversion reference, hidden evaluation and structured report",
+      "registration": null,
+      "inputs": [
+        "pyproject.toml",
+        "uv.lock",
+        "configs/daily.json",
+        "data/snapshots/h10-2001-2025.csv.gz",
+        "qlab/daily.py",
+        "qlab/tasks.py",
+        "qlab/p1_adapter.py",
+        "qlab/p1_examples.py",
+        "qlab/features.py"
+      ],
+      "commands": [
+        [
+          "qlab.tasks",
+          "prepare",
+          "{out}/candidate",
+          "{out}/evaluator"
+        ],
+        [
+          "qlab.tasks",
+          "solve",
+          "{out}/candidate/task.json",
+          "{out}/candidate/submission.json"
+        ],
+        [
+          "qlab.tasks",
+          "grade",
+          "{out}/candidate/task.json",
+          "{out}/evaluator/key.json",
+          "{out}/candidate/submission.json",
+          "{out}/grade.json"
+        ],
+        [
+          "qlab.tasks",
+          "report",
+          "{out}/grade.json",
+          "{out}/report.json"
+        ],
+        [
+          "qlab.tasks",
+          "audit-report",
+          "{out}/grade.json",
+          "{out}/report.json"
+        ],
+        [
+          "qlab.p1_examples",
+          "--output",
+          "{out}/trajectories.json"
+        ]
+      ],
+      "trials": "reports/p1/grade.json",
+      "outputs": [
+        {
+          "reference": "reports/p1/grade.json",
+          "generated": "grade.json",
+          "compare": "json"
+        },
+        {
+          "reference": "reports/p1/report.json",
+          "generated": "report.json",
+          "compare": "json"
+        },
+        {
+          "reference": "reports/p1/trajectories.json",
+          "generated": "trajectories.json",
+          "compare": "json"
+        }
+      ],
+      "environment_record": "uv.lock, reports/benchmark.json environment (same research host)"
+    }
+  },
+  "sha256": {
+    "configs/daily.json": "d33362c1282aad595cac65ab7ea4ca9e272fe2acb3b95e8ddbc5f1b6eec41dbc",
+    "configs/mean-protocol.md": "4ad8f393d0afb2f63197edd600dceca47ef702ab731790899b9bbc26c359a3e1",
+    "configs/micro-sources.json": "d9f5842efa12fb05d193caa4e5e1648937bb985bce0ca5da5c6bc780fdc6dca5",
+    "configs/micro.json": "527f45892c483c7c84b3d0c1b392bb5702a02240f1d27b4b6e8bb103470f4b63",
+    "configs/risk-profiles.json": "7b5c7c7e2b4353cb5015a7be44dd089e0efd22270d9c0923b1232dbad9c4b497",
+    "configs/risk-quotes.json": "a3118db5f0d1de8077ec55a757641a9da7e449fa9af370fd2182b9a25c2070f4",
+    "configs/risk.json": "d1fcbb0bb9f999f81872edd2a4124a65fddc3178f84ea4b940c430e49c74feac",
+    "data/manifests/daily-vintage-audit.json": "f20c5b75343f28d21c278c7060671a554fd6c142b0ba4b9575a46758221b6281",
+    "data/snapshots/h10-2001-2025.csv.gz": "04c193c609232896e65e32740962fcd92d5e70ff3af78b5c800df2503d6436c8",
+    "data/snapshots/risk-btcusd-liquidity-v1.json": "9e8a8d5be104fc5db0311380fb111c062b1ec8f63f224a0ea49b1a32ba411d5f",
+    "docs/risk-protocol.md": "e12b5e847139cda67fa4f545327ced721a74d1c3c62a394a63140633f7171f97",
+    "pyproject.toml": "68167ab73ddeee3b24fac15400ca0dc9c3dfd20f748200af7fc4c2cd9cbdc1d0",
+    "qlab/benchmark.py": "34110b840126bbef26689148e7d711c52baa37d5aa3c7858874760b097a445e2",
+    "qlab/daily.py": "30c75fb3243eec72911f0d19291dc9ad0377989bfa91899b08a35cff9106c893",
+    "qlab/daily_vintages.py": "dadcf54f7e916f26931bc5266b3f010807928a76be1ed0f4b67cde88645d6d05",
+    "qlab/features.py": "2334730b78b5ed79967b61dfe1bb91a59dd2c1abf8ddb2c586fb035cf6b96e50",
+    "qlab/mean.py": "b1f8a93c90ae05e683194e8fd034564f8498f1d220715ba6baf556a9a66090ed",
+    "qlab/mean_core.py": "8b72ca82a27a4b309f6548c3679aebdc697fe8173fbc88a5efd92c9094c93662",
+    "qlab/mean_portfolio.py": "889007b848b8ab82fa44c29b1af58cffdaf2dbb81a4f01b24468e8056ef8431c",
+    "qlab/mean_report.py": "c9f5a1496dcd67ea0102a405981ce163365d612a220bce4b1e75d8301ac77598",
+    "qlab/mean_stats.py": "ec3ff6518eb1ba4a5916ca09c12f8263610ea5d81fdeec91a76e1fe8b22e4f6f",
+    "qlab/mean_vintage.py": "8bd5766f008b1bcfeb54325c3a71516f31e9210b8ef1a40cd406f7cf3b851c65",
+    "qlab/micro.py": "1d80a4e0d0ee432cd7a68261e32e8bf3d721effaa7ba60b8e1d6c3ce0f3a30d9",
+    "qlab/micro_data.py": "817f14d8863d5c712c70d67cf081424e0f4159f5251a377037ebafe2d30fa2c6",
+    "qlab/micro_features.py": "cabb69fc8b704bcb4d3f6f5a4efd05fb88cf52af60da3761c872ad834167d7a2",
+    "qlab/micro_models.py": "27a462dac1e83e722b9a9c0abdaeb8279763a9ff5374cd1c678ecae466b0a02c",
+    "qlab/micro_paper.py": "b1b191fc22174bc6e526f7d40dc81a06d1aec1c7b1dfa4a5a22f01d0e806267f",
+    "qlab/p1_adapter.py": "c883f23bf1f18f38b10a9e91598f0e2f435970a69c6d3c662ebf0f6357cbf75d",
+    "qlab/p1_examples.py": "735dd86caa1fa6c8d5ffc39bc4383b8ae7eec34e24f1d65351fdc96b714e7d19",
+    "qlab/risk.py": "dac43e6f4f4cbe3cfdb673cc333aaed148c336c226df2566b4f432a5ae102c24",
+    "qlab/risk_data.py": "6589911117b6388a4625f11c8bb6af81abb7c23b2f9bdf342750a1ba27793812",
+    "qlab/risk_exports.py": "459a90982f93091aac8d919b5d3535cd45757f2d6093a79cf83cdd150115bd79",
+    "qlab/risk_liquidity.py": "760b95e9eb63413c4ca25e228c79b2d864065c9db12dfab467134506e0d0fff2",
+    "qlab/risk_models.py": "05f849492de059418dde9f249d8bd0844d86334e5b56ad253731acfbe7e10caa",
+    "qlab/risk_report.py": "8a89e5107e79722c0b558139b9b01f0bd022b26ba5cb843a12a93bdd3e519121",
+    "qlab/tasks.py": "947e79b91724ab8e3028921b67794f8ec5a4ba861e328cb7bdfbc654f3549e6a",
+    "qlab/validation.py": "f998b68b4deb055ea321922199ae570cfcc1d855ddf12eff46463921bbdb8bb6",
+    "reports/benchmark.json": "9bb3575653b9a1c8cc28436e5123918b3c3a464dedf50b0dc5b3b12bd066bf98",
+    "reports/mean/paper.md": "54334fe231df240ca037a901bb476dcf8852d2d6342c4ca450bf35206ce645fe",
+    "reports/mean/results.png": "b0e063125fb932bdaba11652afa69992cbf49f78742715950eb24ee496c0a140",
+    "reports/mean/study.json": "5c7ba27b7e8935f659a2160f3c9db6bf5e68177d526ca8e0989888c0d7f4226d",
+    "reports/mean/trials.csv": "9f00791a7822a38dc9edc3804a68b19e5c062159bf82fca6fc64e83bf46f8dc2",
+    "reports/mean/vintage.json": "0bd17e4fe3524f823b41505119f02f7024a8b47307a14a492a171248361fec4b",
+    "reports/micro/brier.png": "dc18b14033df26d793174b95468aaeaecc27e20d806a4c58534662d3251757db",
+    "reports/micro/coverage.csv": "358115702e72b45f5d09669b080c4d7b10f72adc4e360ee029aaac1eb7ef05a5",
+    "reports/micro/execution.csv": "4106882091e79c465474d65c89963031ceb58683026d7668b71a2fe6ace98d98",
+    "reports/micro/paper.md": "8c4d7e59bc3b0b34a58a76531acf9260523361f61d333e25d91ac4b929c4f766",
+    "reports/micro/strata.csv": "a8167cbbdef8430cfb2d6f4e7ecc0abf1b9af45f0c88e8fc52e6c078d88d8c46",
+    "reports/micro/summary.json": "9669212665918586e452ca734765b1e08334b0edbda21a4be2bab738e35abe74",
+    "reports/micro/trials.csv": "9f0163d24ba55d7aba3f9b988bbf6f6c9d20299fd6af5826170fde793286d6dd",
+    "reports/p1/grade.json": "9a7eee52403443cfa4010114a9ee3ba4fce33c096d52ea780ee2027aa9d669d5",
+    "reports/p1/report.json": "f25d751ab8dd9ff8ce77e2454d5b88b387794de99394e0aff1a152fffa9745fe",
+    "reports/p1/trajectories.json": "f05c13739f69daaddce93d0357041ba36f5fc43c2ff733ecc49fe2cabd4b810d",
+    "reports/risk/basket.png": "21cf02faaca7e24180a9a97890e6d060025e786e0dfd6a5cb7b63accdea6b035",
+    "reports/risk/p6-v1.json": "36bb7bbd97b8bb13900bb7c35b192bb520f543161a76722ad30814292326ed9f",
+    "reports/risk/paper.md": "25573f199b75234f4ec651f0f1a8c47484696c01598096b2bc6283d81d8f20f3",
+    "reports/risk/scores.json": "2133e35a2ba1db93fab073d232080134ab38a70388a4c40a667f08b1fa7ca862",
+    "uv.lock": "cbc93712114aa96a1d47e3778c5a225d82246c8b7211c67778207b0e24030720"
+  }
+}

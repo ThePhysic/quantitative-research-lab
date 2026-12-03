@@ -84,6 +84,24 @@ def verify(registry, names, root=ROOT, *, include_outputs=True):
     return len(required)
 
 
+def verify_registrations(registry, root=ROOT):
+    """Check each research protocol's actual committed contents in a full Git clone."""
+    n = 0
+    for spec in registry["experiments"].values():
+        reg = spec["registration"]
+        if reg is None:
+            continue
+        path, commit = reg["path"], reg["commit"]
+        result = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=root)
+        if result.returncode:
+            raise ValueError(f"registration commit unavailable in checkout history: {commit}")
+        blob = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=root)
+        if hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() != registry["sha256"][path]:
+            raise ValueError(f"frozen protocol no longer matches registration: {path}")
+        n += 1
+    return n
+
+
 def equivalent(a, b, name="root"):
     if isinstance(a, dict) and isinstance(b, dict) and a.keys() == b.keys():
         for k in a:
@@ -193,6 +211,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list")
+    sub.add_parser("history")
     check = sub.add_parser("verify")
     check.add_argument("experiment", nargs="?", choices=sorted(specs))
     for command in ("run","compare"):
@@ -205,6 +224,8 @@ def main():
     if a.cmd == "list":
         for name,spec in specs.items():
             print(f"{name:<14} {spec['title']}")
+    elif a.cmd == "history":
+        print(f"Verified {verify_registrations(registry)} frozen Git registrations.")
     elif a.cmd == "verify":
         n = verify(registry, [a.experiment] if a.experiment else specs)
         print(f"Verified {n} registered inputs and artifacts.")

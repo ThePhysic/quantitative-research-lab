@@ -46,3 +46,12 @@ def test_relative_paths_cannot_escape_registered_checkout(tmp_path):
         local(tmp_path,"../outside")
     with pytest.raises(ValueError,match="escapes"):
         local(tmp_path,tmp_path.parent/"outside")
+
+def test_released_registry_covers_five_workflows_and_validates_inputs_and_outputs():
+    from qlab.registry import REGISTRY
+
+    manifest = validate(json.loads(REGISTRY.read_text(encoding="utf-8")))
+    studies = set(manifest["experiments"])
+    assert studies == {"mean-reversion","microstructure","risk","p1-reference","optimization"}
+    assert verify(manifest, studies) == len(manifest["sha256"])
+
