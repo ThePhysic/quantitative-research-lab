@@ -1,0 +1,2674 @@
+{
+  "audit_version": 1,
+  "conservative_timing_overrides": [
+    {
+      "all_table_dates": [
+        "2019-12-30",
+        "2019-12-31",
+        "2020-01-01",
+        "2020-01-02",
+        "2020-01-03"
+      ],
+      "archive_available_at": "2020-01-31T12:00:00Z",
+      "issue_url": "https://www.federalreserve.gov/releases/h10/20200106/",
+      "modeled_available_at": "2020-01-07T12:00:00Z"
+    },
+    {
+      "all_table_dates": [
+        "2020-01-06",
+        "2020-01-07",
+        "2020-01-08",
+        "2020-01-09",
+        "2020-01-10"
+      ],
+      "archive_available_at": "2020-01-31T12:00:00Z",
+      "issue_url": "https://www.federalreserve.gov/releases/h10/20200113/",
+      "modeled_available_at": "2020-01-14T12:00:00Z"
+    },
+    {
+      "all_table_dates": [
+        "2020-01-13",
+        "2020-01-14",
+        "2020-01-15",
+        "2020-01-16",
+        "2020-01-17"
+      ],
+      "archive_available_at": "2020-01-31T12:00:00Z",
+      "issue_url": "https://www.federalreserve.gov/releases/h10/20200120/",
+      "modeled_available_at": "2020-01-21T12:00:00Z"
+    }
+  ],
+  "issues": [
+    {
+      "documented_available_at": "2015-04-14T12:00:00Z",
+      "issue": "2015-04-13",
+      "printed_issue_title_date": "2015-04-13",
+      "printed_masthead_date": "2015-04-13",
+      "split": "development",
+      "table_sha256": "3a04fb9177f140c6ff78cd711969bc7bebd4319cac8d6c7a9d3e6edb57590d5e"
+    },
+    {
+      "documented_available_at": "2015-10-14T12:00:00Z",
+      "issue": "2015-10-13",
+      "printed_issue_title_date": "2015-10-13",
+      "printed_masthead_date": "2015-10-13",
+      "split": "development",
+      "table_sha256": "3f71f9a289bf44743f3cb4b4ed6810576fcfd1810bdaee0234a0aefa6bba51ee"
+    },
+    {
+      "documented_available_at": "2016-04-12T12:00:00Z",
+      "issue": "2016-04-11",
+      "printed_issue_title_date": "2016-04-11",
+      "printed_masthead_date": "2016-04-11",
+      "split": "development",
+      "table_sha256": "d3f54b8b22c5b7950899d70de9b24a11ea18212ece15255ea15d6b6bd432527c"
+    },
+    {
+      "documented_available_at": "2016-10-12T12:00:00Z",
+      "issue": "2016-10-11",
+      "printed_issue_title_date": "2016-10-11",
+      "printed_masthead_date": "2016-10-11",
+      "split": "development",
+      "table_sha256": "48d4bdb3222ccf416658fae62297e35ca6e4106eee36ecb56b333c90c1bce05e"
+    },
+    {
+      "documented_available_at": "2017-04-11T12:00:00Z",
+      "issue": "2017-04-10",
+      "printed_issue_title_date": "2017-04-10",
+      "printed_masthead_date": "2017-04-10",
+      "split": "development",
+      "table_sha256": "c469ff7486777de61f401e6bea9bc4f7080bac55bb72ba9494057e37e0452c79"
+    },
+    {
+      "documented_available_at": "2017-10-11T12:00:00Z",
+      "issue": "2017-10-10",
+      "printed_issue_title_date": "2017-10-10",
+      "printed_masthead_date": "2017-10-10",
+      "split": "development",
+      "table_sha256": "312ae7ad19840169159c45a1c53bf0def7b3cfd8ca71e63f723b8ad6c4bc4a96"
+    },
+    {
+      "documented_available_at": "2018-04-10T12:00:00Z",
+      "issue": "2018-04-09",
+      "printed_issue_title_date": "2018-04-09",
+      "printed_masthead_date": "2018-04-09",
+      "split": "development",
+      "table_sha256": "871ac05e41b20aca26cc2c3b5b09eba629ea63f572c25a823ff7fa0893568961"
+    },
+    {
+      "documented_available_at": "2018-10-10T12:00:00Z",
+      "issue": "2018-10-09",
+      "printed_issue_title_date": "2018-10-09",
+      "printed_masthead_date": "2018-10-09",
+      "split": "development",
+      "table_sha256": "29832d2bf3449be0e276659863a7d613cb8005022991ebbaff75e945ef99537d"
+    },
+    {
+      "documented_available_at": "2019-04-09T12:00:00Z",
+      "issue": "2019-04-08",
+      "printed_issue_title_date": "2019-04-08",
+      "printed_masthead_date": "2019-04-08",
+      "split": "development",
+      "table_sha256": "7b8881bda8e576722a144906b8fe51675318ae277d9cd75a3de904b9e175c039"
+    },
+    {
+      "documented_available_at": "2019-10-16T12:00:00Z",
+      "issue": "2019-10-15",
+      "printed_issue_title_date": "2019-10-15",
+      "printed_masthead_date": "2019-10-15",
+      "split": "development",
+      "table_sha256": "08794d6be1a6c390e47df2e6f9155b747ba7746301abd714fe0990c530a96e4c"
+    },
+    {
+      "documented_available_at": "2020-01-31T12:00:00Z",
+      "issue": "2020-01-06",
+      "printed_issue_title_date": "2020-01-06",
+      "printed_masthead_date": "2020-01-30",
+      "split": "held_out",
+      "table_sha256": "ea4933a22643c93da0e4df8727451380d678754ee4841f31770e4de03f89cfbf"
+    },
+    {
+      "documented_available_at": "2020-01-31T12:00:00Z",
+      "issue": "2020-01-13",
+      "printed_issue_title_date": "2020-01-13",
+      "printed_masthead_date": "2020-01-30",
+      "split": "held_out",
+      "table_sha256": "ec09d07d88dc6fefa7a0309e4b00ee10b8966f0b09d790ff04b895fd8c80e350"
+    },
+    {
+      "documented_available_at": "2020-01-31T12:00:00Z",
+      "issue": "2020-01-20",
+      "printed_issue_title_date": "2020-01-21",
+      "printed_masthead_date": "2020-01-30",
+      "split": "held_out",
+      "table_sha256": "962c44c2cf23885549d7b05efec1bfa1965006e4318b52011c9f277138b63c91"
+    },
+    {
+      "documented_available_at": "2020-01-28T12:00:00Z",
+      "issue": "2020-01-27",
+      "printed_issue_title_date": "2020-01-27",
+      "printed_masthead_date": "2020-01-27",
+      "split": "held_out",
+      "table_sha256": "59599eb7523d1de6356753b8fb4e57dfff08fa2b62c8b8a69ba33ecb691b5360"
+    },
+    {
+      "documented_available_at": "2020-02-04T12:00:00Z",
+      "issue": "2020-02-03",
+      "printed_issue_title_date": "2020-02-03",
+      "printed_masthead_date": "2020-02-03",
+      "split": "held_out",
+      "table_sha256": "a5ae7a8151ef24b43f098e54a7380e08f160e663e97fb798f960b2a5399c27b8"
+    },
+    {
+      "documented_available_at": "2020-02-11T12:00:00Z",
+      "issue": "2020-02-10",
+      "printed_issue_title_date": "2020-02-10",
+      "printed_masthead_date": "2020-02-10",
+      "split": "held_out",
+      "table_sha256": "1eccaffa406639ce202f1673d6013da8d8fcb4390bd6d96e374b952f5de2a096"
+    },
+    {
+      "documented_available_at": "2020-02-19T12:00:00Z",
+      "issue": "2020-02-18",
+      "printed_issue_title_date": "2020-02-18",
+      "printed_masthead_date": "2020-02-18",
+      "split": "held_out",
+      "table_sha256": "74cfab77f0bdf07d5a0ddfbddd8ea45ac7f9d668f1aaa88e4494a39c117dd772"
+    },
+    {
+      "documented_available_at": "2020-02-25T12:00:00Z",
+      "issue": "2020-02-24",
+      "printed_issue_title_date": "2020-02-24",
+      "printed_masthead_date": "2020-02-24",
+      "split": "held_out",
+      "table_sha256": "37f9ce00e12b810abc2fc793f663051434844a6c93664dd288c69fe13ce3fafe"
+    },
+    {
+      "documented_available_at": "2020-03-03T12:00:00Z",
+      "issue": "2020-03-02",
+      "printed_issue_title_date": "2020-03-02",
+      "printed_masthead_date": "2020-03-02",
+      "split": "held_out",
+      "table_sha256": "279cf34463de3825a9b602e9d9d6a681486998f8df2378c2fab927e478924836"
+    },
+    {
+      "documented_available_at": "2020-03-10T12:00:00Z",
+      "issue": "2020-03-09",
+      "printed_issue_title_date": "2020-03-09",
+      "printed_masthead_date": "2020-03-09",
+      "split": "held_out",
+      "table_sha256": "05cb56a454d20338f1668a6e2473ac5fa4a2b5e0d8a879eb29836e280dde32c8"
+    },
+    {
+      "documented_available_at": "2020-03-17T12:00:00Z",
+      "issue": "2020-03-16",
+      "printed_issue_title_date": "2020-03-16",
+      "printed_masthead_date": "2020-03-16",
+      "split": "held_out",
+      "table_sha256": "382d7b1b22d4111eb16e87a555ea223d33ca9b60fb9b9b003ffba6e63ca48376"
+    },
+    {
+      "documented_available_at": "2020-03-24T12:00:00Z",
+      "issue": "2020-03-23",
+      "printed_issue_title_date": "2020-03-23",
+      "printed_masthead_date": "2020-03-23",
+      "split": "held_out",
+      "table_sha256": "8b5e54eeda0236d9937690bad2b9025901df2de46efcf0a8ba39a50aa9581620"
+    },
+    {
+      "documented_available_at": "2020-03-31T12:00:00Z",
+      "issue": "2020-03-30",
+      "printed_issue_title_date": "2020-03-30",
+      "printed_masthead_date": "2020-03-30",
+      "split": "held_out",
+      "table_sha256": "5ee3b6c1837ae494b8f41b6bc135cd3c2066f0bd9ce57436270b264d1abfc798"
+    },
+    {
+      "documented_available_at": "2020-04-07T12:00:00Z",
+      "issue": "2020-04-06",
+      "printed_issue_title_date": "2020-04-06",
+      "printed_masthead_date": "2020-04-06",
+      "split": "held_out",
+      "table_sha256": "a247be2b4600d4b270ef12b0ddffdb55f5a8ed8207433cb15c624e77ebf98622"
+    },
+    {
+      "documented_available_at": "2020-04-14T12:00:00Z",
+      "issue": "2020-04-13",
+      "printed_issue_title_date": "2020-04-13",
+      "printed_masthead_date": "2020-04-13",
+      "split": "held_out",
+      "table_sha256": "787b114cd4903c34a5de9f880e7927698fb087e45c97c14f00b33425522eecb7"
+    },
+    {
+      "documented_available_at": "2020-04-21T12:00:00Z",
+      "issue": "2020-04-20",
+      "printed_issue_title_date": "2020-04-20",
+      "printed_masthead_date": "2020-04-20",
+      "split": "held_out",
+      "table_sha256": "c76caa80b3b432e46a1138bf0d79d2264aab3779b137c56f493455f2f85cab58"
+    },
+    {
+      "documented_available_at": "2020-04-28T12:00:00Z",
+      "issue": "2020-04-27",
+      "printed_issue_title_date": "2020-04-27",
+      "printed_masthead_date": "2020-04-27",
+      "split": "held_out",
+      "table_sha256": "1c571b2e9c479e5b55df9b8c88035a922c0db2a32c320e0f59db18f7e84a3487"
+    },
+    {
+      "documented_available_at": "2020-05-05T12:00:00Z",
+      "issue": "2020-05-04",
+      "printed_issue_title_date": "2020-05-04",
+      "printed_masthead_date": "2020-05-04",
+      "split": "held_out",
+      "table_sha256": "84fe086b6d9de4a892f861b33d6a25e1b20cc112103b8a1bf318a1c9fe28f0a7"
+    },
+    {
+      "documented_available_at": "2020-05-12T12:00:00Z",
+      "issue": "2020-05-11",
+      "printed_issue_title_date": "2020-05-11",
+      "printed_masthead_date": "2020-05-11",
+      "split": "held_out",
+      "table_sha256": "430b862698d0c2a2d7a1907ba9e8c156ffb5d44d35efc85978523b7cf3854208"
+    },
+    {
+      "documented_available_at": "2020-05-20T12:00:00Z",
+      "issue": "2020-05-19",
+      "printed_issue_title_date": "2020-05-18",
+      "printed_masthead_date": "2020-05-18",
+      "split": "held_out",
+      "table_sha256": "5000ebd32fe3ded2b27c061e71f3446c2f46d31a4fbb27c9901123ece6f69c93"
+    },
+    {
+      "documented_available_at": "2020-05-27T12:00:00Z",
+      "issue": "2020-05-26",
+      "printed_issue_title_date": "2020-05-26",
+      "printed_masthead_date": "2020-05-26",
+      "split": "held_out",
+      "table_sha256": "023713a4cbe37ef341a0b753407450e8dec9fc0c579ec8963c9d8f76230e7ad1"
+    },
+    {
+      "documented_available_at": "2020-06-02T12:00:00Z",
+      "issue": "2020-06-01",
+      "printed_issue_title_date": "2020-06-01",
+      "printed_masthead_date": "2020-06-01",
+      "split": "held_out",
+      "table_sha256": "2e0f3174a05f31ecfb2495780b3f01360c4eacc84cdb6b6b3eaf495c602fdb99"
+    },
+    {
+      "documented_available_at": "2020-06-09T12:00:00Z",
+      "issue": "2020-06-08",
+      "printed_issue_title_date": "2020-06-08",
+      "printed_masthead_date": "2020-06-08",
+      "split": "held_out",
+      "table_sha256": "58c9f4d277c8fac8c4d1c32f9275d12544a26668b3098f7d218337357a5ddcfc"
+    },
+    {
+      "documented_available_at": "2020-06-16T12:00:00Z",
+      "issue": "2020-06-15",
+      "printed_issue_title_date": "2020-06-15",
+      "printed_masthead_date": "2020-06-15",
+      "split": "held_out",
+      "table_sha256": "bcc94b0b1871186563f4bb6fa3e6b146f4c634a9733868faa23c3d9356e9b815"
+    },
+    {
+      "documented_available_at": "2020-06-23T12:00:00Z",
+      "issue": "2020-06-22",
+      "printed_issue_title_date": "2020-06-22",
+      "printed_masthead_date": "2020-06-22",
+      "split": "held_out",
+      "table_sha256": "c83af57c1cce10df15461f5122dd6cc58c838faeb5255832663ca31cbdfd7058"
+    },
+    {
+      "documented_available_at": "2020-06-30T12:00:00Z",
+      "issue": "2020-06-29",
+      "printed_issue_title_date": "2020-06-29",
+      "printed_masthead_date": "2020-06-29",
+      "split": "held_out",
+      "table_sha256": "f27a61b64d1494040a4d618b25cd7d233ca37fbde34133111e896a45e29b4e35"
+    },
+    {
+      "documented_available_at": "2020-07-07T12:00:00Z",
+      "issue": "2020-07-06",
+      "printed_issue_title_date": "2020-07-06",
+      "printed_masthead_date": "2020-07-06",
+      "split": "held_out",
+      "table_sha256": "9033f84dcf92fb5b28d0cf94518b980440ebd03487317cf2b0328239f235478d"
+    },
+    {
+      "documented_available_at": "2020-07-14T12:00:00Z",
+      "issue": "2020-07-13",
+      "printed_issue_title_date": "2020-07-13",
+      "printed_masthead_date": "2020-07-13",
+      "split": "held_out",
+      "table_sha256": "0be03ba6122024ac6d68ce3cc5bf1befd7168e62246c142f57a48e510060f972"
+    },
+    {
+      "documented_available_at": "2020-07-21T12:00:00Z",
+      "issue": "2020-07-20",
+      "printed_issue_title_date": "2020-07-20",
+      "printed_masthead_date": "2020-07-20",
+      "split": "held_out",
+      "table_sha256": "12bd804f08c2bc2c66735b7d80e3a3eaba1293c55ee524487390b4dc1efb4252"
+    },
+    {
+      "documented_available_at": "2020-07-28T12:00:00Z",
+      "issue": "2020-07-27",
+      "printed_issue_title_date": "2020-07-27",
+      "printed_masthead_date": "2020-07-27",
+      "split": "held_out",
+      "table_sha256": "7684894c2b603f450219ee758014a4c8d729fa7c75cd993b653c222e97aaa837"
+    },
+    {
+      "documented_available_at": "2020-08-04T12:00:00Z",
+      "issue": "2020-08-03",
+      "printed_issue_title_date": "2020-08-03",
+      "printed_masthead_date": "2020-08-03",
+      "split": "held_out",
+      "table_sha256": "6ecdbb862c2adb301efd4d32b891f2fca80e668fd1375b3c7203a4f6fc5b9243"
+    },
+    {
+      "documented_available_at": "2020-08-11T12:00:00Z",
+      "issue": "2020-08-10",
+      "printed_issue_title_date": "2020-08-10",
+      "printed_masthead_date": "2020-08-10",
+      "split": "held_out",
+      "table_sha256": "ef46bbbcd08325c4044e051d0251e04a30d1164f22433e17705cefb82b8f1942"
+    },
+    {
+      "documented_available_at": "2020-08-18T12:00:00Z",
+      "issue": "2020-08-17",
+      "printed_issue_title_date": "2020-08-17",
+      "printed_masthead_date": "2020-08-17",
+      "split": "held_out",
+      "table_sha256": "28f8621c6ceb8a09e6603fafc1da0448ba27c750f3e8b0532d06633b645635cf"
+    },
+    {
+      "documented_available_at": "2020-08-25T12:00:00Z",
+      "issue": "2020-08-24",
+      "printed_issue_title_date": "2020-08-24",
+      "printed_masthead_date": "2020-08-24",
+      "split": "held_out",
+      "table_sha256": "0ac3550b13adaf1a45cb401baa56de9c3ac1233a6ce4bd263025575dd499057d"
+    },
+    {
+      "documented_available_at": "2020-09-01T12:00:00Z",
+      "issue": "2020-08-31",
+      "printed_issue_title_date": "2020-08-31",
+      "printed_masthead_date": "2020-08-31",
+      "split": "held_out",
+      "table_sha256": "0106c985e1a5c143787ac51f225d444836d84404513f7084f0ff9e552177b95a"
+    },
+    {
+      "documented_available_at": "2020-09-09T12:00:00Z",
+      "issue": "2020-09-08",
+      "printed_issue_title_date": "2020-09-08",
+      "printed_masthead_date": "2020-09-08",
+      "split": "held_out",
+      "table_sha256": "def8b6c1b4712b0fc17b3a46dc73662b923629c9a5efa33da45675fc0af6df12"
+    },
+    {
+      "documented_available_at": "2020-09-15T12:00:00Z",
+      "issue": "2020-09-14",
+      "printed_issue_title_date": "2020-09-14",
+      "printed_masthead_date": "2020-09-14",
+      "split": "held_out",
+      "table_sha256": "7b2daab2297f188a149b473035daa94ed14c1cf9c9ff240c391221f710ea7375"
+    },
+    {
+      "documented_available_at": "2020-09-22T12:00:00Z",
+      "issue": "2020-09-21",
+      "printed_issue_title_date": "2020-09-21",
+      "printed_masthead_date": "2020-09-21",
+      "split": "held_out",
+      "table_sha256": "8298f0f3b092bfbcb142d2f9e45d54bd27b1714a0c9ab20d47aec9dfb5c2b2d1"
+    },
+    {
+      "documented_available_at": "2020-09-29T12:00:00Z",
+      "issue": "2020-09-28",
+      "printed_issue_title_date": "2020-09-28",
+      "printed_masthead_date": "2020-09-28",
+      "split": "held_out",
+      "table_sha256": "6c61a8b2a981e7ebabeb2548abb62e354aae6fe60adc95d8f262e020a25356e8"
+    },
+    {
+      "documented_available_at": "2020-10-06T12:00:00Z",
+      "issue": "2020-10-05",
+      "printed_issue_title_date": "2020-10-05",
+      "printed_masthead_date": "2020-10-05",
+      "split": "held_out",
+      "table_sha256": "a709e85a8e93370399897d4a7e5b0375b662da3a5ea257c542c41a9b9fda74b8"
+    },
+    {
+      "documented_available_at": "2020-10-14T12:00:00Z",
+      "issue": "2020-10-13",
+      "printed_issue_title_date": "2020-10-13",
+      "printed_masthead_date": "2020-10-13",
+      "split": "held_out",
+      "table_sha256": "5d1b1f62fa7792b706f91ac4e9a927689f8b11cdf002375fdf981aee88a1a652"
+    },
+    {
+      "documented_available_at": "2020-10-20T12:00:00Z",
+      "issue": "2020-10-19",
+      "printed_issue_title_date": "2020-10-19",
+      "printed_masthead_date": "2020-10-19",
+      "split": "held_out",
+      "table_sha256": "85c4b79fa27ee0836181cda8e859d605161fe55ea55daf65fa039db4dcbb2c6a"
+    },
+    {
+      "documented_available_at": "2020-10-27T12:00:00Z",
+      "issue": "2020-10-26",
+      "printed_issue_title_date": "2020-10-26",
+      "printed_masthead_date": "2020-10-26",
+      "split": "held_out",
+      "table_sha256": "050b502eb3ffcb204945ff194b20833f9c5ee1feb9212015a0ee7b4e4d0be974"
+    },
+    {
+      "documented_available_at": "2020-11-03T12:00:00Z",
+      "issue": "2020-11-02",
+      "printed_issue_title_date": "2020-11-02",
+      "printed_masthead_date": "2020-11-02",
+      "split": "held_out",
+      "table_sha256": "f0ae244a9da7ca64f4afcc1af1f76a24aca7d4f86e47de2068b74905c544921b"
+    },
+    {
+      "documented_available_at": "2020-11-10T12:00:00Z",
+      "issue": "2020-11-09",
+      "printed_issue_title_date": "2020-11-09",
+      "printed_masthead_date": "2020-11-09",
+      "split": "held_out",
+      "table_sha256": "0a5c64ba5cb473421c5ad1a34923c8527c70b06d42c822da9087fc8151c2bf00"
+    },
+    {
+      "documented_available_at": "2020-11-17T12:00:00Z",
+      "issue": "2020-11-16",
+      "printed_issue_title_date": "2020-11-16",
+      "printed_masthead_date": "2020-11-16",
+      "split": "held_out",
+      "table_sha256": "9afa5e3f0bf06c2d4a444e3e927d8ada20b21c0d990620cffbec9e61510d2c86"
+    },
+    {
+      "documented_available_at": "2020-11-24T12:00:00Z",
+      "issue": "2020-11-23",
+      "printed_issue_title_date": "2020-11-23",
+      "printed_masthead_date": "2020-11-23",
+      "split": "held_out",
+      "table_sha256": "71aa75b49a33337469151991b7231cee6db8687ed6c668c40d0938829380cbad"
+    },
+    {
+      "documented_available_at": "2020-12-01T12:00:00Z",
+      "issue": "2020-11-30",
+      "printed_issue_title_date": "2020-11-30",
+      "printed_masthead_date": "2020-11-30",
+      "split": "held_out",
+      "table_sha256": "4d84d04a4d6c9020df67ecfffc99e1aef6e8573b78f0bd4f69b2fc80a70ba642"
+    },
+    {
+      "documented_available_at": "2020-12-08T12:00:00Z",
+      "issue": "2020-12-07",
+      "printed_issue_title_date": "2020-12-07",
+      "printed_masthead_date": "2020-12-07",
+      "split": "held_out",
+      "table_sha256": "ffb7c4b6826069b71926d93f066446f48a9f1bbf5cf99db1b7f08fd2d93c5b92"
+    },
+    {
+      "documented_available_at": "2020-12-15T12:00:00Z",
+      "issue": "2020-12-14",
+      "printed_issue_title_date": "2020-12-14",
+      "printed_masthead_date": "2020-12-14",
+      "split": "held_out",
+      "table_sha256": "39eb3d8dd6cde4c9c2cd13258a4a590cd1d718436c41e14cfd038ea18a7cfa6a"
+    },
+    {
+      "documented_available_at": "2020-12-22T12:00:00Z",
+      "issue": "2020-12-21",
+      "printed_issue_title_date": "2020-12-21",
+      "printed_masthead_date": "2020-12-21",
+      "split": "held_out",
+      "table_sha256": "b493e52fbeaf44c9e874a1099da0bd9f04226087282a4ee709671fef46f6ca7c"
+    },
+    {
+      "documented_available_at": "2020-12-29T12:00:00Z",
+      "issue": "2020-12-28",
+      "printed_issue_title_date": "2020-12-28",
+      "printed_masthead_date": "2020-12-28",
+      "split": "held_out",
+      "table_sha256": "30e2a3e04eb5a2e6dbed4185fc7d6539700a1b063be9063a51f98a9661772bf2"
+    },
+    {
+      "documented_available_at": "2021-01-05T12:00:00Z",
+      "issue": "2021-01-04",
+      "printed_issue_title_date": "2021-01-04",
+      "printed_masthead_date": "2021-01-04",
+      "split": "held_out",
+      "table_sha256": "fc58925555e938be5320622feed4ede49abb8ffda9642325df629090aef3b2d4"
+    },
+    {
+      "documented_available_at": "2021-01-12T12:00:00Z",
+      "issue": "2021-01-11",
+      "printed_issue_title_date": "2021-01-11",
+      "printed_masthead_date": "2021-01-11",
+      "split": "held_out",
+      "table_sha256": "4d97365de46d6e9055b2782128cbf6ba1a49f0c7abfdad99536c450517722b85"
+    },
+    {
+      "documented_available_at": "2021-01-20T12:00:00Z",
+      "issue": "2021-01-19",
+      "printed_issue_title_date": "2021-01-19",
+      "printed_masthead_date": "2021-01-19",
+      "split": "held_out",
+      "table_sha256": "c09f706fb6e8f856c07bba60801cebb2115c6507bc7a24f4670145d7f5fed1b7"
+    },
+    {
+      "documented_available_at": "2021-01-26T12:00:00Z",
+      "issue": "2021-01-25",
+      "printed_issue_title_date": "2021-01-25",
+      "printed_masthead_date": "2021-01-25",
+      "split": "held_out",
+      "table_sha256": "e9cf60c7b79457703df64ae29ff3a26a869132661e6e43abfb76d50b587f0a24"
+    },
+    {
+      "documented_available_at": "2021-02-02T12:00:00Z",
+      "issue": "2021-02-01",
+      "printed_issue_title_date": "2021-02-01",
+      "printed_masthead_date": "2021-02-01",
+      "split": "held_out",
+      "table_sha256": "0d8f290bc1a58fe11ffdd3e05a5c0c23a08033d0da9ddf6d0eca654954899a85"
+    },
+    {
+      "documented_available_at": "2021-02-09T12:00:00Z",
+      "issue": "2021-02-08",
+      "printed_issue_title_date": "2021-02-08",
+      "printed_masthead_date": "2021-02-08",
+      "split": "held_out",
+      "table_sha256": "f0d5ea88b8eeb72590c5a8be90c013bf117f12354f698c12f73e8db8a39ceefb"
+    },
+    {
+      "documented_available_at": "2021-02-17T12:00:00Z",
+      "issue": "2021-02-16",
+      "printed_issue_title_date": "2021-02-16",
+      "printed_masthead_date": "2021-02-16",
+      "split": "held_out",
+      "table_sha256": "8f5b473b80afefd9d05275deb32844eb3239adab044c74da30c264beb74f4481"
+    },
+    {
+      "documented_available_at": "2021-02-23T12:00:00Z",
+      "issue": "2021-02-22",
+      "printed_issue_title_date": "2021-02-22",
+      "printed_masthead_date": "2021-02-22",
+      "split": "held_out",
+      "table_sha256": "157d0d9ad9ff1ade1ec10e904e41a9a92a6d5a426c715724a4c148730d4c9ef4"
+    },
+    {
+      "documented_available_at": "2021-03-02T12:00:00Z",
+      "issue": "2021-03-01",
+      "printed_issue_title_date": "2021-03-01",
+      "printed_masthead_date": "2021-03-01",
+      "split": "held_out",
+      "table_sha256": "46a87479a6584e1a598d9eb55d8dd58ae5bad8246dfb99cb56267392dc2b05e3"
+    },
+    {
+      "documented_available_at": "2021-03-09T12:00:00Z",
+      "issue": "2021-03-08",
+      "printed_issue_title_date": "2021-03-08",
+      "printed_masthead_date": "2021-03-08",
+      "split": "held_out",
+      "table_sha256": "85fe6af9015a258b299e3cd8786926fea89fbe8c07bd9a33691566a065aab035"
+    },
+    {
+      "documented_available_at": "2021-03-16T12:00:00Z",
+      "issue": "2021-03-15",
+      "printed_issue_title_date": "2021-03-15",
+      "printed_masthead_date": "2021-03-15",
+      "split": "held_out",
+      "table_sha256": "ae6e19741f1934fdec6e696ce10d09bc0a3ac7d1e57a29a3f93790c45528dc15"
+    },
+    {
+      "documented_available_at": "2021-03-23T12:00:00Z",
+      "issue": "2021-03-22",
+      "printed_issue_title_date": "2021-03-22",
+      "printed_masthead_date": "2021-03-22",
+      "split": "held_out",
+      "table_sha256": "212d8ad34acecf10ef9dd78b3d9e67e88fa9da0f8215a0b24e5684fa90994f95"
+    },
+    {
+      "documented_available_at": "2021-03-30T12:00:00Z",
+      "issue": "2021-03-29",
+      "printed_issue_title_date": "2021-03-29",
+      "printed_masthead_date": "2021-03-29",
+      "split": "held_out",
+      "table_sha256": "0f7afae04ba93218ff3c5138a1c13f98fd83ba4af06b3c84c1769a51f58bf61d"
+    },
+    {
+      "documented_available_at": "2021-04-06T12:00:00Z",
+      "issue": "2021-04-05",
+      "printed_issue_title_date": "2021-04-05",
+      "printed_masthead_date": "2021-04-05",
+      "split": "held_out",
+      "table_sha256": "dcc586b009141ae4a816570b4f0c2c60b3424ddbdf599c50170d5a3c7448c880"
+    },
+    {
+      "documented_available_at": "2021-04-13T12:00:00Z",
+      "issue": "2021-04-12",
+      "printed_issue_title_date": "2021-04-12",
+      "printed_masthead_date": "2021-04-12",
+      "split": "held_out",
+      "table_sha256": "f171ac2cff6ede7504da5f18b20ccab38113d2987553b88503ed7996843fdef2"
+    },
+    {
+      "documented_available_at": "2021-04-20T12:00:00Z",
+      "issue": "2021-04-19",
+      "printed_issue_title_date": "2021-04-19",
+      "printed_masthead_date": "2021-04-19",
+      "split": "held_out",
+      "table_sha256": "dd364727c7a6f4fcb0cc6d52e252227d8343a2057494dd1d46514ebf5fe80eb6"
+    },
+    {
+      "documented_available_at": "2021-04-27T12:00:00Z",
+      "issue": "2021-04-26",
+      "printed_issue_title_date": "2021-04-26",
+      "printed_masthead_date": "2021-04-26",
+      "split": "held_out",
+      "table_sha256": "31ba8590b7a7982f79e9bbde37070ba3296cee648c7391af0be7e8594bbbedc1"
+    },
+    {
+      "documented_available_at": "2021-05-04T12:00:00Z",
+      "issue": "2021-05-03",
+      "printed_issue_title_date": "2021-05-03",
+      "printed_masthead_date": "2021-05-03",
+      "split": "held_out",
+      "table_sha256": "71183f2bbd9ae206335c2c921815de63ae1b1f303f56483a340846dca4ab889a"
+    },
+    {
+      "documented_available_at": "2021-05-11T12:00:00Z",
+      "issue": "2021-05-10",
+      "printed_issue_title_date": "2021-05-10",
+      "printed_masthead_date": "2021-05-10",
+      "split": "held_out",
+      "table_sha256": "abae123cb853b4e43e374f9c17ce4339295d98cbb20a102442bf4e187b432726"
+    },
+    {
+      "documented_available_at": "2021-05-18T12:00:00Z",
+      "issue": "2021-05-17",
+      "printed_issue_title_date": "2021-05-17",
+      "printed_masthead_date": "2021-05-17",
+      "split": "held_out",
+      "table_sha256": "203984b182fefe781d826ef924cf44068dc7666ab911feb8bf1adb129c4785d7"
+    },
+    {
+      "documented_available_at": "2021-05-25T12:00:00Z",
+      "issue": "2021-05-24",
+      "printed_issue_title_date": "2021-05-24",
+      "printed_masthead_date": "2021-05-24",
+      "split": "held_out",
+      "table_sha256": "5612ac95e398260324053a0a2d0e80c9af3eede13d755b0f42c9933711d3359e"
+    },
+    {
+      "documented_available_at": "2021-06-02T12:00:00Z",
+      "issue": "2021-06-01",
+      "printed_issue_title_date": "2021-06-01",
+      "printed_masthead_date": "2021-06-01",
+      "split": "held_out",
+      "table_sha256": "69b29356156dd094253dcf5e9c676c12dba97604272f0377e8dc10ebd723487d"
+    },
+    {
+      "documented_available_at": "2021-06-08T12:00:00Z",
+      "issue": "2021-06-07",
+      "printed_issue_title_date": "2021-06-07",
+      "printed_masthead_date": "2021-06-07",
+      "split": "held_out",
+      "table_sha256": "4365c6550377bc0719b81724311a664543ef69b9a2aeafe12bae246c9bf59fff"
+    },
+    {
+      "documented_available_at": "2021-06-15T12:00:00Z",
+      "issue": "2021-06-14",
+      "printed_issue_title_date": "2021-06-14",
+      "printed_masthead_date": "2021-06-14",
+      "split": "held_out",
+      "table_sha256": "406b4d0d0495b71ee75edd84e821a71bae0eaa68697b342c9e58b9963c80212c"
+    },
+    {
+      "documented_available_at": "2021-06-22T12:00:00Z",
+      "issue": "2021-06-21",
+      "printed_issue_title_date": "2021-06-21",
+      "printed_masthead_date": "2021-06-21",
+      "split": "held_out",
+      "table_sha256": "3f2e182443573d464d9c91a263cb6253b7657d8144fdb32b7baf237b8ccd02d7"
+    },
+    {
+      "documented_available_at": "2021-06-29T12:00:00Z",
+      "issue": "2021-06-28",
+      "printed_issue_title_date": "2021-06-28",
+      "printed_masthead_date": "2021-06-28",
+      "split": "held_out",
+      "table_sha256": "8598b094b20e6c4c499f7b3b00930c82baae5b154023eec6421a8d1e33ffcb2b"
+    },
+    {
+      "documented_available_at": "2021-07-07T12:00:00Z",
+      "issue": "2021-07-06",
+      "printed_issue_title_date": "2021-07-06",
+      "printed_masthead_date": "2021-07-06",
+      "split": "held_out",
+      "table_sha256": "b6ad26dfcafc8c2414828f241bd209b9aa47f57c51dd06e765731a6d95779365"
+    },
+    {
+      "documented_available_at": "2021-07-13T12:00:00Z",
+      "issue": "2021-07-12",
+      "printed_issue_title_date": "2021-07-12",
+      "printed_masthead_date": "2021-07-12",
+      "split": "held_out",
+      "table_sha256": "a3d7ce86f61fccd77022c33d981c382e7bc7be9b22505e3f34f1c99d3f4ee58c"
+    },
+    {
+      "documented_available_at": "2021-07-20T12:00:00Z",
+      "issue": "2021-07-19",
+      "printed_issue_title_date": "2021-07-19",
+      "printed_masthead_date": "2021-07-19",
+      "split": "held_out",
+      "table_sha256": "f2f95055b99434e9316a7db570d81cca924085659b1287be34bad8b2f6b7a232"
+    },
+    {
+      "documented_available_at": "2021-07-27T12:00:00Z",
+      "issue": "2021-07-26",
+      "printed_issue_title_date": "2021-07-26",
+      "printed_masthead_date": "2021-07-26",
+      "split": "held_out",
+      "table_sha256": "25f11f022806880ee1dd3e2f9f7da1f8f93b15267bb1c533baccad267092b192"
+    },
+    {
+      "documented_available_at": "2021-08-03T12:00:00Z",
+      "issue": "2021-08-02",
+      "printed_issue_title_date": "2021-08-02",
+      "printed_masthead_date": "2021-08-02",
+      "split": "held_out",
+      "table_sha256": "e95c4645e0dfd7a242cca17bae185a875b2ad0f4438187b59e46c38b68963819"
+    },
+    {
+      "documented_available_at": "2021-08-10T12:00:00Z",
+      "issue": "2021-08-09",
+      "printed_issue_title_date": "2021-08-09",
+      "printed_masthead_date": "2021-08-09",
+      "split": "held_out",
+      "table_sha256": "be43dbbbbeb042fe1c06528e7c180f200fc9e27f2a9fc491335c96ba923b988a"
+    },
+    {
+      "documented_available_at": "2021-08-17T12:00:00Z",
+      "issue": "2021-08-16",
+      "printed_issue_title_date": "2021-08-16",
+      "printed_masthead_date": "2021-08-16",
+      "split": "held_out",
+      "table_sha256": "d9b5b31200f600158d8767f211e167e21dd801b75e05d3b88599540d0a4ba3fc"
+    },
+    {
+      "documented_available_at": "2021-08-24T12:00:00Z",
+      "issue": "2021-08-23",
+      "printed_issue_title_date": "2021-08-23",
+      "printed_masthead_date": "2021-08-23",
+      "split": "held_out",
+      "table_sha256": "b05b540f38f4002a827dc09e8cc746f2e31eb129e1de40e2c3919be4de9801f8"
+    },
+    {
+      "documented_available_at": "2021-08-31T12:00:00Z",
+      "issue": "2021-08-30",
+      "printed_issue_title_date": "2021-08-30",
+      "printed_masthead_date": "2021-08-30",
+      "split": "held_out",
+      "table_sha256": "93faaf87d89c688b386768209ddae84b64ed058f6d5b5b737b70bad3f99b3896"
+    },
+    {
+      "documented_available_at": "2021-09-08T12:00:00Z",
+      "issue": "2021-09-07",
+      "printed_issue_title_date": "2021-09-07",
+      "printed_masthead_date": "2021-09-07",
+      "split": "held_out",
+      "table_sha256": "76e08cb467e1b36fc465b07d4fb010a9fe63cfb43b88ed1de076b359d8fc63ee"
+    },
+    {
+      "documented_available_at": "2021-09-14T12:00:00Z",
+      "issue": "2021-09-13",
+      "printed_issue_title_date": "2021-09-13",
+      "printed_masthead_date": "2021-09-13",
+      "split": "held_out",
+      "table_sha256": "30c370c1d258c9c1014e55eb7bc1c77fa673d0168511a80d8da24414c0dd9ee4"
+    },
+    {
+      "documented_available_at": "2021-09-21T12:00:00Z",
+      "issue": "2021-09-20",
+      "printed_issue_title_date": "2021-09-20",
+      "printed_masthead_date": "2021-09-20",
+      "split": "held_out",
+      "table_sha256": "81a25b6c012a63c3606a50cc43f0b8a8f57c6c108a39f4b26f3ec0f428531138"
+    },
+    {
+      "documented_available_at": "2021-09-28T12:00:00Z",
+      "issue": "2021-09-27",
+      "printed_issue_title_date": "2021-09-27",
+      "printed_masthead_date": "2021-09-27",
+      "split": "held_out",
+      "table_sha256": "64214d6c221134e9db0c8e936dd688bf804b4ca99765c409df92b9ebf837b0f8"
+    },
+    {
+      "documented_available_at": "2021-10-05T12:00:00Z",
+      "issue": "2021-10-04",
+      "printed_issue_title_date": "2021-10-04",
+      "printed_masthead_date": "2021-10-04",
+      "split": "held_out",
+      "table_sha256": "97bac82dbdfdc59148412343133574b6f51ccc4cfe74c4e3dcb33e250718f717"
+    },
+    {
+      "documented_available_at": "2021-10-13T12:00:00Z",
+      "issue": "2021-10-12",
+      "printed_issue_title_date": "2021-10-12",
+      "printed_masthead_date": "2021-10-12",
+      "split": "held_out",
+      "table_sha256": "a463d934e26152bfe9064035ef6be5c787965e9572b023a9423205068c1c5e79"
+    },
+    {
+      "documented_available_at": "2021-10-19T12:00:00Z",
+      "issue": "2021-10-18",
+      "printed_issue_title_date": "2021-10-18",
+      "printed_masthead_date": "2021-10-18",
+      "split": "held_out",
+      "table_sha256": "35f5533ede796b3b3b7dadf711a2627fc88248cc078c2763657bd5e850a01838"
+    },
+    {
+      "documented_available_at": "2021-10-26T12:00:00Z",
+      "issue": "2021-10-25",
+      "printed_issue_title_date": "2021-10-25",
+      "printed_masthead_date": "2021-10-25",
+      "split": "held_out",
+      "table_sha256": "5ddb7b9b54764ac3032a4c44d3329b7379f339d4ebe5bc6343e58a64aee374de"
+    },
+    {
+      "documented_available_at": "2021-11-02T12:00:00Z",
+      "issue": "2021-11-01",
+      "printed_issue_title_date": "2021-11-01",
+      "printed_masthead_date": "2021-11-01",
+      "split": "held_out",
+      "table_sha256": "8e3464e5a4294d958e962be2b79cb40ed70436885412c267b13b547077050602"
+    },
+    {
+      "documented_available_at": "2021-11-09T12:00:00Z",
+      "issue": "2021-11-08",
+      "printed_issue_title_date": "2021-11-08",
+      "printed_masthead_date": "2021-11-08",
+      "split": "held_out",
+      "table_sha256": "8dbbd06124dd1b9a7ca935aff98b51f6f646ae34716248be4c20cf615678c0d2"
+    },
+    {
+      "documented_available_at": "2021-11-16T12:00:00Z",
+      "issue": "2021-11-15",
+      "printed_issue_title_date": "2021-11-15",
+      "printed_masthead_date": "2021-11-15",
+      "split": "held_out",
+      "table_sha256": "67a6d3177be1259c7c5c17498b8778c8823dee4209a7c969b811bc365ede8562"
+    },
+    {
+      "documented_available_at": "2021-11-23T12:00:00Z",
+      "issue": "2021-11-22",
+      "printed_issue_title_date": "2021-11-22",
+      "printed_masthead_date": "2021-11-22",
+      "split": "held_out",
+      "table_sha256": "932ecb1f24bacdf848a191279bc1711e9ec6b8c24e45e3dd3f6ccfb931dac51a"
+    },
+    {
+      "documented_available_at": "2021-11-30T12:00:00Z",
+      "issue": "2021-11-29",
+      "printed_issue_title_date": "2021-11-29",
+      "printed_masthead_date": "2021-11-29",
+      "split": "held_out",
+      "table_sha256": "180e9f593ca9418cfeda515ee2a9f570b8f88547e70600f60c7be0867c283d6f"
+    },
+    {
+      "documented_available_at": "2021-12-07T12:00:00Z",
+      "issue": "2021-12-06",
+      "printed_issue_title_date": "2021-12-06",
+      "printed_masthead_date": "2021-12-06",
+      "split": "held_out",
+      "table_sha256": "6a588f14b66cdd0340f5528e55c2992d9829059b30e8372f95e4b18cdca0e9e4"
+    },
+    {
+      "documented_available_at": "2021-12-14T12:00:00Z",
+      "issue": "2021-12-13",
+      "printed_issue_title_date": "2021-12-13",
+      "printed_masthead_date": "2021-12-13",
+      "split": "held_out",
+      "table_sha256": "3b54df7b4808c6d1587a8554dfd4d9b187b57104c66d0efa7b78711da7faf19a"
+    },
+    {
+      "documented_available_at": "2021-12-21T12:00:00Z",
+      "issue": "2021-12-20",
+      "printed_issue_title_date": "2021-12-20",
+      "printed_masthead_date": "2021-12-20",
+      "split": "held_out",
+      "table_sha256": "eb9c0d2fdbc0cfa18caba992387510900f22029d48367554d87a07276deea12c"
+    },
+    {
+      "documented_available_at": "2021-12-28T12:00:00Z",
+      "issue": "2021-12-27",
+      "printed_issue_title_date": "2021-12-27",
+      "printed_masthead_date": "2021-12-27",
+      "split": "held_out",
+      "table_sha256": "2ab74cd32842c8805b2720d3caa7073a2f8b78af7e256afa3b90cec06f39fd73"
+    },
+    {
+      "documented_available_at": "2022-01-04T12:00:00Z",
+      "issue": "2022-01-03",
+      "printed_issue_title_date": "2022-01-03",
+      "printed_masthead_date": "2022-01-03",
+      "split": "held_out",
+      "table_sha256": "82f0959ece25325430c37caa2de13a3650d8c4e3936380cc923528dbbe0c5217"
+    },
+    {
+      "documented_available_at": "2022-01-11T12:00:00Z",
+      "issue": "2022-01-10",
+      "printed_issue_title_date": "2022-01-10",
+      "printed_masthead_date": "2022-01-10",
+      "split": "held_out",
+      "table_sha256": "2bf411158ad06bc96e0c5966dc6559fc3fe0e7a79e75f6f7f9cc30d73f9abac6"
+    },
+    {
+      "documented_available_at": "2022-01-19T12:00:00Z",
+      "issue": "2022-01-18",
+      "printed_issue_title_date": "2022-01-18",
+      "printed_masthead_date": "2022-01-18",
+      "split": "held_out",
+      "table_sha256": "2c77663aac719c616195efef50a017d6d8c944f20147cf19c963052a5ed5deca"
+    },
+    {
+      "documented_available_at": "2022-01-25T12:00:00Z",
+      "issue": "2022-01-24",
+      "printed_issue_title_date": "2022-01-24",
+      "printed_masthead_date": "2022-01-24",
+      "split": "held_out",
+      "table_sha256": "46df39fd4bfc6f0c0d2cdc48725cdaf7464213cb34294b01ce4d2e99462d5228"
+    },
+    {
+      "documented_available_at": "2022-02-01T12:00:00Z",
+      "issue": "2022-01-31",
+      "printed_issue_title_date": "2022-01-31",
+      "printed_masthead_date": "2022-01-31",
+      "split": "held_out",
+      "table_sha256": "2115e09d7395639cb214a0b76c0c67504a9fe47d6901ad46ee111a7cd783fbf4"
+    },
+    {
+      "documented_available_at": "2022-02-08T12:00:00Z",
+      "issue": "2022-02-07",
+      "printed_issue_title_date": "2022-02-07",
+      "printed_masthead_date": "2022-02-07",
+      "split": "held_out",
+      "table_sha256": "769fb9149306eecc43360052847be5baaf8fdf5ae9c4574274267f3680c6d1f5"
+    },
+    {
+      "documented_available_at": "2022-02-15T12:00:00Z",
+      "issue": "2022-02-14",
+      "printed_issue_title_date": "2022-02-14",
+      "printed_masthead_date": "2022-02-14",
+      "split": "held_out",
+      "table_sha256": "fd3fa75a6ef8bdbaefab3bce2581723d6a656541735d1397838a53b5e86a6085"
+    },
+    {
+      "documented_available_at": "2022-02-23T12:00:00Z",
+      "issue": "2022-02-22",
+      "printed_issue_title_date": "2022-02-22",
+      "printed_masthead_date": "2022-02-22",
+      "split": "held_out",
+      "table_sha256": "7474106135eb98b730010ac3a3a47fe496a3e172f7ac5e0db12db2beea2e3b67"
+    },
+    {
+      "documented_available_at": "2022-03-01T12:00:00Z",
+      "issue": "2022-02-28",
+      "printed_issue_title_date": "2022-02-28",
+      "printed_masthead_date": "2022-02-28",
+      "split": "held_out",
+      "table_sha256": "f27192c4b0d31b9f40e4a0b03d3420a0784513cf8d5fd2d3752d0d45890f9f23"
+    },
+    {
+      "documented_available_at": "2022-03-08T12:00:00Z",
+      "issue": "2022-03-07",
+      "printed_issue_title_date": "2022-03-07",
+      "printed_masthead_date": "2022-03-07",
+      "split": "held_out",
+      "table_sha256": "8c8f459b39edcfc897f2c26ff8df8c09d71a1f1da49cc681f3c7ec073cfffa46"
+    },
+    {
+      "documented_available_at": "2022-03-15T12:00:00Z",
+      "issue": "2022-03-14",
+      "printed_issue_title_date": "2022-03-14",
+      "printed_masthead_date": "2022-03-14",
+      "split": "held_out",
+      "table_sha256": "54e830d9309a6537a5959ba8dbf887a78cb9d1150c41dcc85b933f8badfebbf6"
+    },
+    {
+      "documented_available_at": "2022-03-22T12:00:00Z",
+      "issue": "2022-03-21",
+      "printed_issue_title_date": "2022-03-21",
+      "printed_masthead_date": "2022-03-21",
+      "split": "held_out",
+      "table_sha256": "7f9c1f76e4758bf56c8c3b48e9f4fcbce99a274ab7076d8ee1cf9ada5e8912d3"
+    },
+    {
+      "documented_available_at": "2022-03-29T12:00:00Z",
+      "issue": "2022-03-28",
+      "printed_issue_title_date": "2022-03-28",
+      "printed_masthead_date": "2022-03-28",
+      "split": "held_out",
+      "table_sha256": "e6e91eb457975116560610b9f799afd6ec41fb704cb1123b823471074e37560c"
+    },
+    {
+      "documented_available_at": "2022-04-05T12:00:00Z",
+      "issue": "2022-04-04",
+      "printed_issue_title_date": "2022-04-04",
+      "printed_masthead_date": "2022-04-04",
+      "split": "held_out",
+      "table_sha256": "294c66c07cc63777068db541dd259b5c1d5098315f0dcd68d3a0f743e7f1d5c3"
+    },
+    {
+      "documented_available_at": "2022-04-12T12:00:00Z",
+      "issue": "2022-04-11",
+      "printed_issue_title_date": "2022-04-11",
+      "printed_masthead_date": "2022-04-11",
+      "split": "held_out",
+      "table_sha256": "9582ea4563e83a58ccff68a825cf3770c234ac04b9e2d899a36722feacdde180"
+    },
+    {
+      "documented_available_at": "2022-04-19T12:00:00Z",
+      "issue": "2022-04-18",
+      "printed_issue_title_date": "2022-04-18",
+      "printed_masthead_date": "2022-04-18",
+      "split": "held_out",
+      "table_sha256": "950b3dc3876d09ddc900ea33db890bda5a8bbcaf26f9ac1a42c00f694414f924"
+    },
+    {
+      "documented_available_at": "2022-04-26T12:00:00Z",
+      "issue": "2022-04-25",
+      "printed_issue_title_date": "2022-04-25",
+      "printed_masthead_date": "2022-04-25",
+      "split": "held_out",
+      "table_sha256": "4c079d2291921f5f7d56b14993f31e61085741a132af6f90c43a07e115fe74e1"
+    },
+    {
+      "documented_available_at": "2022-05-03T12:00:00Z",
+      "issue": "2022-05-02",
+      "printed_issue_title_date": "2022-05-02",
+      "printed_masthead_date": "2022-05-02",
+      "split": "held_out",
+      "table_sha256": "3e8f92b81304e8b1e9f4ae8668ddd44965c6c8ed6dea2eb4da0d3635fc97cef0"
+    },
+    {
+      "documented_available_at": "2022-05-10T12:00:00Z",
+      "issue": "2022-05-09",
+      "printed_issue_title_date": "2022-05-09",
+      "printed_masthead_date": "2022-05-09",
+      "split": "held_out",
+      "table_sha256": "4494d716652099817cbf2ed02f278f306eb1d1e1a4c5cef5e769e676edc3c292"
+    },
+    {
+      "documented_available_at": "2022-05-17T12:00:00Z",
+      "issue": "2022-05-16",
+      "printed_issue_title_date": "2022-05-16",
+      "printed_masthead_date": "2022-05-16",
+      "split": "held_out",
+      "table_sha256": "27aa2cd39fe04b6a7ffd10b294a09d03eb8138ff8866a85dbf30e83aa1c74a46"
+    },
+    {
+      "documented_available_at": "2022-05-24T12:00:00Z",
+      "issue": "2022-05-23",
+      "printed_issue_title_date": "2022-05-23",
+      "printed_masthead_date": "2022-05-23",
+      "split": "held_out",
+      "table_sha256": "4bbac2b9179e6fd076a18e0da094cfdcea98f920984f1324b63490cbc0569426"
+    },
+    {
+      "documented_available_at": "2022-06-01T12:00:00Z",
+      "issue": "2022-05-31",
+      "printed_issue_title_date": "2022-05-31",
+      "printed_masthead_date": "2022-05-31",
+      "split": "held_out",
+      "table_sha256": "1c1626e78c3d068f4494c1b880bdcad1b830a49e4e035889554b75eaefdba7ca"
+    },
+    {
+      "documented_available_at": "2022-06-07T12:00:00Z",
+      "issue": "2022-06-06",
+      "printed_issue_title_date": "2022-06-06",
+      "printed_masthead_date": "2022-06-06",
+      "split": "held_out",
+      "table_sha256": "6cf7a5863b08f208fd935f25a9851dba358e36dced797da725ae8cded70470c8"
+    },
+    {
+      "documented_available_at": "2022-06-14T12:00:00Z",
+      "issue": "2022-06-13",
+      "printed_issue_title_date": "2022-06-13",
+      "printed_masthead_date": "2022-06-13",
+      "split": "held_out",
+      "table_sha256": "41d258d4dc7940ac22b5a72345b152846107e05b6f36a3af8c2983d9ed0f4e13"
+    },
+    {
+      "documented_available_at": "2022-06-22T12:00:00Z",
+      "issue": "2022-06-21",
+      "printed_issue_title_date": "2022-06-21",
+      "printed_masthead_date": "2022-06-21",
+      "split": "held_out",
+      "table_sha256": "95ac55f1c271c2fc9dcacb5463f1fa9db3bdd5e67115917809e14111bcf636b9"
+    },
+    {
+      "documented_available_at": "2022-06-28T12:00:00Z",
+      "issue": "2022-06-27",
+      "printed_issue_title_date": "2022-06-27",
+      "printed_masthead_date": "2022-06-27",
+      "split": "held_out",
+      "table_sha256": "a393eb10dcb6a9651512c2711393dfa0bebc91ea3ce317b258e74a18334d9427"
+    },
+    {
+      "documented_available_at": "2022-07-06T12:00:00Z",
+      "issue": "2022-07-05",
+      "printed_issue_title_date": "2022-07-05",
+      "printed_masthead_date": "2022-07-05",
+      "split": "held_out",
+      "table_sha256": "ebd8bf74e5fed14949eaac15bef46a12c492d9d0c1df75990ed5bf5fe67a9cda"
+    },
+    {
+      "documented_available_at": "2022-07-12T12:00:00Z",
+      "issue": "2022-07-11",
+      "printed_issue_title_date": "2022-07-11",
+      "printed_masthead_date": "2022-07-11",
+      "split": "held_out",
+      "table_sha256": "9844d35ed343e4915098af8bad886874669202409413964ec70f07c1bda586dc"
+    },
+    {
+      "documented_available_at": "2022-07-19T12:00:00Z",
+      "issue": "2022-07-18",
+      "printed_issue_title_date": "2022-07-18",
+      "printed_masthead_date": "2022-07-18",
+      "split": "held_out",
+      "table_sha256": "bf4d2ed94bdc8ff6f94c5ca84c8e608970b8f3306f4730cfd87cba7e9831dc5e"
+    },
+    {
+      "documented_available_at": "2022-07-26T12:00:00Z",
+      "issue": "2022-07-25",
+      "printed_issue_title_date": "2022-07-25",
+      "printed_masthead_date": "2022-07-25",
+      "split": "held_out",
+      "table_sha256": "8e4e4503902b6797767a263122fbb7761b8d8f50c1fa1c4eba9178356660fb67"
+    },
+    {
+      "documented_available_at": "2022-08-02T12:00:00Z",
+      "issue": "2022-08-01",
+      "printed_issue_title_date": "2022-08-01",
+      "printed_masthead_date": "2022-08-01",
+      "split": "held_out",
+      "table_sha256": "9d21e8081fb60b03b9cea5cf776329dd13378faaad37a32c0bb38bdb35d10c47"
+    },
+    {
+      "documented_available_at": "2022-08-09T12:00:00Z",
+      "issue": "2022-08-08",
+      "printed_issue_title_date": "2022-08-08",
+      "printed_masthead_date": "2022-08-08",
+      "split": "held_out",
+      "table_sha256": "a2627b066918567839653a0b0a6692b86111cd08c2637dab3aa36402f3ce197f"
+    },
+    {
+      "documented_available_at": "2022-08-16T12:00:00Z",
+      "issue": "2022-08-15",
+      "printed_issue_title_date": "2022-08-15",
+      "printed_masthead_date": "2022-08-15",
+      "split": "held_out",
+      "table_sha256": "be7ddca1b8377d767faaf1e080738679a9e96ddd18dd0f0cf9dac9d1c5e1a3a8"
+    },
+    {
+      "documented_available_at": "2022-08-23T12:00:00Z",
+      "issue": "2022-08-22",
+      "printed_issue_title_date": "2022-08-22",
+      "printed_masthead_date": "2022-08-22",
+      "split": "held_out",
+      "table_sha256": "3a510fd37c108867037c0e93196ff0f4778e0e85a9884d09431baa73b917b7fb"
+    },
+    {
+      "documented_available_at": "2022-08-30T12:00:00Z",
+      "issue": "2022-08-29",
+      "printed_issue_title_date": "2022-08-29",
+      "printed_masthead_date": "2022-08-29",
+      "split": "held_out",
+      "table_sha256": "88f45834cff7353faf1994b078797ce087fa38110d4f58139a2943eae51498f4"
+    },
+    {
+      "documented_available_at": "2022-09-07T12:00:00Z",
+      "issue": "2022-09-06",
+      "printed_issue_title_date": "2022-09-06",
+      "printed_masthead_date": "2022-09-06",
+      "split": "held_out",
+      "table_sha256": "9baf4824fd79ffc2d79900b21bf4d24395b903119047d067568ec13333477d10"
+    },
+    {
+      "documented_available_at": "2022-09-13T12:00:00Z",
+      "issue": "2022-09-12",
+      "printed_issue_title_date": "2022-09-12",
+      "printed_masthead_date": "2022-09-12",
+      "split": "held_out",
+      "table_sha256": "84a74e247fa0ad8dfe36bcd42fde2a624a3e2ca9e667b884b8dfb664e24585ac"
+    },
+    {
+      "documented_available_at": "2022-09-20T12:00:00Z",
+      "issue": "2022-09-19",
+      "printed_issue_title_date": "2022-09-19",
+      "printed_masthead_date": "2022-09-19",
+      "split": "held_out",
+      "table_sha256": "068ced88d2a310ef0df80b97cf16704443238e566c3aefac2b24c4072f6bdcb7"
+    },
+    {
+      "documented_available_at": "2022-09-27T12:00:00Z",
+      "issue": "2022-09-26",
+      "printed_issue_title_date": "2022-09-26",
+      "printed_masthead_date": "2022-09-26",
+      "split": "held_out",
+      "table_sha256": "7984bef5d29a81385272e8a26e405dc6730c7b2607294d5a3f9fee1362c49d7f"
+    },
+    {
+      "documented_available_at": "2022-10-04T12:00:00Z",
+      "issue": "2022-10-03",
+      "printed_issue_title_date": "2022-10-03",
+      "printed_masthead_date": "2022-10-03",
+      "split": "held_out",
+      "table_sha256": "a9d917f21f0d1e11c96fe6962cfa5cbc017d22e6c88140818b1370da3ec29110"
+    },
+    {
+      "documented_available_at": "2022-10-12T12:00:00Z",
+      "issue": "2022-10-11",
+      "printed_issue_title_date": "2022-10-11",
+      "printed_masthead_date": "2022-10-11",
+      "split": "held_out",
+      "table_sha256": "d335ed95343951e4f6ddb41768ec9e832af5e0487cf0251517040456b01d55ac"
+    },
+    {
+      "documented_available_at": "2022-10-18T12:00:00Z",
+      "issue": "2022-10-17",
+      "printed_issue_title_date": "2022-10-17",
+      "printed_masthead_date": "2022-10-17",
+      "split": "held_out",
+      "table_sha256": "898263d65084540695dd5e4e91b65fb692bb409f4c7cd86e35fc7623675fa650"
+    },
+    {
+      "documented_available_at": "2022-10-25T12:00:00Z",
+      "issue": "2022-10-24",
+      "printed_issue_title_date": "2022-10-24",
+      "printed_masthead_date": "2022-10-24",
+      "split": "held_out",
+      "table_sha256": "5eaf3ef97e7d9def084cd311c813b7fbe572833bbbadd71ce573438d2b29731b"
+    },
+    {
+      "documented_available_at": "2022-11-01T12:00:00Z",
+      "issue": "2022-10-31",
+      "printed_issue_title_date": "2022-10-31",
+      "printed_masthead_date": "2022-10-31",
+      "split": "held_out",
+      "table_sha256": "2b35b4cac24c72e551304a843fa2ef71769d7824772ad8ca32bbf936bc471185"
+    },
+    {
+      "documented_available_at": "2022-11-08T12:00:00Z",
+      "issue": "2022-11-07",
+      "printed_issue_title_date": "2022-11-07",
+      "printed_masthead_date": "2022-11-07",
+      "split": "held_out",
+      "table_sha256": "e3feb34506b61083493ef4e4510640e8cfe698522a6b96f89666d5b35ebe0c0b"
+    },
+    {
+      "documented_available_at": "2022-11-15T12:00:00Z",
+      "issue": "2022-11-14",
+      "printed_issue_title_date": "2022-11-14",
+      "printed_masthead_date": "2022-11-14",
+      "split": "held_out",
+      "table_sha256": "f1d5b4f4a5038a64008c42e5e329fdf50d3bcf22dc0a2a69a8591966d5c913cd"
+    },
+    {
+      "documented_available_at": "2022-11-22T12:00:00Z",
+      "issue": "2022-11-21",
+      "printed_issue_title_date": "2022-11-21",
+      "printed_masthead_date": "2022-11-21",
+      "split": "held_out",
+      "table_sha256": "6a6954caa0c323e519672cf2894390483c41e1738d68fab6f8f3ef04ab5b0575"
+    },
+    {
+      "documented_available_at": "2022-11-29T12:00:00Z",
+      "issue": "2022-11-28",
+      "printed_issue_title_date": "2022-11-28",
+      "printed_masthead_date": "2022-11-28",
+      "split": "held_out",
+      "table_sha256": "924ecc819434016908dea4ae1f4ac5f46f7f86aa988163aa481482b9abb33ab6"
+    },
+    {
+      "documented_available_at": "2022-12-06T12:00:00Z",
+      "issue": "2022-12-05",
+      "printed_issue_title_date": "2022-12-05",
+      "printed_masthead_date": "2022-12-05",
+      "split": "held_out",
+      "table_sha256": "181f954d9df16d75b485b95897e0899770f26f6d532e3242417543167e4b3c89"
+    },
+    {
+      "documented_available_at": "2022-12-13T12:00:00Z",
+      "issue": "2022-12-12",
+      "printed_issue_title_date": "2022-12-12",
+      "printed_masthead_date": "2022-12-12",
+      "split": "held_out",
+      "table_sha256": "a3e732e93789627789109d9b428f27654a64f8c70a25bde200eaeff058b9d71e"
+    },
+    {
+      "documented_available_at": "2022-12-20T12:00:00Z",
+      "issue": "2022-12-19",
+      "printed_issue_title_date": "2022-12-19",
+      "printed_masthead_date": "2022-12-19",
+      "split": "held_out",
+      "table_sha256": "243777a65a077cc3cce1de64b7937bfc5b5ae3b41f888f066ffea9d712d65506"
+    },
+    {
+      "documented_available_at": "2022-12-28T12:00:00Z",
+      "issue": "2022-12-27",
+      "printed_issue_title_date": "2022-12-27",
+      "printed_masthead_date": "2022-12-27",
+      "split": "held_out",
+      "table_sha256": "287cda916dc3bf26ed6a20fb7620c613fcd39f6214e2f6aa9369c48a2216d3c6"
+    },
+    {
+      "documented_available_at": "2023-01-04T12:00:00Z",
+      "issue": "2023-01-03",
+      "printed_issue_title_date": "2023-01-03",
+      "printed_masthead_date": "2023-01-03",
+      "split": "held_out",
+      "table_sha256": "6efa05f69413b46ee450b858970f5be2e4fd9fa377a7e72124327e547845f2ff"
+    },
+    {
+      "documented_available_at": "2023-01-10T12:00:00Z",
+      "issue": "2023-01-09",
+      "printed_issue_title_date": "2023-01-09",
+      "printed_masthead_date": "2023-01-09",
+      "split": "held_out",
+      "table_sha256": "8d8a54d4c8e39e0da37655c10fb504ca797c3ad11c84c629b74f2e6dcff12014"
+    },
+    {
+      "documented_available_at": "2023-01-18T12:00:00Z",
+      "issue": "2023-01-17",
+      "printed_issue_title_date": "2023-01-17",
+      "printed_masthead_date": "2023-01-17",
+      "split": "held_out",
+      "table_sha256": "6f8b317d073b921c4ecabfe2559ed07e10875e66785c33bf81df2c02eabda56a"
+    },
+    {
+      "documented_available_at": "2023-01-24T12:00:00Z",
+      "issue": "2023-01-23",
+      "printed_issue_title_date": "2023-01-23",
+      "printed_masthead_date": "2023-01-23",
+      "split": "held_out",
+      "table_sha256": "f67b6d6df6bf1ad7c7655606576bbe3dfbb93ed87ee57ab5c20ab711001cf386"
+    },
+    {
+      "documented_available_at": "2023-01-31T12:00:00Z",
+      "issue": "2023-01-30",
+      "printed_issue_title_date": "2023-01-30",
+      "printed_masthead_date": "2023-01-30",
+      "split": "held_out",
+      "table_sha256": "74f78ae98c9e294fdb35558d5bf544bf398d893a0f77b81fe486af3525d32618"
+    },
+    {
+      "documented_available_at": "2023-02-07T12:00:00Z",
+      "issue": "2023-02-06",
+      "printed_issue_title_date": "2023-02-06",
+      "printed_masthead_date": "2023-02-06",
+      "split": "held_out",
+      "table_sha256": "a36b75cfcf529cd1333bb32ed6551025ebd61c80b1ec2ecb9e2033bb10b69667"
+    },
+    {
+      "documented_available_at": "2023-02-14T12:00:00Z",
+      "issue": "2023-02-13",
+      "printed_issue_title_date": "2023-02-13",
+      "printed_masthead_date": "2023-02-13",
+      "split": "held_out",
+      "table_sha256": "1cc199231486770b6b8ca9f01df06502669c0d33b6af30a50f34666d5202c877"
+    },
+    {
+      "documented_available_at": "2023-02-22T12:00:00Z",
+      "issue": "2023-02-21",
+      "printed_issue_title_date": "2023-02-21",
+      "printed_masthead_date": "2023-02-21",
+      "split": "held_out",
+      "table_sha256": "e2aa2cf9234041910dc0cdb329148d523594c37ffcd72e73bac0b79b477a63c1"
+    },
+    {
+      "documented_available_at": "2023-02-28T12:00:00Z",
+      "issue": "2023-02-27",
+      "printed_issue_title_date": "2023-02-27",
+      "printed_masthead_date": "2023-02-27",
+      "split": "held_out",
+      "table_sha256": "1fbb1c1561b50caa3120bab1d2380246f2614c6da6146610eef317ce8f2f0d4c"
+    },
+    {
+      "documented_available_at": "2023-03-07T12:00:00Z",
+      "issue": "2023-03-06",
+      "printed_issue_title_date": "2023-03-06",
+      "printed_masthead_date": "2023-03-06",
+      "split": "held_out",
+      "table_sha256": "17480d99590e407f942a6e7bbaea44bf95bd60231c60e91f3c850d416cfac516"
+    },
+    {
+      "documented_available_at": "2023-03-14T12:00:00Z",
+      "issue": "2023-03-13",
+      "printed_issue_title_date": "2023-03-13",
+      "printed_masthead_date": "2023-03-13",
+      "split": "held_out",
+      "table_sha256": "aefe04f2d4ae72b99820a0d8a95d8d20e99f018200d95467bab807f90c557d78"
+    },
+    {
+      "documented_available_at": "2023-03-21T12:00:00Z",
+      "issue": "2023-03-20",
+      "printed_issue_title_date": "2023-03-20",
+      "printed_masthead_date": "2023-03-20",
+      "split": "held_out",
+      "table_sha256": "7cedc6876439aaecfb6eeb31fd3a13f11fa8a742dd33e86f48a81507bab89ad6"
+    },
+    {
+      "documented_available_at": "2023-03-28T12:00:00Z",
+      "issue": "2023-03-27",
+      "printed_issue_title_date": "2023-03-27",
+      "printed_masthead_date": "2023-03-27",
+      "split": "held_out",
+      "table_sha256": "f0b8358d3d0c4b00af5200fde48dccc7d61299382ae07eacbad97ce89c7940cd"
+    },
+    {
+      "documented_available_at": "2023-04-04T12:00:00Z",
+      "issue": "2023-04-03",
+      "printed_issue_title_date": "2023-04-03",
+      "printed_masthead_date": "2023-04-03",
+      "split": "held_out",
+      "table_sha256": "10763532922275d64b54a94b90cc51ca934d9df61526bd24570dcffa16f60efd"
+    },
+    {
+      "documented_available_at": "2023-04-11T12:00:00Z",
+      "issue": "2023-04-10",
+      "printed_issue_title_date": "2023-04-10",
+      "printed_masthead_date": "2023-04-10",
+      "split": "held_out",
+      "table_sha256": "9c9158b2f7725d5d526a6fb63189b0a98f11548f0013473e7de70efec933d94d"
+    },
+    {
+      "documented_available_at": "2023-04-18T12:00:00Z",
+      "issue": "2023-04-17",
+      "printed_issue_title_date": "2023-04-17",
+      "printed_masthead_date": "2023-04-17",
+      "split": "held_out",
+      "table_sha256": "006dc4e61f2d28bf0c5345092c01203b3fd5587559be36b964513606654993cd"
+    },
+    {
+      "documented_available_at": "2023-04-25T12:00:00Z",
+      "issue": "2023-04-24",
+      "printed_issue_title_date": "2023-04-24",
+      "printed_masthead_date": "2023-04-24",
+      "split": "held_out",
+      "table_sha256": "c161e2160d738c866186a91b57edd33ff8124c92a13efafa8f873aebf372b086"
+    },
+    {
+      "documented_available_at": "2023-05-02T12:00:00Z",
+      "issue": "2023-05-01",
+      "printed_issue_title_date": "2023-05-01",
+      "printed_masthead_date": "2023-05-01",
+      "split": "held_out",
+      "table_sha256": "8cb331664de5066ad0099bac02aa130d6f146404e8988b702b653a7bcc24a304"
+    },
+    {
+      "documented_available_at": "2023-05-09T12:00:00Z",
+      "issue": "2023-05-08",
+      "printed_issue_title_date": "2023-05-08",
+      "printed_masthead_date": "2023-05-08",
+      "split": "held_out",
+      "table_sha256": "2c61293de5b1206d5cc45b393704cfd08b6a3023ea186d7b995856ced4e6b2ec"
+    },
+    {
+      "documented_available_at": "2023-05-16T12:00:00Z",
+      "issue": "2023-05-15",
+      "printed_issue_title_date": "2023-05-15",
+      "printed_masthead_date": "2023-05-15",
+      "split": "held_out",
+      "table_sha256": "e81469617bd8f34ca0198fcc5f3ad778034f55071b616e860a3bdceca5e9e6d0"
+    },
+    {
+      "documented_available_at": "2023-05-23T12:00:00Z",
+      "issue": "2023-05-22",
+      "printed_issue_title_date": "2023-05-22",
+      "printed_masthead_date": "2023-05-22",
+      "split": "held_out",
+      "table_sha256": "862c629a7f942f2d85c05fc1f0c22f51447fb999d410502879ebb6ef2ff5e081"
+    },
+    {
+      "documented_available_at": "2023-05-31T12:00:00Z",
+      "issue": "2023-05-30",
+      "printed_issue_title_date": "2023-05-30",
+      "printed_masthead_date": "2023-05-30",
+      "split": "held_out",
+      "table_sha256": "9f2ad5a6d86f471a7c948453dbf58a41ce5717dadbdcc4a54c6699c874b189e3"
+    },
+    {
+      "documented_available_at": "2023-06-06T12:00:00Z",
+      "issue": "2023-06-05",
+      "printed_issue_title_date": "2023-06-05",
+      "printed_masthead_date": "2023-06-05",
+      "split": "held_out",
+      "table_sha256": "eee21ab6e71380404adcf7b78de117fe6ab3b666dc2d7e92b63a5c59d208d39c"
+    },
+    {
+      "documented_available_at": "2023-06-13T12:00:00Z",
+      "issue": "2023-06-12",
+      "printed_issue_title_date": "2023-06-12",
+      "printed_masthead_date": "2023-06-12",
+      "split": "held_out",
+      "table_sha256": "2eb24e81707979f5588e2eaff989cc9433991ad0d7af03deadff0e4c29831934"
+    },
+    {
+      "documented_available_at": "2023-06-21T12:00:00Z",
+      "issue": "2023-06-20",
+      "printed_issue_title_date": "2023-06-20",
+      "printed_masthead_date": "2023-06-20",
+      "split": "held_out",
+      "table_sha256": "5ee49543f5e9017452922b5d795dc5f2beda48d97cd47f87b46a8cf346a63396"
+    },
+    {
+      "documented_available_at": "2023-06-27T12:00:00Z",
+      "issue": "2023-06-26",
+      "printed_issue_title_date": "2023-06-26",
+      "printed_masthead_date": "2023-06-26",
+      "split": "held_out",
+      "table_sha256": "db38f3396f24b4c23a51454d2d3d3d0ef79da204623b89d2f6302817697590eb"
+    },
+    {
+      "documented_available_at": "2023-07-04T12:00:00Z",
+      "issue": "2023-07-03",
+      "printed_issue_title_date": "2023-07-03",
+      "printed_masthead_date": "2023-07-03",
+      "split": "held_out",
+      "table_sha256": "a3e1afe54e959065720cb0508479f755414200d06c91afec856d8db633a0dd52"
+    },
+    {
+      "documented_available_at": "2023-07-11T12:00:00Z",
+      "issue": "2023-07-10",
+      "printed_issue_title_date": "2023-07-10",
+      "printed_masthead_date": "2023-07-10",
+      "split": "held_out",
+      "table_sha256": "59db2a416266a5b0bb04211e734c70552f70fba651f8e5bb7679e711d1c96d81"
+    },
+    {
+      "documented_available_at": "2023-07-18T12:00:00Z",
+      "issue": "2023-07-17",
+      "printed_issue_title_date": "2023-07-17",
+      "printed_masthead_date": "2023-07-17",
+      "split": "held_out",
+      "table_sha256": "378ee591ebc576cd0d020cbafc34a7f75d71fbe4cbc7bc6f5c53f4b08fcbe6a8"
+    },
+    {
+      "documented_available_at": "2023-07-25T12:00:00Z",
+      "issue": "2023-07-24",
+      "printed_issue_title_date": "2023-07-24",
+      "printed_masthead_date": "2023-07-24",
+      "split": "held_out",
+      "table_sha256": "9677e4a4103b655b82f7f78fe590e0cbc8229521dbc574d64ea4b2f7b6715024"
+    },
+    {
+      "documented_available_at": "2023-08-01T12:00:00Z",
+      "issue": "2023-07-31",
+      "printed_issue_title_date": "2023-07-31",
+      "printed_masthead_date": "2023-07-31",
+      "split": "held_out",
+      "table_sha256": "58174dc61e7d94440680e4e8854168752719b8c026723cb380930736644c809b"
+    },
+    {
+      "documented_available_at": "2023-08-08T12:00:00Z",
+      "issue": "2023-08-07",
+      "printed_issue_title_date": "2023-08-07",
+      "printed_masthead_date": "2023-08-07",
+      "split": "held_out",
+      "table_sha256": "8cc49711f7471dbf01be164dedbc09684a25667887f570506632791a76b0b7ff"
+    },
+    {
+      "documented_available_at": "2023-08-15T12:00:00Z",
+      "issue": "2023-08-14",
+      "printed_issue_title_date": "2023-08-14",
+      "printed_masthead_date": "2023-08-14",
+      "split": "held_out",
+      "table_sha256": "31847f4c3ea86363a807fa1aabe3483ac4194f913b121107b0eea4c35bdfc1ec"
+    },
+    {
+      "documented_available_at": "2023-08-22T12:00:00Z",
+      "issue": "2023-08-21",
+      "printed_issue_title_date": "2023-08-21",
+      "printed_masthead_date": "2023-08-21",
+      "split": "held_out",
+      "table_sha256": "dc9da525d094cb9bf57dd4f936c93ddef49c6d7a01635d0d29418d6b3cb0dc69"
+    },
+    {
+      "documented_available_at": "2023-08-29T12:00:00Z",
+      "issue": "2023-08-28",
+      "printed_issue_title_date": "2023-08-28",
+      "printed_masthead_date": "2023-08-28",
+      "split": "held_out",
+      "table_sha256": "7ac4ba58524d1356b1726fd3bce793821daf9a469fea16ac2b124e6f2ab3d5ff"
+    },
+    {
+      "documented_available_at": "2023-09-06T12:00:00Z",
+      "issue": "2023-09-05",
+      "printed_issue_title_date": "2023-09-05",
+      "printed_masthead_date": "2023-09-05",
+      "split": "held_out",
+      "table_sha256": "fcea9da8665bd5207f5868c80e5ab9c610da0932cc896616e3e7e3dc9b50d1b9"
+    },
+    {
+      "documented_available_at": "2023-09-12T12:00:00Z",
+      "issue": "2023-09-11",
+      "printed_issue_title_date": "2023-09-11",
+      "printed_masthead_date": "2023-09-11",
+      "split": "held_out",
+      "table_sha256": "853fcace4e4cfe23343626992045ac6163f069e1af9469780e170f34e2f5f51b"
+    },
+    {
+      "documented_available_at": "2023-09-19T12:00:00Z",
+      "issue": "2023-09-18",
+      "printed_issue_title_date": "2023-09-18",
+      "printed_masthead_date": "2023-09-18",
+      "split": "held_out",
+      "table_sha256": "77c609e5bf714d8e8a0588a91acfd95b6ffb50cac7b8117a5253ed67d678617b"
+    },
+    {
+      "documented_available_at": "2023-09-26T12:00:00Z",
+      "issue": "2023-09-25",
+      "printed_issue_title_date": "2023-09-25",
+      "printed_masthead_date": "2023-09-25",
+      "split": "held_out",
+      "table_sha256": "53a34825c86b9a63511b6de20ef40050b090aaf274db5623fd2c167be9f12412"
+    },
+    {
+      "documented_available_at": "2023-10-03T12:00:00Z",
+      "issue": "2023-10-02",
+      "printed_issue_title_date": "2023-10-02",
+      "printed_masthead_date": "2023-10-02",
+      "split": "held_out",
+      "table_sha256": "e2b6134655b1e79f3faf1853ccb3dc2476b172302e5dca6a16426eb01fa87a8c"
+    },
+    {
+      "documented_available_at": "2023-10-11T12:00:00Z",
+      "issue": "2023-10-10",
+      "printed_issue_title_date": "2023-10-10",
+      "printed_masthead_date": "2023-10-10",
+      "split": "held_out",
+      "table_sha256": "700a0ecb5df5444c16aaaa4b060255325198eb06223d318357d22e2ea023360d"
+    },
+    {
+      "documented_available_at": "2023-10-17T12:00:00Z",
+      "issue": "2023-10-16",
+      "printed_issue_title_date": "2023-10-16",
+      "printed_masthead_date": "2023-10-16",
+      "split": "held_out",
+      "table_sha256": "44871c0908f778b3716fc0ce537539fa9d6936e5be3c7b05e4f8c1b67538bf0a"
+    },
+    {
+      "documented_available_at": "2023-10-24T12:00:00Z",
+      "issue": "2023-10-23",
+      "printed_issue_title_date": "2023-10-23",
+      "printed_masthead_date": "2023-10-23",
+      "split": "held_out",
+      "table_sha256": "4224311dd43b4aaebf3d03b6f3aa36387f8f1a9c93c7ea2393cc3d66a8cefa68"
+    },
+    {
+      "documented_available_at": "2023-10-31T12:00:00Z",
+      "issue": "2023-10-30",
+      "printed_issue_title_date": "2023-10-30",
+      "printed_masthead_date": "2023-10-30",
+      "split": "held_out",
+      "table_sha256": "a0c6f987b3d577225e3ccdcc5738691461dec8a7b49741f894184cdd793880f1"
+    },
+    {
+      "documented_available_at": "2023-11-07T12:00:00Z",
+      "issue": "2023-11-06",
+      "printed_issue_title_date": "2023-11-06",
+      "printed_masthead_date": "2023-11-06",
+      "split": "held_out",
+      "table_sha256": "64d997bc68d51b7fb291865e3e3bf20f5a1e671d4594a7e32661cccf7ca1a3bd"
+    },
+    {
+      "documented_available_at": "2023-11-14T12:00:00Z",
+      "issue": "2023-11-13",
+      "printed_issue_title_date": "2023-11-13",
+      "printed_masthead_date": "2023-11-13",
+      "split": "held_out",
+      "table_sha256": "339aca486477162773ded8cf4450dd1ebdd19573bd34473adbe64d825089dc7f"
+    },
+    {
+      "documented_available_at": "2023-11-21T12:00:00Z",
+      "issue": "2023-11-20",
+      "printed_issue_title_date": "2023-11-20",
+      "printed_masthead_date": "2023-11-20",
+      "split": "held_out",
+      "table_sha256": "40c169b7106c47dd6e919e7330c8a7ad7fb38d8fdaebe7ac47192f4a11f8c579"
+    },
+    {
+      "documented_available_at": "2023-11-28T12:00:00Z",
+      "issue": "2023-11-27",
+      "printed_issue_title_date": "2023-11-27",
+      "printed_masthead_date": "2023-11-27",
+      "split": "held_out",
+      "table_sha256": "6cbb3b6db0a67375dd2e19d615977bfb80e1b370fb4d5ac1aadaac526b4ae7bf"
+    },
+    {
+      "documented_available_at": "2023-12-05T12:00:00Z",
+      "issue": "2023-12-04",
+      "printed_issue_title_date": "2023-12-04",
+      "printed_masthead_date": "2023-12-04",
+      "split": "held_out",
+      "table_sha256": "5f49fb28989a2b37f77ecf74d07169aa6c1d90dc653c0766be69db07074ed0a5"
+    },
+    {
+      "documented_available_at": "2023-12-12T12:00:00Z",
+      "issue": "2023-12-11",
+      "printed_issue_title_date": "2023-12-11",
+      "printed_masthead_date": "2023-12-11",
+      "split": "held_out",
+      "table_sha256": "926c7bbfe58614c30cf994be02536d11573cea863daa9c2b80141b700b9813da"
+    },
+    {
+      "documented_available_at": "2023-12-19T12:00:00Z",
+      "issue": "2023-12-18",
+      "printed_issue_title_date": "2023-12-18",
+      "printed_masthead_date": "2023-12-18",
+      "split": "held_out",
+      "table_sha256": "1ba2b37930661fd1062801667f32c12341f6fbd71c65a982d5fdaae2fec00663"
+    },
+    {
+      "documented_available_at": "2023-12-27T12:00:00Z",
+      "issue": "2023-12-26",
+      "printed_issue_title_date": "2023-12-26",
+      "printed_masthead_date": "2023-12-26",
+      "split": "held_out",
+      "table_sha256": "06f72c6cf97a080e2f78b20f12f6f8279ca648145ee752a35d473fde1e0618b5"
+    },
+    {
+      "documented_available_at": "2024-01-03T12:00:00Z",
+      "issue": "2024-01-02",
+      "printed_issue_title_date": "2024-01-02",
+      "printed_masthead_date": "2024-01-02",
+      "split": "held_out",
+      "table_sha256": "7f878adad328bd03dc8f0b5a9f24b91c8a33f5bd75198b18c6859985675804a1"
+    },
+    {
+      "documented_available_at": "2024-01-09T12:00:00Z",
+      "issue": "2024-01-08",
+      "printed_issue_title_date": "2024-01-08",
+      "printed_masthead_date": "2024-01-08",
+      "split": "held_out",
+      "table_sha256": "b40a1622daf6e9b5024735fbfc69750e2e6817e60878d2e9ee7f7afc881e7ce5"
+    },
+    {
+      "documented_available_at": "2024-01-17T12:00:00Z",
+      "issue": "2024-01-16",
+      "printed_issue_title_date": "2024-01-16",
+      "printed_masthead_date": "2024-01-16",
+      "split": "held_out",
+      "table_sha256": "c7cd32abb7353c7cd89ef95a383d528bdfbf860ff9a1c8d69aafdfd07456da21"
+    },
+    {
+      "documented_available_at": "2024-01-23T12:00:00Z",
+      "issue": "2024-01-22",
+      "printed_issue_title_date": "2024-01-22",
+      "printed_masthead_date": "2024-01-22",
+      "split": "held_out",
+      "table_sha256": "22a6251e98e033c27143d84b9c0ab8c885159c6d3a6a749f5b92fd6472854882"
+    },
+    {
+      "documented_available_at": "2024-01-30T12:00:00Z",
+      "issue": "2024-01-29",
+      "printed_issue_title_date": "2024-01-29",
+      "printed_masthead_date": "2024-01-29",
+      "split": "held_out",
+      "table_sha256": "a7214da7d663b4e5e00cd02721eeacb002603035f72cd6ca47ef35741b786a0c"
+    },
+    {
+      "documented_available_at": "2024-02-06T12:00:00Z",
+      "issue": "2024-02-05",
+      "printed_issue_title_date": "2024-02-05",
+      "printed_masthead_date": "2024-02-05",
+      "split": "held_out",
+      "table_sha256": "eb3b111779f3c820928275bd5f821798013b116bc2aaba42f2672b1c036aeee4"
+    },
+    {
+      "documented_available_at": "2024-02-13T12:00:00Z",
+      "issue": "2024-02-12",
+      "printed_issue_title_date": "2024-02-12",
+      "printed_masthead_date": "2024-02-12",
+      "split": "held_out",
+      "table_sha256": "b76e23c95c18f33cb660587d5b90393f1874bdeaed51145f7b7e72f3afc96c92"
+    },
+    {
+      "documented_available_at": "2024-02-21T12:00:00Z",
+      "issue": "2024-02-20",
+      "printed_issue_title_date": "2024-02-20",
+      "printed_masthead_date": "2024-02-20",
+      "split": "held_out",
+      "table_sha256": "3afc17377f372f38dd21e7115845ff2479a597bc0596f478970cd89f0582034a"
+    },
+    {
+      "documented_available_at": "2024-02-27T12:00:00Z",
+      "issue": "2024-02-26",
+      "printed_issue_title_date": "2024-02-26",
+      "printed_masthead_date": "2024-02-26",
+      "split": "held_out",
+      "table_sha256": "e04b36a14ae18689a0c2fb4f4b536587794f79931be2e74ebe42f2bbf4d899e2"
+    },
+    {
+      "documented_available_at": "2024-03-05T12:00:00Z",
+      "issue": "2024-03-04",
+      "printed_issue_title_date": "2024-03-04",
+      "printed_masthead_date": "2024-03-04",
+      "split": "held_out",
+      "table_sha256": "43db6f4a8eea154351a4b2a6ca4326c03a824e7a31fb99da1cad6b566e2a8f88"
+    },
+    {
+      "documented_available_at": "2024-03-12T12:00:00Z",
+      "issue": "2024-03-11",
+      "printed_issue_title_date": "2024-03-11",
+      "printed_masthead_date": "2024-03-11",
+      "split": "held_out",
+      "table_sha256": "55d654ba1929e2b988a662e61b9365789c33a016be435ddec1449f4b01a16a77"
+    },
+    {
+      "documented_available_at": "2024-03-19T12:00:00Z",
+      "issue": "2024-03-18",
+      "printed_issue_title_date": "2024-03-18",
+      "printed_masthead_date": "2024-03-18",
+      "split": "held_out",
+      "table_sha256": "64455f9596ce1c5468965fb99e37c374932ae7dadcd52e4fb7a6799e4dc418ca"
+    },
+    {
+      "documented_available_at": "2024-03-26T12:00:00Z",
+      "issue": "2024-03-25",
+      "printed_issue_title_date": "2024-03-25",
+      "printed_masthead_date": "2024-03-25",
+      "split": "held_out",
+      "table_sha256": "c2319981e060441f60436c8cb3a8877f98303873da93b778f9586fd338e48312"
+    },
+    {
+      "documented_available_at": "2024-04-02T12:00:00Z",
+      "issue": "2024-04-01",
+      "printed_issue_title_date": "2024-04-01",
+      "printed_masthead_date": "2024-04-01",
+      "split": "held_out",
+      "table_sha256": "5d514cb4b6d28387fc7040485f60516211fcb7900aa24d034e5220ad74e996bd"
+    },
+    {
+      "documented_available_at": "2024-04-09T12:00:00Z",
+      "issue": "2024-04-08",
+      "printed_issue_title_date": "2024-04-08",
+      "printed_masthead_date": "2024-04-08",
+      "split": "held_out",
+      "table_sha256": "0bf334cf823527c35274b383cfc27c916626d196690db3fa5186b8d63ba2ba08"
+    },
+    {
+      "documented_available_at": "2024-04-16T12:00:00Z",
+      "issue": "2024-04-15",
+      "printed_issue_title_date": "2024-04-15",
+      "printed_masthead_date": "2024-04-15",
+      "split": "held_out",
+      "table_sha256": "80b36b6a1b8bbe90d7ac233d4e3a306861d5fe320e15ba6fd718eee96a448578"
+    },
+    {
+      "documented_available_at": "2024-04-23T12:00:00Z",
+      "issue": "2024-04-22",
+      "printed_issue_title_date": "2024-04-22",
+      "printed_masthead_date": "2024-04-22",
+      "split": "held_out",
+      "table_sha256": "5013c1d416a7b6e37ded96e0809241586190c24bc969a4fb2cab2f73ed0c020e"
+    },
+    {
+      "documented_available_at": "2024-04-30T12:00:00Z",
+      "issue": "2024-04-29",
+      "printed_issue_title_date": "2024-04-29",
+      "printed_masthead_date": "2024-04-29",
+      "split": "held_out",
+      "table_sha256": "5d8de90ad5627f4d56126e05ac2e734af83e8583efe7ac9dce30d7df0e6f8fdc"
+    },
+    {
+      "documented_available_at": "2024-05-07T12:00:00Z",
+      "issue": "2024-05-06",
+      "printed_issue_title_date": "2024-05-06",
+      "printed_masthead_date": "2024-05-06",
+      "split": "held_out",
+      "table_sha256": "03ab2e33dbc49569b8469b7f0d2232768607ad8ddd3b5754cf8b5fe8bde4d5f9"
+    },
+    {
+      "documented_available_at": "2024-05-14T12:00:00Z",
+      "issue": "2024-05-13",
+      "printed_issue_title_date": "2024-05-13",
+      "printed_masthead_date": "2024-05-13",
+      "split": "held_out",
+      "table_sha256": "3cfcad2384b0f2270def2630063aee47279087774f2209d5413ec3bdde25ae16"
+    },
+    {
+      "documented_available_at": "2024-05-21T12:00:00Z",
+      "issue": "2024-05-20",
+      "printed_issue_title_date": "2024-05-20",
+      "printed_masthead_date": "2024-05-20",
+      "split": "held_out",
+      "table_sha256": "cd0182ae5b42b63f48052c471c4610e65b1db9138d49f6a7f979ab668a3197d3"
+    },
+    {
+      "documented_available_at": "2024-05-29T12:00:00Z",
+      "issue": "2024-05-28",
+      "printed_issue_title_date": "2024-05-28",
+      "printed_masthead_date": "2024-05-28",
+      "split": "held_out",
+      "table_sha256": "43ab9731f44055cc29a82d58b314ef2e50b72f37226bef355ea1d9e2fa2c0770"
+    },
+    {
+      "documented_available_at": "2024-06-04T12:00:00Z",
+      "issue": "2024-06-03",
+      "printed_issue_title_date": "2024-06-03",
+      "printed_masthead_date": "2024-06-03",
+      "split": "held_out",
+      "table_sha256": "accc8e4c35671985625c59735f60c013abd7ae02a36430883e4c6f834d4b6b27"
+    },
+    {
+      "documented_available_at": "2024-06-11T12:00:00Z",
+      "issue": "2024-06-10",
+      "printed_issue_title_date": "2024-06-10",
+      "printed_masthead_date": "2024-06-10",
+      "split": "held_out",
+      "table_sha256": "fcacf9f7f3f7f44483e2d60b8c342c74ce401bf8573ec9307b296beb7d765b11"
+    },
+    {
+      "documented_available_at": "2024-06-18T12:00:00Z",
+      "issue": "2024-06-17",
+      "printed_issue_title_date": "2024-06-17",
+      "printed_masthead_date": "2024-06-17",
+      "split": "held_out",
+      "table_sha256": "c09a0bb7898142fcc93c173fb136fde0fcbc954b13886039b3543d5766327926"
+    },
+    {
+      "documented_available_at": "2024-06-25T12:00:00Z",
+      "issue": "2024-06-24",
+      "printed_issue_title_date": "2024-06-24",
+      "printed_masthead_date": "2024-06-24",
+      "split": "held_out",
+      "table_sha256": "f310baf933c11fd233931779a2e1ddee8a4f5e7df5babc7fad1d0ca1c553c9b4"
+    },
+    {
+      "documented_available_at": "2024-07-02T12:00:00Z",
+      "issue": "2024-07-01",
+      "printed_issue_title_date": "2024-07-01",
+      "printed_masthead_date": "2024-07-01",
+      "split": "held_out",
+      "table_sha256": "94c83e2643c03e22eb3c2d32b7a481c1cb83c78c5c1a1ac9092c7653282096ad"
+    },
+    {
+      "documented_available_at": "2024-07-09T12:00:00Z",
+      "issue": "2024-07-08",
+      "printed_issue_title_date": "2024-07-08",
+      "printed_masthead_date": "2024-07-08",
+      "split": "held_out",
+      "table_sha256": "1fe7a2872ec55c95d9620d71c670442c7c12400e6a19d84fb012ee6550ed5db7"
+    },
+    {
+      "documented_available_at": "2024-07-16T12:00:00Z",
+      "issue": "2024-07-15",
+      "printed_issue_title_date": "2024-07-15",
+      "printed_masthead_date": "2024-07-15",
+      "split": "held_out",
+      "table_sha256": "1091ed236d5dffebe913a9d9e874219de4ee13f2d46d61e76be34da3fd096584"
+    },
+    {
+      "documented_available_at": "2024-07-23T12:00:00Z",
+      "issue": "2024-07-22",
+      "printed_issue_title_date": "2024-07-22",
+      "printed_masthead_date": "2024-07-22",
+      "split": "held_out",
+      "table_sha256": "2390076876e9c37fa5f7aa62fd3ab4437d068c476777cdb53bf4ddebc6b948b0"
+    },
+    {
+      "documented_available_at": "2024-07-30T12:00:00Z",
+      "issue": "2024-07-29",
+      "printed_issue_title_date": "2024-07-29",
+      "printed_masthead_date": "2024-07-29",
+      "split": "held_out",
+      "table_sha256": "a7a38da49339a0446e131088d0e46dbe760d123939ca70971300a028f519785a"
+    },
+    {
+      "documented_available_at": "2024-08-08T12:00:00Z",
+      "issue": "2024-08-07",
+      "printed_issue_title_date": "2024-08-07",
+      "printed_masthead_date": "2024-08-05",
+      "split": "held_out",
+      "table_sha256": "5701be4161023d6902b33b40661d070a31eab505a8c98640332e093154175978"
+    },
+    {
+      "documented_available_at": "2024-08-13T12:00:00Z",
+      "issue": "2024-08-12",
+      "printed_issue_title_date": "2024-08-12",
+      "printed_masthead_date": "2024-08-12",
+      "split": "held_out",
+      "table_sha256": "8178f8665a2c391de57cbd4988cea0655d671905cec1f3ae154c43f051917ff5"
+    },
+    {
+      "documented_available_at": "2024-08-20T12:00:00Z",
+      "issue": "2024-08-19",
+      "printed_issue_title_date": "2024-08-19",
+      "printed_masthead_date": "2024-08-19",
+      "split": "held_out",
+      "table_sha256": "443b04692854a4dcc8eacbba071f5e02f61e687f032e7624c998ac4b80bd116c"
+    },
+    {
+      "documented_available_at": "2024-08-27T12:00:00Z",
+      "issue": "2024-08-26",
+      "printed_issue_title_date": "2024-08-26",
+      "printed_masthead_date": "2024-08-26",
+      "split": "held_out",
+      "table_sha256": "b3256ddef7bd17f2b84165a1d141252f8c4339267582c404bd31b1f65c3e5c02"
+    },
+    {
+      "documented_available_at": "2024-09-04T12:00:00Z",
+      "issue": "2024-09-03",
+      "printed_issue_title_date": "2024-09-03",
+      "printed_masthead_date": "2024-09-03",
+      "split": "held_out",
+      "table_sha256": "b5b19408cfb2b65a6c8cf6cb8f77790f767a0bdb21e656ba6bf3808c8525c35d"
+    },
+    {
+      "documented_available_at": "2024-09-10T12:00:00Z",
+      "issue": "2024-09-09",
+      "printed_issue_title_date": "2024-09-09",
+      "printed_masthead_date": "2024-09-09",
+      "split": "held_out",
+      "table_sha256": "8b247c070c3f3fab28d5a8e59400ef21c1960edc588164e183d60bfd0c9e53e2"
+    },
+    {
+      "documented_available_at": "2024-09-17T12:00:00Z",
+      "issue": "2024-09-16",
+      "printed_issue_title_date": "2024-09-16",
+      "printed_masthead_date": "2024-09-16",
+      "split": "held_out",
+      "table_sha256": "2e6f518a7c23c35b65e9daaa00c2d0e4f0597914a3a864e72f193c5de2e34233"
+    },
+    {
+      "documented_available_at": "2024-09-24T12:00:00Z",
+      "issue": "2024-09-23",
+      "printed_issue_title_date": "2024-09-23",
+      "printed_masthead_date": "2024-09-23",
+      "split": "held_out",
+      "table_sha256": "31cae7f2141debfea15974cf2cabb6af59e102ecff995258b65b2bab67153873"
+    },
+    {
+      "documented_available_at": "2024-10-01T12:00:00Z",
+      "issue": "2024-09-30",
+      "printed_issue_title_date": "2024-09-30",
+      "printed_masthead_date": "2024-09-30",
+      "split": "held_out",
+      "table_sha256": "806d3ec8e5d292751117260763be8bb0a6daf47a1469e9683276e966a9d72789"
+    },
+    {
+      "documented_available_at": "2024-10-08T12:00:00Z",
+      "issue": "2024-10-07",
+      "printed_issue_title_date": "2024-10-07",
+      "printed_masthead_date": "2024-10-07",
+      "split": "held_out",
+      "table_sha256": "dd5088b686d877945d357607a27e2f6c4f992a98d4a258b997adc724b36cb183"
+    },
+    {
+      "documented_available_at": "2024-10-16T12:00:00Z",
+      "issue": "2024-10-15",
+      "printed_issue_title_date": "2024-10-15",
+      "printed_masthead_date": "2024-10-15",
+      "split": "held_out",
+      "table_sha256": "234c79d46bacbfdb4c71a032803fe455ae6911a824ce5bab2696819b422c6d6b"
+    },
+    {
+      "documented_available_at": "2024-10-22T12:00:00Z",
+      "issue": "2024-10-21",
+      "printed_issue_title_date": "2024-10-21",
+      "printed_masthead_date": "2024-10-21",
+      "split": "held_out",
+      "table_sha256": "53ddccc19b22c096c3e2afd676709b16f39ea58bb30b3ef53cd5a46f98870cc6"
+    },
+    {
+      "documented_available_at": "2024-10-29T12:00:00Z",
+      "issue": "2024-10-28",
+      "printed_issue_title_date": "2024-10-28",
+      "printed_masthead_date": "2024-10-28",
+      "split": "held_out",
+      "table_sha256": "f79e351dc1b1786e20babef284f452de5e31090fc6e496a19b46eb443f5b63dd"
+    },
+    {
+      "documented_available_at": "2024-11-05T12:00:00Z",
+      "issue": "2024-11-04",
+      "printed_issue_title_date": "2024-11-04",
+      "printed_masthead_date": "2024-11-04",
+      "split": "held_out",
+      "table_sha256": "21a1692aadecfed156a847d3fbe81326a55bc8f59ae5783a36f7e6fd3216e0ee"
+    },
+    {
+      "documented_available_at": "2024-11-13T12:00:00Z",
+      "issue": "2024-11-12",
+      "printed_issue_title_date": "2024-11-12",
+      "printed_masthead_date": "2024-11-12",
+      "split": "held_out",
+      "table_sha256": "f4bcda46534c810eae5da685d830942da7b09c980473f54e213259f8285f00b9"
+    },
+    {
+      "documented_available_at": "2024-11-19T12:00:00Z",
+      "issue": "2024-11-18",
+      "printed_issue_title_date": "2024-11-18",
+      "printed_masthead_date": "2024-11-18",
+      "split": "held_out",
+      "table_sha256": "4ae4c31f320e7b65c7331179220077327d4b3e1f04e88af7112ab5c8bd43ba0b"
+    },
+    {
+      "documented_available_at": "2024-11-26T12:00:00Z",
+      "issue": "2024-11-25",
+      "printed_issue_title_date": "2024-11-25",
+      "printed_masthead_date": "2024-11-25",
+      "split": "held_out",
+      "table_sha256": "449e723f40f0d3b5032bdfbd9db22f1394fca47b15f8259330767ba311bd67cc"
+    },
+    {
+      "documented_available_at": "2024-12-03T12:00:00Z",
+      "issue": "2024-12-02",
+      "printed_issue_title_date": "2024-12-02",
+      "printed_masthead_date": "2024-12-02",
+      "split": "held_out",
+      "table_sha256": "8d8ac8b298f6b3c7c61619d4fdc3fb0ad1e16a1df8b8dc7c7e60c2a22934a5df"
+    },
+    {
+      "documented_available_at": "2024-12-10T12:00:00Z",
+      "issue": "2024-12-09",
+      "printed_issue_title_date": "2024-12-09",
+      "printed_masthead_date": "2024-12-09",
+      "split": "held_out",
+      "table_sha256": "af55143a724f526d1055b94d5eeda535212b665da8d33532de844c39de2cfd4a"
+    },
+    {
+      "documented_available_at": "2024-12-17T12:00:00Z",
+      "issue": "2024-12-16",
+      "printed_issue_title_date": "2024-12-16",
+      "printed_masthead_date": "2024-12-16",
+      "split": "held_out",
+      "table_sha256": "25d6e7669e51cee17e881981bd490442783356d5712a7b76e287e330bab48883"
+    },
+    {
+      "documented_available_at": "2024-12-24T12:00:00Z",
+      "issue": "2024-12-23",
+      "printed_issue_title_date": "2024-12-23",
+      "printed_masthead_date": "2024-12-23",
+      "split": "held_out",
+      "table_sha256": "5982388627f0ee940cc9da768534d22866e7721de349fffa75421db22c37bb5c"
+    },
+    {
+      "documented_available_at": "2024-12-31T12:00:00Z",
+      "issue": "2024-12-30",
+      "printed_issue_title_date": "2024-12-30",
+      "printed_masthead_date": "2024-12-30",
+      "split": "held_out",
+      "table_sha256": "22dc593f2c6074aae4fcb3a6e1a73f3a258b12d064e5c8e22ea168cc49f6cd43"
+    },
+    {
+      "documented_available_at": "2025-01-08T12:00:00Z",
+      "issue": "2025-01-07",
+      "printed_issue_title_date": "2025-01-07",
+      "printed_masthead_date": "2025-01-07",
+      "split": "held_out",
+      "table_sha256": "b46efc7c1976a5d113ef23d0a967cec642b1b0a2519af2c5183e8f4a3557f38b"
+    },
+    {
+      "documented_available_at": "2025-01-14T12:00:00Z",
+      "issue": "2025-01-13",
+      "printed_issue_title_date": "2025-01-13",
+      "printed_masthead_date": "2025-01-13",
+      "split": "held_out",
+      "table_sha256": "10e6552a96d1ba724ed01055ff230608ebb9fe67140cc675da3398f27b89eb9a"
+    },
+    {
+      "documented_available_at": "2025-01-22T12:00:00Z",
+      "issue": "2025-01-21",
+      "printed_issue_title_date": "2025-01-21",
+      "printed_masthead_date": "2025-01-21",
+      "split": "held_out",
+      "table_sha256": "9c3dff0d4869e8c78a77a6d15436280b0fa8d24fcf816c05cf8bf17d681323bc"
+    },
+    {
+      "documented_available_at": "2025-01-28T12:00:00Z",
+      "issue": "2025-01-27",
+      "printed_issue_title_date": "2025-01-27",
+      "printed_masthead_date": "2025-01-27",
+      "split": "held_out",
+      "table_sha256": "46327b195b7830f57dd3f51125ab1255661b2114d864624bcbd9ba74b3e28762"
+    },
+    {
+      "documented_available_at": "2025-02-04T12:00:00Z",
+      "issue": "2025-02-03",
+      "printed_issue_title_date": "2025-02-03",
+      "printed_masthead_date": "2025-02-03",
+      "split": "held_out",
+      "table_sha256": "6fcc754612f2a9165467c7426985651ce78eb70c3a82b161fa35aed476ef4c68"
+    },
+    {
+      "documented_available_at": "2025-02-11T12:00:00Z",
+      "issue": "2025-02-10",
+      "printed_issue_title_date": "2025-02-10",
+      "printed_masthead_date": "2025-02-10",
+      "split": "held_out",
+      "table_sha256": "6da42a09dc82827c224e22d9d417d561836b9abdad7157eac32d8bcf29bdc3bc"
+    },
+    {
+      "documented_available_at": "2025-02-19T12:00:00Z",
+      "issue": "2025-02-18",
+      "printed_issue_title_date": "2025-02-18",
+      "printed_masthead_date": "2025-02-18",
+      "split": "held_out",
+      "table_sha256": "34649d39e8280816eca4bb31f78ae6fa50da49905fc3dac887e953324fe38363"
+    },
+    {
+      "documented_available_at": "2025-02-25T12:00:00Z",
+      "issue": "2025-02-24",
+      "printed_issue_title_date": "2025-02-24",
+      "printed_masthead_date": "2025-02-24",
+      "split": "held_out",
+      "table_sha256": "9359b0abb7c70e476d5a8dd1cd7b897734c8d4882f93a48ea63fd62289177dfd"
+    },
+    {
+      "documented_available_at": "2025-03-04T12:00:00Z",
+      "issue": "2025-03-03",
+      "printed_issue_title_date": "2025-03-03",
+      "printed_masthead_date": "2025-03-03",
+      "split": "held_out",
+      "table_sha256": "c2cd0cbb258b313c1eb17b18382d0eb9042a9acc6066c02e88826108bb4d0a40"
+    },
+    {
+      "documented_available_at": "2025-03-11T12:00:00Z",
+      "issue": "2025-03-10",
+      "printed_issue_title_date": "2025-03-10",
+      "printed_masthead_date": "2025-03-10",
+      "split": "held_out",
+      "table_sha256": "5c6337d090a34718b06c8f1ef1081e4cc4784cd99062e65ff0adb55895ae28c3"
+    },
+    {
+      "documented_available_at": "2025-03-18T12:00:00Z",
+      "issue": "2025-03-17",
+      "printed_issue_title_date": "2025-03-17",
+      "printed_masthead_date": "2025-03-17",
+      "split": "held_out",
+      "table_sha256": "7ab8352662db343cd74d34bcea32efbe2ac635dea1faeff45a7125c92584a780"
+    },
+    {
+      "documented_available_at": "2025-03-25T12:00:00Z",
+      "issue": "2025-03-24",
+      "printed_issue_title_date": "2025-03-24",
+      "printed_masthead_date": "2025-03-24",
+      "split": "held_out",
+      "table_sha256": "e3c259b405476f8580f257a98f7b8c23f4357a5ff1ae22136ceeb7d46d7451b6"
+    },
+    {
+      "documented_available_at": "2025-04-01T12:00:00Z",
+      "issue": "2025-03-31",
+      "printed_issue_title_date": "2025-03-31",
+      "printed_masthead_date": "2025-03-31",
+      "split": "held_out",
+      "table_sha256": "24b0d0eaa8074625d03da5a6190c647dbefe9ab105d434d9efc6f91ec5bd01cc"
+    },
+    {
+      "documented_available_at": "2025-04-08T12:00:00Z",
+      "issue": "2025-04-07",
+      "printed_issue_title_date": "2025-04-07",
+      "printed_masthead_date": "2025-04-07",
+      "split": "held_out",
+      "table_sha256": "4a72e649f311437d199711a016d4c61947c303c798e0bfe9eea7345af4b5e3ba"
+    },
+    {
+      "documented_available_at": "2025-04-15T12:00:00Z",
+      "issue": "2025-04-14",
+      "printed_issue_title_date": "2025-04-14",
+      "printed_masthead_date": "2025-04-14",
+      "split": "held_out",
+      "table_sha256": "d553960f86854222c1902d419c47981a6cbd2f90979fead289d6b93838e64e13"
+    },
+    {
+      "documented_available_at": "2025-04-22T12:00:00Z",
+      "issue": "2025-04-21",
+      "printed_issue_title_date": "2025-04-21",
+      "printed_masthead_date": "2025-04-21",
+      "split": "held_out",
+      "table_sha256": "022679c8db8cbf6d456fb59dbbcbf789a81745ba2e2709e59b9424c877859e4a"
+    },
+    {
+      "documented_available_at": "2025-04-29T12:00:00Z",
+      "issue": "2025-04-28",
+      "printed_issue_title_date": "2025-04-28",
+      "printed_masthead_date": "2025-04-28",
+      "split": "held_out",
+      "table_sha256": "0e37e95e963e300e7d47f0d4df441a9c3411dce3379d85f5cad2bef3c61d94cc"
+    },
+    {
+      "documented_available_at": "2025-05-06T12:00:00Z",
+      "issue": "2025-05-05",
+      "printed_issue_title_date": "2025-05-05",
+      "printed_masthead_date": "2025-05-05",
+      "split": "held_out",
+      "table_sha256": "c011b19c1c00b7ac48cf13ca8a6e7e495b88a743c251102d93dfd8dd094e8d69"
+    },
+    {
+      "documented_available_at": "2025-05-13T12:00:00Z",
+      "issue": "2025-05-12",
+      "printed_issue_title_date": "2025-05-12",
+      "printed_masthead_date": "2025-05-12",
+      "split": "held_out",
+      "table_sha256": "ba7b56512a124710c2a93b76ef44d4c509af847aba2909f7d4b3b33eb8414aa7"
+    },
+    {
+      "documented_available_at": "2025-05-20T12:00:00Z",
+      "issue": "2025-05-19",
+      "printed_issue_title_date": "2025-05-19",
+      "printed_masthead_date": "2025-05-19",
+      "split": "held_out",
+      "table_sha256": "d3bcf5a2e31c9e0ae1cbb8a31ddca6dcdbea4c878057abf2359c2ba0bbf21741"
+    },
+    {
+      "documented_available_at": "2025-05-28T12:00:00Z",
+      "issue": "2025-05-27",
+      "printed_issue_title_date": "2025-05-27",
+      "printed_masthead_date": "2025-05-27",
+      "split": "held_out",
+      "table_sha256": "0e49ee077061522085477544d00938da29145ed31b0ea0efc94f8e185842a44b"
+    },
+    {
+      "documented_available_at": "2025-06-03T12:00:00Z",
+      "issue": "2025-06-02",
+      "printed_issue_title_date": "2025-06-02",
+      "printed_masthead_date": "2025-06-02",
+      "split": "held_out",
+      "table_sha256": "2dd417153e83f411c6663f687ebbd864ae6d8a85033803c3d53d1b44a42bfb30"
+    },
+    {
+      "documented_available_at": "2025-06-10T12:00:00Z",
+      "issue": "2025-06-09",
+      "printed_issue_title_date": "2025-06-09",
+      "printed_masthead_date": "2025-06-09",
+      "split": "held_out",
+      "table_sha256": "73b0902f4e11b62f21aa1f94ba0b7fe864c01c44f7b861e901a309fba31af25d"
+    },
+    {
+      "documented_available_at": "2025-06-17T12:00:00Z",
+      "issue": "2025-06-16",
+      "printed_issue_title_date": "2025-06-16",
+      "printed_masthead_date": "2025-06-16",
+      "split": "held_out",
+      "table_sha256": "08a15727b727a61f6748afc8eb30f5b76616e9bdcfde4cf2e734dcbdc76304ee"
+    },
+    {
+      "documented_available_at": "2025-06-24T12:00:00Z",
+      "issue": "2025-06-23",
+      "printed_issue_title_date": "2025-06-23",
+      "printed_masthead_date": "2025-06-23",
+      "split": "held_out",
+      "table_sha256": "e3bf96599053931c18a1e2e31131454f57ecb9f8da42a99b7a6abc6ed3cc4bd5"
+    },
+    {
+      "documented_available_at": "2025-07-01T12:00:00Z",
+      "issue": "2025-06-30",
+      "printed_issue_title_date": "2025-06-30",
+      "printed_masthead_date": "2025-06-30",
+      "split": "held_out",
+      "table_sha256": "df37c82f4479ac856fe3dcf7c76a5040ae865ac3aadccbc5a74899731c17d73c"
+    },
+    {
+      "documented_available_at": "2025-07-08T12:00:00Z",
+      "issue": "2025-07-07",
+      "printed_issue_title_date": "2025-07-07",
+      "printed_masthead_date": "2025-07-07",
+      "split": "held_out",
+      "table_sha256": "d627fed0d12194d3b8f4498ff3ebd864dd1a4aad3dcc1f1d4137062789bbe3c4"
+    },
+    {
+      "documented_available_at": "2025-07-15T12:00:00Z",
+      "issue": "2025-07-14",
+      "printed_issue_title_date": "2025-07-14",
+      "printed_masthead_date": "2025-07-14",
+      "split": "held_out",
+      "table_sha256": "0c2f12b2c9f3d696aa2389852167cd4509b5b59c9363d154fa1c57583a650708"
+    },
+    {
+      "documented_available_at": "2025-07-22T12:00:00Z",
+      "issue": "2025-07-21",
+      "printed_issue_title_date": "2025-07-21",
+      "printed_masthead_date": "2025-07-21",
+      "split": "held_out",
+      "table_sha256": "b8117b6ecd6c5a5de8d141a0742a701c3286a39137a0ba52bf348a0ec4f264bc"
+    },
+    {
+      "documented_available_at": "2025-07-29T12:00:00Z",
+      "issue": "2025-07-28",
+      "printed_issue_title_date": "2025-07-28",
+      "printed_masthead_date": "2025-07-28",
+      "split": "held_out",
+      "table_sha256": "0adb961dea922da0a2951b3927650dd46705f600c7a0833acd08da169083b902"
+    },
+    {
+      "documented_available_at": "2025-08-05T12:00:00Z",
+      "issue": "2025-08-04",
+      "printed_issue_title_date": "2025-08-04",
+      "printed_masthead_date": "2025-08-04",
+      "split": "held_out",
+      "table_sha256": "5b8d8b0f19d349e27c470e7d347c72f20d39672ae235acc5e1ae750816c1e76a"
+    },
+    {
+      "documented_available_at": "2025-08-12T12:00:00Z",
+      "issue": "2025-08-11",
+      "printed_issue_title_date": "2025-08-11",
+      "printed_masthead_date": "2025-08-11",
+      "split": "held_out",
+      "table_sha256": "2198b717f8c185c7c7800b24693e6bb04f9a00246b309a30e415886ed59c1e51"
+    },
+    {
+      "documented_available_at": "2025-08-19T12:00:00Z",
+      "issue": "2025-08-18",
+      "printed_issue_title_date": "2025-08-18",
+      "printed_masthead_date": "2025-08-18",
+      "split": "held_out",
+      "table_sha256": "ae8a9c91e0d3f13775fd66f0206a77e0afad0d603d9f4cba5a9127a47b63d8de"
+    },
+    {
+      "documented_available_at": "2025-08-26T12:00:00Z",
+      "issue": "2025-08-25",
+      "printed_issue_title_date": "2025-08-25",
+      "printed_masthead_date": "2025-08-25",
+      "split": "held_out",
+      "table_sha256": "a734326dea7b476a5b1895d56ab9c88a319655f7f8f4de731e7d6cf17ab2b829"
+    },
+    {
+      "documented_available_at": "2025-09-03T12:00:00Z",
+      "issue": "2025-09-02",
+      "printed_issue_title_date": "2025-09-02",
+      "printed_masthead_date": "2025-09-02",
+      "split": "held_out",
+      "table_sha256": "19dff5e7ebf956138e5017918fbc3479fc51ae7143420b1a0c42c2883d3886b3"
+    },
+    {
+      "documented_available_at": "2025-09-09T12:00:00Z",
+      "issue": "2025-09-08",
+      "printed_issue_title_date": "2025-09-08",
+      "printed_masthead_date": "2025-09-08",
+      "split": "held_out",
+      "table_sha256": "089132ddc44d542885c6ffc634ee86df825acd876d4a8d26165337cf11c235a0"
+    },
+    {
+      "documented_available_at": "2025-09-16T12:00:00Z",
+      "issue": "2025-09-15",
+      "printed_issue_title_date": "2025-09-15",
+      "printed_masthead_date": "2025-09-15",
+      "split": "held_out",
+      "table_sha256": "51ae72ef63feb6b981dc99995026a70a409262a1493fa8187b3fd8f0156746c5"
+    },
+    {
+      "documented_available_at": "2025-09-23T12:00:00Z",
+      "issue": "2025-09-22",
+      "printed_issue_title_date": "2025-09-22",
+      "printed_masthead_date": "2025-09-22",
+      "split": "held_out",
+      "table_sha256": "341ee398de7d3f1363adb549065fb18fa5ae027316e4816f6c69b7b3125033ff"
+    },
+    {
+      "documented_available_at": "2025-09-30T12:00:00Z",
+      "issue": "2025-09-29",
+      "printed_issue_title_date": "2025-09-29",
+      "printed_masthead_date": "2025-09-29",
+      "split": "held_out",
+      "table_sha256": "3ec6372cca8cb7177a53de871c2fbe927c18e8d754624ebc00d4d87b9d06b34f"
+    },
+    {
+      "documented_available_at": "2025-10-07T12:00:00Z",
+      "issue": "2025-10-06",
+      "printed_issue_title_date": "2025-10-06",
+      "printed_masthead_date": "2025-10-06",
+      "split": "held_out",
+      "table_sha256": "598de5173b4ab14cc0c06466a5e8553c98c24b82917ceeb6e483111083206558"
+    },
+    {
+      "documented_available_at": "2025-10-15T12:00:00Z",
+      "issue": "2025-10-14",
+      "printed_issue_title_date": "2025-10-14",
+      "printed_masthead_date": "2025-10-14",
+      "split": "held_out",
+      "table_sha256": "531cc027527b23e6768a96e1b82e506fd8c51ad776a6057e751e5c6783960e66"
+    },
+    {
+      "documented_available_at": "2025-10-21T12:00:00Z",
+      "issue": "2025-10-20",
+      "printed_issue_title_date": "2025-10-20",
+      "printed_masthead_date": "2025-10-20",
+      "split": "held_out",
+      "table_sha256": "7b6d92538d61b4bca7b9df7b9fb421ce9f70da0b0260c39a5f3003335a29d0c9"
+    },
+    {
+      "documented_available_at": "2025-10-28T12:00:00Z",
+      "issue": "2025-10-27",
+      "printed_issue_title_date": "2025-10-27",
+      "printed_masthead_date": "2025-10-27",
+      "split": "held_out",
+      "table_sha256": "23db010bdf403f4e242f9c99eccac3987d5dd38c74d12301ae0a669b38b45eba"
+    },
+    {
+      "documented_available_at": "2025-11-04T12:00:00Z",
+      "issue": "2025-11-03",
+      "printed_issue_title_date": "2025-11-03",
+      "printed_masthead_date": "2025-11-03",
+      "split": "held_out",
+      "table_sha256": "f5c0fe7e9d95038a67352c76b1ea5d449a74cafa27a7ca0edfb956ee9b63a3cb"
+    },
+    {
+      "documented_available_at": "2025-11-11T12:00:00Z",
+      "issue": "2025-11-10",
+      "printed_issue_title_date": "2025-11-10",
+      "printed_masthead_date": "2025-11-10",
+      "split": "held_out",
+      "table_sha256": "41ed84a9a3d7dd39c47279072535ef1454cfeb06d19a68178e8aa662cf20e4eb"
+    },
+    {
+      "documented_available_at": "2025-11-18T12:00:00Z",
+      "issue": "2025-11-17",
+      "printed_issue_title_date": "2025-11-17",
+      "printed_masthead_date": "2025-11-17",
+      "split": "held_out",
+      "table_sha256": "7ea5f04b4578e4a8c75c61eb15e4dc5ec7045a875ba06f835140358bf671bfae"
+    },
+    {
+      "documented_available_at": "2025-11-25T12:00:00Z",
+      "issue": "2025-11-24",
+      "printed_issue_title_date": "2025-11-24",
+      "printed_masthead_date": "2025-11-24",
+      "split": "held_out",
+      "table_sha256": "3559c3e976cdf2bbaee0442efdca8dc785f61c184ac0bbfed47e2a06a263e3e2"
+    },
+    {
+      "documented_available_at": "2025-12-02T12:00:00Z",
+      "issue": "2025-12-01",
+      "printed_issue_title_date": "2025-12-01",
+      "printed_masthead_date": "2025-12-01",
+      "split": "held_out",
+      "table_sha256": "26401348b8d283614419c256c82c6da933d955b9aec6e8bc91a6c3765d50c45e"
+    },
+    {
+      "documented_available_at": "2025-12-09T12:00:00Z",
+      "issue": "2025-12-08",
+      "printed_issue_title_date": "2025-12-08",
+      "printed_masthead_date": "2025-12-08",
+      "split": "held_out",
+      "table_sha256": "83905db16f527b329c5a5aa8579c04aeefe99616c6a4907d9fc872876dc75b34"
+    },
+    {
+      "documented_available_at": "2025-12-16T12:00:00Z",
+      "issue": "2025-12-15",
+      "printed_issue_title_date": "2025-12-15",
+      "printed_masthead_date": "2025-12-15",
+      "split": "held_out",
+      "table_sha256": "6fd4f0d158c0afb287be32dae6d0303ce1dd3a5f4987fee4f92110ffcbd93a10"
+    },
+    {
+      "documented_available_at": "2025-12-23T12:00:00Z",
+      "issue": "2025-12-22",
+      "printed_issue_title_date": "2025-12-22",
+      "printed_masthead_date": "2025-12-22",
+      "split": "held_out",
+      "table_sha256": "a994b2087e1af04478d9fb954e547456e748068103fe47d1711387224fee1288"
+    },
+    {
+      "documented_available_at": "2025-12-30T12:00:00Z",
+      "issue": "2025-12-29",
+      "printed_issue_title_date": "2025-12-29",
+      "printed_masthead_date": "2025-12-29",
+      "split": "held_out",
+      "table_sha256": "17b7faa1e2ace5986373cf84d27900fceb364e39f6bc1ea9b829007ed4d05184"
+    },
+    {
+      "documented_available_at": "2026-01-06T12:00:00Z",
+      "issue": "2026-01-05",
+      "printed_issue_title_date": "2026-01-05",
+      "printed_masthead_date": "2026-01-05",
+      "split": "held_out",
+      "table_sha256": "f47cb83db9b70f69e665ef5da64559267fb4f9d699862e1a64dcd798cd43faee"
+    }
+  ],
+  "publication_check": "Dated issue masthead, observation-day table headers and modeled eligibility after that US Eastern calendar date",
+  "rate_discrepancies": [
+    {
+      "asset": "DEXJPUS",
+      "date": "2022-08-05",
+      "dated_rate": "135.3200",
+      "issue_url": "https://www.federalreserve.gov/releases/h10/20220808/",
+      "quoted_units": "JPY per USD",
+      "release": "2022-08-08",
+      "snapshot_rate": "135.3300"
+    }
+  ],
+  "sample": "Every 2020\u20132025 weekday and the first full April and October weeks in 2015\u20132019",
+  "source_url_template": "https://www.federalreserve.gov/releases/h10/{YYYYMMDD}/",
+  "tally": {
+    "development": {
+      "covered_dates": 50,
+      "discrepancies": 0,
+      "earlier_than_archived_page": 0,
+      "earlier_than_title_day_end": 0,
+      "expected_cells": 300,
+      "matched_no_data": 0,
+      "matched_observed": 300,
+      "observed_joint_dates": 50,
+      "unavailable_cells": 0
+    },
+    "held_out": {
+      "covered_dates": 1566,
+      "discrepancies": 1,
+      "earlier_than_archived_page": 13,
+      "earlier_than_title_day_end": 5,
+      "expected_cells": 9396,
+      "matched_no_data": 402,
+      "matched_observed": 8993,
+      "observed_joint_dates": 1499,
+      "unavailable_cells": 0
+    }
+  },
+  "unit": "Original Board quote units, checked by exact decimal equality before inversion"
+}

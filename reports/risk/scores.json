@@ -752,5 +752,78 @@
       "n": 1249,
       "split": "validation"
     }
-  ]
+  ],
+  "vintage_sensitivity": {
+    "archive_checks": {
+      "covered_dates": 1566,
+      "discrepancies": 1,
+      "earlier_than_archived_page": 13,
+      "earlier_than_title_day_end": 5,
+      "expected_cells": 9396,
+      "matched_no_data": 402,
+      "matched_observed": 8993,
+      "observed_joint_dates": 1499,
+      "unavailable_cells": 0
+    },
+    "archive_sha256_lf_utf8": "f20c5b75343f28d21c278c7060671a554fd6c142b0ba4b9575a46758221b6281",
+    "audit_record": "data/manifests/daily-vintage-audit.json",
+    "audited_primary": {
+      "intervals": {
+        "10": [
+          -0.209111279417812,
+          -0.05639008063921047
+        ],
+        "20": [
+          -0.21755189745464343,
+          -0.05267924254678339
+        ],
+        "40": [
+          -0.22653321746109545,
+          -0.04765733478346901
+        ]
+      },
+      "mean": -0.14020325786999555,
+      "n_dates": 1499
+    },
+    "change_in_mean_qlike": -0.0005191280509948271,
+    "classification": "Post-evaluation vintage sensitivity on the same holdout",
+    "current_primary": {
+      "intervals": {
+        "10": [
+          -0.20793864231933434,
+          -0.055645949219459374
+        ],
+        "20": [
+          -0.21689097122358925,
+          -0.05204815137548586
+        ],
+        "40": [
+          -0.2256379000796047,
+          -0.04766533332787618
+        ]
+      },
+      "mean": -0.13968412981900072,
+      "n_dates": 1499
+    },
+    "equal_weight_basket": {
+      "filtered_250": {
+        "audited_exceptions": 44,
+        "audited_quantile_loss": 0.0003004544760432802,
+        "current_exceptions": 44,
+        "current_quantile_loss": 0.0003003294345799798
+      },
+      "filtered_500": {
+        "audited_exceptions": 41,
+        "audited_quantile_loss": 0.00029649083011133156,
+        "current_exceptions": 42,
+        "current_quantile_loss": 0.00029651452493511697
+      },
+      "static": {
+        "audited_exceptions": 24,
+        "audited_quantile_loss": 0.00029363282462333863,
+        "current_exceptions": 24,
+        "current_quantile_loss": 0.0002936328286344711
+      }
+    }
+  }
 }

@@ -20,6 +20,10 @@ For a variance forecast h and subsequently observed return r, loss equals log(h)
 
 Define loss as the negative simple return. Filter historical losses by their own ex-ante standard deviations, estimate the 97.5% empirical quantile and the mean worst 2.5% probability mass, and rescale both by the current forecast volatility. Tail integration allocates fractional mass at the quantile when necessary. Compare the fixed baseline and two fixed filtered-history lengths. The shorter history supplies 6.25 observations of tail probability mass. The longer one supplies 12.50. 
 
+## Original release sensitivity
+
+An independent check covered 9,396 weekday/currency cells in 2020–2025. The archived releases and current-vintage panel agreed on 8,993 observed rates and 402 missing cells. The August 5, 2022 JPY quote was 135.3200 in the dated release and 135.3300 in the current vintage. Three January 2020 pages carry a January 30 revision date for separate dollar indexes. Our post-evaluation sensitivity delays their entire observation batches until January 31 at noon UTC and substitutes the archived JPY quote. The fixed estimators and split give an adaptive-minus-static QLIKE of -0.14020 [-0.21755, -0.05268], compared with -0.13968 [-0.21689, -0.05205] in the registered run. Basket filtered-500 exceptions were 41 versus 42. The comparison reuses the final data and brackets a timing ambiguity. Unsampled development history retains its current vintage and modeled availability. [Dated release audit](../../docs/daily-data.md#dated-release-audit)
+
 ## Held-out basket risk
 
 | Model | Exceptions / intervals | Rate | Rate after an exception | Observed loss on exceptions | Forecast ES on exceptions | Mean quantile loss (bp) |

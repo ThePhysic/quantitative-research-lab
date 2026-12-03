@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def write_paper(out, outputs, scores, primary, export, cfg):
+def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
     models = ["static"] + [f"filtered_{window}" for window in cfg["tail_windows"]]
     test = outputs.loc[outputs.date >= cfg["test_start"]]
     basket = test[test.asset == "equal_weight"]
@@ -63,6 +63,28 @@ def write_paper(out, outputs, scores, primary, export, cfg):
     liquidity_rows = [f"| {v['asset']} | {v['condition']} | {v['dates']} | {v['quotes']:,} | "
                       f"{v['mean_bid_crossing_bps']:.3f} | {100*v['mean_unpriced_fraction']:.1f}% |"
                       for v in liq["profiles"]]
+    archival_text = ""
+    if sensitivity:
+        alternate = sensitivity["audited_primary"]
+        alo, ahi = alternate["intervals"][str(cfg["block_length"])]
+        b = sensitivity["equal_weight_basket"][models[1]]
+        audit = sensitivity["archive_checks"]
+        archival_text = (
+            "## Original release sensitivity\n\n"
+            f"An independent check covered {audit['expected_cells']-audit['unavailable_cells']:,} "
+            "weekday/currency cells in 2020–2025. The archived releases and current-vintage panel agreed "
+            f"on {audit['matched_observed']:,} observed rates and {audit['matched_no_data']} missing cells. "
+            "The August 5, 2022 JPY quote was 135.3200 in the dated release and 135.3300 "
+            "in the current vintage. Three January 2020 pages carry a January 30 revision date for separate "
+            "dollar indexes. Our post-evaluation sensitivity delays their entire observation batches until "
+            "January 31 at noon UTC and substitutes the archived JPY quote. The fixed estimators and split "
+            "give an adaptive-minus-static QLIKE of "
+            f"{alternate['mean']:.5f} [{alo:.5f}, {ahi:.5f}], compared with {p['mean']:.5f} "
+            f"[{lo:.5f}, {hi:.5f}] in the registered run. Basket filtered-{cfg['tail_windows'][0]} "
+            f"exceptions were {b['audited_exceptions']} versus {b['current_exceptions']}. "
+            "The comparison reuses the final data and brackets a timing ambiguity. Unsampled "
+            "development history retains its current vintage and modeled availability. "
+            "[Dated release audit](../../docs/daily-data.md#dated-release-audit)\n\n")
     text = f"""# Empirical market risk under changing volatility and liquidity
 
 ## Abstract
@@ -85,7 +107,7 @@ For a variance forecast h and subsequently observed return r, loss equals log(h)
 
 Define loss as the negative simple return. Filter historical losses by their own ex-ante standard deviations, estimate the {probability:g}% empirical quantile and the mean worst {tails:g}% probability mass, and rescale both by the current forecast volatility. Tail integration allocates fractional mass at the quantile when necessary. Compare the fixed baseline and two fixed filtered-history lengths. The shorter history supplies {cfg["tail_windows"][1]*(1-cfg["confidence"]):.2f} observations of tail probability mass. The longer one supplies {cfg["tail_windows"][0]*(1-cfg["confidence"]):.2f}. 
 
-## Held-out basket risk
+{archival_text}## Held-out basket risk
 
 | Model | Exceptions / intervals | Rate | Rate after an exception | Observed loss on exceptions | Forecast ES on exceptions | Mean quantile loss (bp) |
 |---|---:|---:|---:|---:|---:|---:|

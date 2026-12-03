@@ -37,7 +37,35 @@ def write_json(path, value):
                     encoding="utf-8", newline="\n")
 
 
-def run(daily, profiles, description, cfg, out):
+def vintage_sensitivity(reference_primary, reference_scores, daily, cfg):
+    """Post-evaluation sensitivity with the registered estimators and split untouched."""
+    _, forecasts = forecast(daily, cfg)
+    alternate_primary = primary_comparison(forecasts, cfg)["test"]
+    alternate_scores = summarize_forecasts(forecasts, cfg)
+    reference = reference_primary["test"]
+    basket = {}
+    for model in ["static", *(f"filtered_{w}" for w in cfg["tail_windows"])]:
+        match = lambda row: row["model"] == model and row["split"] == "test" and row["asset"] == "equal_weight"
+        original = next(row for row in reference_scores if match(row))
+        adjusted = next(row for row in alternate_scores if match(row))
+        basket[model] = {"current_exceptions": original["exceptions"], "audited_exceptions": adjusted["exceptions"],
+                         "current_quantile_loss": original["mean_quantile_score"],
+                         "audited_quantile_loss": adjusted["mean_quantile_score"]}
+    from .daily_vintages import AUDIT_RECORD
+    audit_text = AUDIT_RECORD.read_text(encoding="utf-8")
+    audit = json.loads(audit_text)
+    return {
+        "classification": "Post-evaluation vintage sensitivity on the same holdout",
+        "archive_checks": audit["tally"]["held_out"],
+        "archive_sha256_lf_utf8": hashlib.sha256(audit_text.encode()).hexdigest(),
+        "audit_record": "data/manifests/daily-vintage-audit.json",
+        "current_primary": reference, "audited_primary": alternate_primary,
+        "change_in_mean_qlike": alternate_primary["mean"] - reference["mean"],
+        "equal_weight_basket": basket,
+    }
+
+
+def run(daily, profiles, description, cfg, out, audited_daily=None):
     out.mkdir(parents=True, exist_ok=True)
     _, outputs = forecast(daily, cfg)
     scores = summarize_forecasts(outputs, cfg)
@@ -53,14 +81,18 @@ def run(daily, profiles, description, cfg, out):
         "config_sha256": hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest(),
     }
     export = make_export(daily, outputs, scores, liquidity, cfg, provenance)
-    write_json(out / "scores.json", {"primary": primary, "scores": scores})
+    measurements = {"primary": primary, "scores": scores}
+    if audited_daily is not None:
+        measurements["vintage_sensitivity"] = vintage_sensitivity(primary, scores, audited_daily, cfg)
+    write_json(out / "scores.json", measurements)
     write_json(out / "p6-v1.json", export)
-    write_paper(out, outputs, scores, primary, export, cfg)
+    write_paper(out, outputs, scores, primary, export, cfg, measurements.get("vintage_sensitivity"))
     return export
 
 
 def main():
     from .daily import load_daily
+    from .daily_vintages import load_audited_daily
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/risk.json")
     parser.add_argument("--out", type=Path, default=ROOT / "reports/risk")
@@ -78,7 +110,7 @@ def main():
         profiles, description = canonical_profiles(args.quote_cache)
     else:
         profiles, description = load_profiles(args.profiles)
-    run(load_daily(), profiles, description, cfg, args.out)
+    run(load_daily(), profiles, description, cfg, args.out, audited_daily=load_audited_daily())
 
 
 if __name__ == "__main__":
