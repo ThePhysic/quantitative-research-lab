@@ -7,13 +7,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .daily import SERIES
+from .risk_exports import registered_bundle, registered_fx
 
 
 def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
-    # Normalized inputs for the variance comparison registered in bd1a629.
     source = export["provenance"]
-    registered = (source["config_sha256"] == "51dff0493cd43eb9a2598acdc692e86b55e5b506b0413f8954ad3e6010e56066"
-                  and source["daily_panel_sha256"] == "c309998c8918fbf5b5cafe6080be2766afc4bb8910b8c9561a7e1c33e22c37e5")
+    registered = registered_fx(source)
     count = len(cfg["assets"])
     currencies = [SERIES[a][1] if a in SERIES else a for a in cfg["assets"]]
     names_text = ", ".join(currencies[:-1]) + " and " + currencies[-1]
@@ -28,8 +27,7 @@ def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
     vintage_note = ("These are current-vintage reference observations with modeled publication times. "
                    "Revisions and intraday dissemination are unresolved." if registered else
                    "Timing and vintage assumptions follow the supplied data.")
-    reproduction = ("Run `python -m qlab.risk` to reproduce the analysis offline." if registered and
-                    source["liquidity_session_profiles_sha256"] == "7d3a89e1931db4420d196171280c95f72352725d286df3570ede743b7fa25002" else
+    reproduction = ("Run `python -m qlab.risk` to reproduce the analysis offline." if registered_bundle(source) else
                     "Reproduction requires the same configuration, daily panel and quote sample. The P6 export "
                     "records their fingerprints. The default CLI reproduces the registered sample.")
     models = ["static"] + [f"filtered_{window}" for window in cfg["tail_windows"]]
@@ -88,7 +86,7 @@ def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
                       f"{v['mean_bid_crossing_bps']:.3f} | {100*v['mean_unpriced_fraction']:.1f}% |"
                       for v in liq["profiles"]]
     archival_text = ""
-    if sensitivity:
+    if sensitivity and "archive_checks" in sensitivity:
         alternate = sensitivity["audited_primary"]
         alo, ahi = alternate["intervals"][str(cfg["block_length"])]
         b = sensitivity["equal_weight_basket"][models[1]]
@@ -109,6 +107,13 @@ def write_paper(out, outputs, scores, primary, export, cfg, sensitivity=None):
             "The comparison reuses the final data and brackets a timing ambiguity. Unsampled "
             "development history retains its current vintage and modeled availability. "
             "[Dated release audit](../../docs/daily-data.md#dated-release-audit)\n\n")
+    elif sensitivity:
+        alternate = sensitivity["audited_primary"]
+        low, high = alternate["intervals"][str(cfg["block_length"])]
+        archival_text = ("## Alternative panel sensitivity\n\n"
+                         f"On the same held-out intervals, the supplied alternative panel gives a paired QLIKE "
+                         f"difference of {alternate['mean']:.5f} [{low:.5f}, {high:.5f}]. The study's score file "
+                         "records the panel fingerprint and basket tail comparisons.\n\n")
     text = f"""# Empirical market risk under changing volatility and liquidity
 
 ## Abstract

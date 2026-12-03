@@ -10,6 +10,39 @@ import pandas as pd
 
 from .risk_models import build_panel, circular_interval, drawdown
 
+# Normalized inputs of the FX comparison registered in bd1a629.
+REGISTERED_STUDY = "risk-fx-liquidity-v1"
+REGISTERED_CONFIG = "51dff0493cd43eb9a2598acdc692e86b55e5b506b0413f8954ad3e6010e56066"
+REGISTERED_PANEL = "c309998c8918fbf5b5cafe6080be2766afc4bb8910b8c9561a7e1c33e22c37e5"
+REGISTERED_LIQUIDITY = "7d3a89e1931db4420d196171280c95f72352725d286df3570ede743b7fa25002"
+SPOT_SEMANTICS = {
+    "horizon": "one joint observed FX mark interval",
+    "currency": "USD",
+    "loss_convention": "negative simple USD spot return on long asset",
+}
+LIQUIDITY_SEMANTICS = {
+    "size_convention": "Native displayed bid quantity; session-median shock in same units",
+    "cost_convention": "Bps versus midpoint for an immediate sale at best bid",
+}
+
+
+def registered_fx(provenance):
+    return (provenance.get("config_sha256") == REGISTERED_CONFIG
+            and provenance.get("daily_panel_sha256") == REGISTERED_PANEL)
+
+
+def registered_bundle(provenance):
+    return registered_fx(provenance) and provenance.get("liquidity_session_profiles_sha256") == REGISTERED_LIQUIDITY
+
+
+def _assumptions(assets, provenance):
+    return ["Zero conditional mean", "No carry, fees or funding",
+            "Fixed six-currency universe" if len(assets) == 6 else f"Fixed {len(assets)}-currency universe",
+            "Equal-weight basket rebalanced each joint date",
+            "Forecasts use modeled release availability of current-vintage H.10 data"
+            if provenance.get("daily_panel_sha256") == REGISTERED_PANEL else
+            "Forecasts use the supplied observation availability timestamps"]
+
 
 def summarize_forecasts(outputs, cfg):
     rows = []
@@ -96,17 +129,17 @@ def make_export(daily, outputs, evaluations, liquidity, cfg, provenance):
             "calibration": {"test_intervals": item["n"],
                             "exceptions": item["exceptions"],
                             "exception_rate_ci95": item["calibration_ci95"]}}
+    study_id = cfg["study_id"]
+    if study_id == REGISTERED_STUDY and not registered_bundle(provenance):
+        suffix = "-".join(provenance[k][:12] for k in ("config_sha256", "daily_panel_sha256", "liquidity_session_profiles_sha256"))
+        study_id = f"{study_id}-exploratory-{suffix}"
     export = {
-        "schema_version": "1.0.0", "study_id": cfg["study_id"], "provenance": provenance,
+        "schema_version": "1.0.0", "study_id": study_id, "provenance": provenance,
         "asset_order": assets, "forecast_origin_utc": origin.isoformat() + "Z",
         "last_publication_used_utc": latest.latest_available_at.iloc[0].isoformat() + "Z",
         "forecast_mark_date": latest.date.iloc[0].date().isoformat(),
-        "confidence": cfg["confidence"], "horizon": "one joint observed FX mark interval",
-        "currency": "USD", "loss_convention": "negative simple USD spot return on long asset",
-        "assumptions": ["Zero conditional mean", "No carry, fees or funding",
-                        "Fixed six-currency universe" if len(assets) == 6 else f"Fixed {len(assets)}-currency universe",
-                        "Equal-weight basket rebalanced each joint date",
-                        "Forecasts use modeled release availability of current-vintage H.10 data"],
+        "confidence": cfg["confidence"], **SPOT_SEMANTICS,
+        "assumptions": _assumptions(assets, provenance),
         "volatility_decay": cfg["ewma_lambda"], "filtered_history": cfg["tail_windows"][0],
         "profiles": profiles,
         "dependence": {"observations": len(cov_sample), "first": str(cov_sample.index[0].date()),
@@ -154,7 +187,8 @@ def validate_export(obj):
     if obj["schema_version"] != "1.0.0" or not 0 < obj["confidence"] < 1:
         raise ValueError("Unknown version or invalid confidence")
     assets = obj["asset_order"]
-    if (len(assets) < 2 or "equal_weight" in assets or len(set(assets)) != len(assets)
+    if (not isinstance(assets, list) or not all(isinstance(a, str) and a.strip() for a in assets)
+            or len(assets) < 2 or "equal_weight" in assets or len(set(assets)) != len(assets)
             or set(obj["profiles"]) != set(assets) | {"equal_weight"}):
         raise ValueError("Inconsistent instrument axis")
     published, origin = map(_utc_instant, [obj["last_publication_used_utc"], obj["forecast_origin_utc"]])
@@ -163,6 +197,16 @@ def validate_export(obj):
     if (published >= origin or origin >= mark or
             any(not re.fullmatch("[0-9a-fA-F]{64}", str(obj["provenance"].get(k, ""))) for k in digests)):
         raise ValueError("Invalid availability or provenance")
+    study_id = obj.get("study_id")
+    if (not isinstance(study_id, str) or not study_id.strip()
+            or (study_id == REGISTERED_STUDY) != registered_bundle(obj["provenance"])):
+        raise ValueError("Invalid study identifier for the supplied provenance")
+    if any(obj.get(key) != value for key, value in SPOT_SEMANTICS.items()):
+        raise ValueError("Invalid spot forecast horizon, currency or loss convention")
+    assumptions = obj.get("assumptions")
+    if (not isinstance(assumptions, list) or not all(isinstance(a, str) for a in assumptions)
+            or sorted(assumptions) != sorted(_assumptions(assets, obj["provenance"]))):
+        raise ValueError("Inconsistent spot risk assumptions")
     if not (0 < obj["volatility_decay"] < 1 and _count(obj["filtered_history"], 1)):
         raise ValueError("Invalid volatility filter parameters")
     for asset, profile in obj["profiles"].items():
@@ -210,6 +254,10 @@ def validate_export(obj):
         if min(scenario["compounded_change"].values()) < -1:
             raise ValueError("Invalid compounded long spot return")
     liquidity = obj["liquidity"]
+    description = liquidity.get("source_description")
+    if (not isinstance(description, str) or not description.strip()
+            or any(liquidity.get(key) != value for key, value in LIQUIDITY_SEMANTICS.items())):
+        raise ValueError("Invalid liquidity source or unit convention")
     if not liquidity["profiles"] or not liquidity["sessions"]:
         raise ValueError("Empty liquidity profiles or sessions")
     keys = ["asset", "condition"]
@@ -228,6 +276,10 @@ def validate_export(obj):
     if (not sessions.mean_unpriced_fraction.between(0, 1).all() or
             not all(_count(n, 1) for n in sessions.quotes)):
         raise ValueError("Invalid session capacity or count")
+    all_quotes = sessions.loc[sessions.condition == "all"].set_index(["asset", "date"])
+    reference_sizes = all_quotes.median_bid_size.reindex(pd.MultiIndex.from_frame(sessions[["asset", "date"]]))
+    if not np.allclose(sessions.shock_size, reference_sizes, rtol=1e-12, atol=0):
+        raise ValueError("Shock size differs from the session median bid quantity in native units")
     derived = sessions.groupby(keys).agg(
         dates=("date", "size"), quotes=("quotes", "sum"), mean_bid_crossing_bps=("mean_bid_crossing_bps", "mean"),
         mean_unpriced_fraction=("mean_unpriced_fraction", "mean"),

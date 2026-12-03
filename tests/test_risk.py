@@ -165,6 +165,42 @@ def test_quote_cache_rejects_same_size_corruption(tmp_path):
         verify(source, {"bytes": 5, "sha256": sha256(b"right").hexdigest()})
 
 
+def test_p6_requires_identified_spot_and_liquidity_measurement_conventions():
+    from copy import deepcopy
+    import json
+    from qlab.daily import ROOT
+    from qlab.risk_exports import validate_export
+
+    original = json.loads((ROOT / "reports/risk/p6-v1.json").read_text(encoding="utf-8"))
+    for section, key, wrong in [
+        (None, "study_id", "unrelated-run"),
+        (None, "horizon", "one calendar year"),
+        (None, "currency", "BTC"),
+        (None, "loss_convention", "positive log return on short asset"),
+        (None, "assumptions", ["Returns include interest, fees and funding"]),
+        ("liquidity", "source_description", " "),
+        ("liquidity", "size_convention", "USD notional"),
+        ("liquidity", "cost_convention", "USD per contract"),
+    ]:
+        for omit in (True, False):
+            bad = deepcopy(original)
+            target = bad if section is None else bad[section]
+            if omit:
+                del target[key]
+            else:
+                target[key] = wrong
+            with pytest.raises(ValueError):
+                validate_export(bad)
+    bad = deepcopy(original)
+    bad["assumptions"].append("Short exposure")
+    with pytest.raises(ValueError, match="assumptions"):
+        validate_export(bad)
+    bad = deepcopy(original)
+    bad["liquidity"]["sessions"][0]["shock_size"] *= 10_000
+    with pytest.raises(ValueError, match="native units"):
+        validate_export(bad)
+
+
 def test_quote_volatility_strata_use_preceding_complete_minutes():
     prices = 100.0 + np.cumsum([.1] * 12 + [3., -2.] * 8)
     dates = pd.date_range("2021-01-01", periods=len(prices), freq="min", tz="UTC")
@@ -237,14 +273,28 @@ def test_offline_profile_inputs_are_pinned_and_aggregated(tmp_path):
 
 
 def test_alternate_config_renders_an_exploratory_report_for_actual_assets_and_model(tmp_path):
-    from qlab.risk import run
+    import json
+    from qlab.risk import panel_digest, run
+    from qlab.risk_exports import REGISTERED_STUDY
 
     cfg = {**settings(), "tail_windows": [32], "test_start": "2010-07-01",
-           "study_id": "alternative", "block_length": 5, "bootstrap_repetitions": 30, "seed": 3,
+           "study_id": REGISTERED_STUDY, "block_length": 5, "bootstrap_repetitions": 30, "seed": 3,
            "stress_windows": {"test_window": ["2010-03-01", "2010-03-31"]}}
     quotes = pd.DataFrame({"asset": ["X"], "date": "2010-07-02", "bid": 99., "ask": 101., "bid_size": 2.})
-    run(fixture(), summarize_quotes(quotes), "Test sample", cfg, tmp_path)
+    data = fixture()
+    adjusted = data.copy()
+    adjusted.loc[0, "close"] *= 1.0001
+    bundle = run(data, summarize_quotes(quotes), "Test sample", cfg, tmp_path, audited_daily=adjusted)
+    assert bundle["study_id"].startswith(REGISTERED_STUDY + "-exploratory-")
+    assert all("H.10" not in text for text in bundle["assumptions"])
+    sensitivity = json.loads((tmp_path / "scores.json").read_text())["vintage_sensitivity"]
+    assert "archive_checks" not in sensitivity
+    assert sensitivity["alternative_daily_panel_sha256"] == panel_digest(adjusted, cfg["assets"])
     paper = (tmp_path / "paper.md").read_text(encoding="utf-8")
     assert "exploratory comparison" in paper
     assert "first and second" in paper and "32 intervals" in paper
+    assert "Alternative panel sensitivity" in paper and "original release sensitivity" not in paper.lower()
     assert "preregistered comparison" not in paper and "six currencies" not in paper
+    with pytest.raises(ValueError, match="different held-out forecast intervals"):
+        run(data, summarize_quotes(quotes), "Test sample", cfg, tmp_path,
+            audited_daily=adjusted.loc[adjusted.date != adjusted.date.max()])
