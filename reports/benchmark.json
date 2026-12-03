@@ -1,0 +1,117 @@
+{
+  "assets": [
+    "DEXCAUS",
+    "DEXJPUS",
+    "DEXSZUS",
+    "DEXUSAL",
+    "DEXUSEU",
+    "DEXUSUK"
+  ],
+  "direct": {
+    "median_seconds": 3.409534699982032,
+    "peak_traced_bytes": 2409360,
+    "profile_separate_pass": [
+      {
+        "calls": 149124,
+        "function": "_methods.py:151 _var",
+        "self_seconds": 2.0144211000000003
+      },
+      {
+        "calls": 447372,
+        "function": "~:0 <method 'reduce' of 'numpy.ufunc' objects>",
+        "self_seconds": 1.2136061
+      },
+      {
+        "calls": 298248,
+        "function": "_methods.py:76 _count_reduce_items",
+        "self_seconds": 0.6151541
+      },
+      {
+        "calls": 149124,
+        "function": "_methods.py:118 _mean",
+        "self_seconds": 0.48917360000000004
+      },
+      {
+        "calls": 149124,
+        "function": "_methods.py:221 _std",
+        "self_seconds": 0.48445020000000005
+      },
+      {
+        "calls": 24,
+        "function": "benchmark.py:22 direct",
+        "self_seconds": 0.28901350000000003
+      }
+    ],
+    "seconds": [
+      3.409534699982032,
+      3.3992145999800414,
+      3.409941499819979
+    ]
+  },
+  "environment": {
+    "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+    "numpy": "2.2.5",
+    "pandas": "2.2.3",
+    "python": "3.13.0",
+    "system": "Windows-11-10.0.26200-SP0"
+  },
+  "first": "2001-01-02 00:00:00",
+  "frequency": "H.10 business-day fixes",
+  "input_sha256": "0fc20dabb3cda54ea29ed66947ec5ff419cbfc4989b17ace37214140632d2b70",
+  "last": "2025-12-31 00:00:00",
+  "lookbacks": [
+    10,
+    20,
+    60,
+    120
+  ],
+  "max_abs_error": 7.590520123557098e-08,
+  "median_speedup": 110.59468835641206,
+  "method": "Single process, one short warm-up per algorithm, fixed asset/window order. Timings include feature allocation and concatenation, exclude file IO. Traced peak is allocated memory visible to tracemalloc, measured in a separate pass and excludes resident input/interpreter memory.",
+  "observations": 37596,
+  "outputs": 150384,
+  "rolling": {
+    "median_seconds": 0.03082909993827343,
+    "peak_traced_bytes": 2410728,
+    "profile_separate_pass": [
+      {
+        "calls": 24,
+        "function": "rolling.py:1663 zsqrt_func",
+        "self_seconds": 0.0038028000000000003
+      },
+      {
+        "calls": 48,
+        "function": "rolling.py:601 calc",
+        "self_seconds": 0.0030163000000000004
+      },
+      {
+        "calls": 24,
+        "function": "features.py:6 prior_log_deviation",
+        "self_seconds": 0.0021811
+      },
+      {
+        "calls": 7464,
+        "function": "~:0 <built-in method builtins.isinstance>",
+        "self_seconds": 0.0021134
+      },
+      {
+        "calls": 144,
+        "function": "series.py:389 __init__",
+        "self_seconds": 0.0018617000000000002
+      },
+      {
+        "calls": 264,
+        "function": "generic.py:6236 __finalize__",
+        "self_seconds": 0.0014679
+      }
+    ],
+    "seconds": [
+      0.03405609983019531,
+      0.0263610000256449,
+      0.03082909993827343
+    ]
+  },
+  "schema_version": 1,
+  "valid": 149124,
+  "workload": "Prior-window log-rate deviations, sample SD"
+}
