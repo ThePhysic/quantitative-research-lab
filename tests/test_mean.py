@@ -1,0 +1,66 @@
+"""Independent checks for availability, financial accounting and research inference."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from qlab.mean_core import ASSETS, prepare, point_features
+from qlab.mean_portfolio import account, allocation
+from qlab.mean_stats import block_mean, holm
+
+
+def observations():
+    dates = pd.bdate_range("2010-01-01", periods=420)
+    rng = np.random.default_rng(303)
+    rows = []
+    for asset in ASSETS:
+        rates = np.exp(rng.normal(0, .01, len(dates)).cumsum())
+        rows.append(pd.DataFrame({"asset": asset, "date": dates, "available_at": dates + pd.Timedelta(days=9),
+                                  "close": rates}))
+    return pd.concat(rows, ignore_index=True)
+
+
+def test_future_release_cannot_change_features_or_weekly_entry_time():
+    d = observations()
+    before = prepare(d)
+    t = before.decision.unique()[-8]
+    d.loc[d.available_at > t, "close"] *= 1.618
+    after = prepare(d)
+    past = before.decision <= t
+    cols = ["z20", "z60", "median_z", "high_vol", "vol20", "z_interaction", "source_date"]
+    pd.testing.assert_frame_equal(before.loc[past, cols], after.loc[past, cols])
+    valid = before.dropna(subset=["z20", "entry"])
+    assert (valid.available_at <= valid.decision).all()
+    assert (valid.decision < valid.entry).all()
+    assert (valid.dropna(subset=["exit1"]).entry < valid.dropna(subset=["exit1"]).exit1).all()
+
+
+def test_delayed_older_input_is_not_exposed_in_rolling_feature():
+    d = observations()
+    d = d[d.asset.eq(ASSETS[0])].reset_index(drop=True)
+    late = d.loc[354, "date"] + pd.Timedelta(days=21)
+    d.loc[354, "available_at"] = late
+    f = point_features(d)
+    assert f.loc[354:360, "available_at"].ge(late).all()
+
+
+def test_account_rebalances_to_post_cost_budget_and_liquidates():
+    # $1 buys at $1 with 1% fee, then liquidates at $1.1 with 1% fee.
+    result = account(np.ones((1, 1)), np.array([[.1]]), 100.)
+    assert result["path"][-1] == pytest.approx(1.1*.99/1.01)
+    assert sum(result["contribution"]) - result["total_cost"] == pytest.approx(result["total_return"])
+    cash = account(np.zeros((1, 1)), np.array([[.1]]), 100.)
+    assert cash["total_return"] == 0.
+
+
+def test_optimal_weights_obey_cash_and_asset_caps():
+    w = allocation(np.array([.008, .008, .008, .008, -.009]), np.eye(5)*.0001)
+    assert np.all(w >= 0) and w.max() <= .35 and w.sum() <= 1+1e-12
+    assert w[:4] == pytest.approx([.25]*4, abs=1e-5)
+    assert w[-1] < 1e-8
+
+
+def test_resampling_and_multiplicity_math():
+    assert holm([.04, .005, .2]) == pytest.approx([.08, .015, .2])
+    x = block_mean(np.arange(40)-19.5, n_boot=299)
+    assert x["mean"] == 0 and x["low"] < 0 < x["high"]
+    assert x == block_mean(np.arange(40)-19.5, n_boot=299)
