@@ -6,7 +6,9 @@ Evaluate whether a published EUR/USD log-rate deviation predicts the simple retu
 
 The trusted task builder assigns observations with modeled availability before 2020-01-01T00:00Z to the candidate. Each distinct release produces at most one decision. Standardize the latest log rate against its **preceding** 20 observed log rates, using sample standard deviation. Fit the negative standardized deviation and an intercept by OLS. Train only on labels whose endpoint observations have been released. Compare with the training-mean return. The candidate commits coefficients, sample count, baseline, last causal feature and last training-label endpoint. The evaluator recomputes features by direct summation, fits the reference by centered covariance, and applies the candidate's fixed coefficients to the subsequent observations. It evaluates squared forecast error and paired eight-release circular-block uncertainty.
 
-The task requires a contiguous observed price history. If an older fixing arrives late, each subsequent fixing is withheld until the whole prefix is available. The original timestamps remain in the source panel. Task preparation can reuse a pair of directories for an identical packet and key. Keep submissions outside the packet directory.
+The task requires a contiguous observed price history. If an older fixing arrives late, each subsequent fixing is withheld until the whole prefix is available. The original timestamps remain in the source panel.
+
+Prepare the candidate packet and evaluator key in separate directories under trusted parents. Each destination may start absent or empty. Preparation publishes each completed directory with a single rename and checks both destinations in a consistent order. If preparation stops after publishing one role, rerun the same command to finish the pair. An identical packet or key can be reused. The candidate directory holds only `task.json`. An evaluator directory with the matching `key.json` may also hold regular auxiliary files. Keep submissions and subsequent exports outside candidate directories.
 
 Run from a source checkout with the locked environment active.
 

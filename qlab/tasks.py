@@ -4,10 +4,11 @@ The candidate interface is data and JSON only. The evaluator accepts coefficient
 and a finite feature vocabulary, never executable candidate code.
 """
 import argparse
+from contextlib import ExitStack, suppress
 import hashlib
 import json
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -102,8 +103,95 @@ def _digest(value):
                                      allow_nan=False).encode()).hexdigest()
 
 
+def _existing_role(directory, name, expected):
+    """Recognize an identical published role without modifying its contents."""
+    if directory.is_symlink() or directory.is_junction():
+        raise ValueError("role destination must be a regular directory")
+    try:
+        entries = list(directory.iterdir())
+    except FileNotFoundError:
+        return False
+    except NotADirectoryError as exc:
+        raise ValueError("role destination must be a directory") from exc
+    if not entries:
+        return False
+    role = directory / name
+    if name == "task.json" and entries != [role]:
+        raise ValueError("candidate directory contains prior artifacts")
+    if name == "key.json" and (directory / "task.json") in entries:
+        raise ValueError("candidate directory already occupies the evaluator destination")
+    if role not in entries or any(p.is_symlink() or p.is_junction() or not p.is_file() for p in entries):
+        raise ValueError("role destination contains unrecognized artifacts")
+    if _digest(json.loads(role.read_text(encoding="utf-8"))) != _digest(expected):
+        raise ValueError("evaluator directory contains a different key" if name == "key.json"
+                         else "candidate directory contains a different packet")
+    return True
+
+
+def _check_candidate_ancestors(directory):
+    for parent in directory.parents:
+        packet = parent / "task.json"
+        if packet.is_file() and not packet.is_symlink():
+            try:
+                value = json.loads(packet.read_text(encoding="utf-8"))
+            except (ValueError, UnicodeError):
+                continue
+            if isinstance(value, dict) and value.get("version") == VERSION and isinstance(value.get("training"), list):
+                raise ValueError("cannot prepare artifacts inside an existing candidate directory")
+
+
+def _publish_role(directory, name, value):
+    """Claim an unoccupied directory with a fully populated, single-rename publication."""
+    if _existing_role(directory, name, value):
+        return
+    _check_candidate_ancestors(directory)
+    def remove_if_empty(parent):
+        with suppress(OSError):
+            parent.rmdir()
+    with ExitStack() as cleanup:
+        # Clean up any empty parents we created if a simultaneous ancestor claim
+        # wins before staging. Already populated or preexisting paths stay intact.
+        missing = []
+        for parent in directory.parents:
+            if parent.exists():
+                break
+            missing.append(parent)
+        for parent in reversed(missing):
+            try:
+                parent.mkdir()
+            except FileExistsError:
+                pass
+            else:
+                cleanup.callback(remove_if_empty, parent)
+        temp = cleanup.enter_context(TemporaryDirectory(dir=directory.parent))
+        # The staging directory occupies the parent, preventing an ancestor from
+        # being newly claimed while we check its role and write private data.
+        _check_candidate_ancestors(directory)
+        staged = Path(temp) / "role"
+        staged.mkdir(mode=0o700)
+        dump(staged / name, value)
+        # Windows cannot rename a directory over an existing empty directory.
+        # rmdir can remove only an empty destination. A completed claim is immutable.
+        try:
+            directory.rmdir()
+        except FileNotFoundError:
+            pass
+        except OSError:
+            if _existing_role(directory, name, value):
+                return
+            raise
+        try:
+            staged.rename(directory)
+        except OSError:
+            if not _existing_role(directory, name, value):
+                raise
+
+
 def prepare(frame, candidate, evaluator, cutoff="2020-01-01", asset="DEXUSEU"):
-    candidate, evaluator = Path(candidate).resolve(), Path(evaluator).resolve()
+    candidate, evaluator = Path(candidate), Path(evaluator)
+    if any(p.is_symlink() or p.is_junction() for p in (candidate, evaluator)):
+        raise ValueError("role destination must be a regular directory")
+    candidate, evaluator = candidate.resolve(), evaluator.resolve()
     if (candidate == evaluator or candidate in evaluator.parents or evaluator in candidate.parents):
         raise ValueError("candidate and evaluator require separate, non-nested directories")
     f = frame.loc[frame.asset == asset].sort_values("date").copy()
@@ -130,20 +218,12 @@ def prepare(frame, candidate, evaluator, cutoff="2020-01-01", asset="DEXUSEU"):
               "method": "At each distinct release use the latest available fixing. Standardize its log rate against the preceding 20 log rates with sample SD, reverse the sign, and omit degenerate windows. The target is the simple return between the first and second fixing strictly after release. Fit an intercept and slope using only fully released labels in this packet."}
     evaluator_key = {"version": VERSION, "packet_sha256": _digest(packet),
                      "series_sha256": _digest(full), "full": full}
-    packet_file = candidate / "task.json"
-    if candidate.exists():
-        existing = list(candidate.iterdir())
-        if existing and (existing != [packet_file] or packet_file.is_symlink() or
-                         json.loads(packet_file.read_text(encoding="utf-8")) != packet):
-            raise ValueError("candidate directory contains prior artifacts; choose a new or empty destination")
-    if (evaluator / "task.json").exists():
-        raise ValueError("a candidate packet already exists in the evaluator directory")
-    key_file = evaluator / "key.json"
-    if key_file.is_symlink() or (key_file.exists() and
-            json.loads(key_file.read_text(encoding="utf-8")) != evaluator_key):
-        raise ValueError("evaluator directory contains a different key")
-    dump(key_file, evaluator_key)
-    dump(packet_file, packet)
+    roles = sorted(((candidate, "task.json", packet), (evaluator, "key.json", evaluator_key)))
+    for directory, name, value in roles:
+        _check_candidate_ancestors(directory)
+        _existing_role(directory, name, value)
+    for directory, name, value in roles:
+        _publish_role(directory, name, value)
     return packet, evaluator_key
 
 

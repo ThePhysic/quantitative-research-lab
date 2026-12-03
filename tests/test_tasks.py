@@ -1,10 +1,13 @@
 from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from threading import Barrier, Event
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from qlab import p1_adapter
+from qlab import p1_adapter, tasks
 from qlab.benchmark import benchmark, direct, rolling
 from qlab.tasks import _design, causal_features, grade, observe, prepare, research_report, solve, verify_report
 
@@ -124,6 +127,84 @@ def test_late_fixing_delays_the_contiguous_history_and_isolates_packets(tmp_path
     with pytest.raises(ValueError, match="candidate directory"):
         prepare(frame, private, public, cut, "TEST")
     assert sorted(p.name for p in public.iterdir()) == ["task.json"]
+
+
+@pytest.mark.parametrize("reversed_roles", [False, True])
+def test_simultaneous_role_claims_are_immutable(tmp_path, monkeypatch, reversed_roles):
+    source = panel(.8, 32, 350)
+    cutoff = str(source.date.iloc[216].date())
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir()
+    b.mkdir()
+    # Both complete their stages and initial validations before either publishes.
+    barrier = Barrier(2)
+    original = Path.rename
+    def simultaneous(stage, dest):
+        if dest == a:
+            barrier.wait(timeout=15)
+        return original(stage, dest)
+    monkeypatch.setattr(Path, "rename", simultaneous)
+    pairs = [(a, b), (b, a) if reversed_roles else (a, b)]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(prepare, source, c, e, cutoff, "TEST") for c, e in pairs]
+        winners = [pair for pair, future in zip(pairs, futures) if future.exception() is None]
+        failures = [future.exception() for future in futures if future.exception() is not None]
+    assert len(winners) == (1 if reversed_roles else 2)
+    assert all(isinstance(err, ValueError) for err in failures)
+    candidate, evaluator = winners[0]
+    assert list(candidate.iterdir()) == [candidate / "task.json"]
+    assert list(evaluator.iterdir()) == [evaluator / "key.json"]
+    assert set(tmp_path.iterdir()) == {a, b}
+
+
+def test_packet_rerun_and_recovery_preserve_private_auxiliary_files(tmp_path):
+    source = panel(.8, 32, 350)
+    cutoff = str(source.date.iloc[216].date())
+    candidate, evaluator = tmp_path / "candidate", tmp_path / "evaluator"
+    (tmp_path / "task.json").write_text('{"unrelated": true}', encoding="utf-8")
+    evaluator.mkdir()
+    notes = evaluator / "notes.txt"
+    notes.write_text("retain", encoding="utf-8")
+    with pytest.raises(ValueError, match="unrecognized"):
+        prepare(source, candidate, evaluator, cutoff, "TEST")
+    assert not candidate.exists()
+    notes.unlink()
+    prepare(source, candidate, evaluator, cutoff, "TEST")
+    notes.write_text("retain", encoding="utf-8")
+    original_time = (evaluator / "key.json").stat().st_mtime_ns
+    recovered = tmp_path / "second-candidate"
+    prepare(source, recovered, evaluator, cutoff, "TEST")
+    assert (recovered / "task.json").read_bytes() == (candidate / "task.json").read_bytes()
+    assert notes.read_text(encoding="utf-8") == "retain"
+    assert (evaluator / "key.json").stat().st_mtime_ns == original_time
+    with pytest.raises(ValueError, match="existing candidate directory"):
+        prepare(source, tmp_path / "another-candidate", candidate / "future", cutoff, "TEST")
+    assert list(candidate.iterdir()) == [candidate / "task.json"]
+
+
+def test_concurrent_ancestor_claim_leaves_only_the_candidate_packet(tmp_path, monkeypatch):
+    source = panel(.8, 32, 350)
+    cutoff = str(source.date.iloc[216].date())
+    candidate = tmp_path / "candidate"
+    nested = candidate / "nested" / "evaluator"
+    inspected, proceed = Event(), Event()
+    original = tasks._check_candidate_ancestors
+    def pause_after_first_check(directory):
+        original(directory)
+        if directory == nested and not inspected.is_set():
+            inspected.set()
+            assert proceed.wait(timeout=15)
+    monkeypatch.setattr(tasks, "_check_candidate_ancestors", pause_after_first_check)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(tasks._publish_role, nested, "key.json", {"private": True})
+        assert inspected.wait(timeout=15)
+        try:
+            prepare(source, candidate, tmp_path / "real-evaluator", cutoff, "TEST")
+        finally:
+            proceed.set()
+        with pytest.raises(ValueError, match="existing candidate directory"):
+            future.result()
+    assert list(candidate.iterdir()) == [candidate / "task.json"]
 
 
 def test_optimized_variance_survives_transition_to_nearly_constant_prices():
