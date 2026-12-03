@@ -1,0 +1,20 @@
+{
+  "study_id": "risk-fx-liquidity-v1",
+  "assets": ["DEXUSEU", "DEXUSUK", "DEXUSAL", "DEXCAUS", "DEXJPUS", "DEXSZUS"],
+  "static_end": "2014-12-31",
+  "validation_start": "2015-01-01",
+  "test_start": "2020-01-01",
+  "test_end": "2025-12-31",
+  "ewma_lambda": 0.94,
+  "burn_in": 60,
+  "tail_windows": [500, 250],
+  "confidence": 0.975,
+  "block_length": 20,
+  "bootstrap_repetitions": 2000,
+  "seed": 514,
+  "stress_windows": {
+    "global_financial_crisis": ["2008-09-01", "2008-11-30"],
+    "pandemic_dislocation": ["2020-03-01", "2020-04-30"],
+    "uk_fiscal_event": ["2022-09-20", "2022-10-14"]
+  }
+}
