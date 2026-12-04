@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Held-out results on FX mean reversion, limit order books and empirical market risk.">
+  <meta property="og:title" content="Quantitative Research Lab">
+  <meta property="og:description" content="Three empirical studies on return prediction, execution and risk.">
+  <meta property="og:image" content="https://thephysic.github.io/quantitative-research-lab/social-preview.png">
+  <meta property="og:url" content="https://thephysic.github.io/quantitative-research-lab/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Quantitative Research Lab · Research explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="explorer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to study results</a>
+  <header class="top" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">Quantitative Research Lab</a>
+      <nav aria-label="Studies">
+        <a href="#fx">FX</a><a href="#micro">Microstructure</a><a href="#risk">Risk</a><a href="#integrity">Methods</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Empirical market research</p>
+          <h1>Forecasting returns<br>and market risk</h1>
+          <p class="intro">Three studies on conditional FX reversal, order book prediction, and risk under changing volatility and liquidity.</p>
+          <a class="button" href="#fx">Explore the studies</a>
+          <a class="hero-link" href="https://github.com/ThePhysic/quantitative-research-lab">Source repository</a>
+        </div>
+        <figure class="hero-chart">
+          <figcaption>BTC/USD · five-second direction
+            <strong>Brier loss improvement by test date</strong>
+          </figcaption>
+          <div id="lead-chart" class="barplot" aria-hidden="true"></div>
+          <p>Each bar represents one first-of-month test date in 2025. Positive favors the full logistic model over history and spread.</p>
+          <a href="#micro-temporal">View the date-level table</a>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap">
+      <p id="load-status" class="notice" role="status" hidden></p>
+      <noscript><p class="notice">Enable JavaScript to filter the recorded tables. The figures and research papers are available below.</p></noscript>
+      <section class="study" id="fx" aria-labelledby="fx-title">
+        <div class="study-intro">
+          <div>
+            <p class="eyebrow">Conditional FX mean reversion</p>
+            <h2 id="fx-title">Do large price deviations reverse?</h2>
+            <p>Five currencies inform the fitted models. CHF provides a separate transfer test. Predictors use one-sided lookbacks and publication times.</p>
+            <a href="https://github.com/ThePhysic/quantitative-research-lab/blob/research-evidence-v1/reports/mean/paper.md">Read the FX paper</a>
+          </div>
+          <div class="finding"><span class="label primary">Confirmatory</span><strong>−0.15 bp</strong><p>Mean signed reversal across 241 qualifying weeks. The 95% block interval was [−9.45, 9.40] bp. Neither directional test passed Holm adjustment.</p></div>
+        </div>
+        <figure class="paper-figure">
+          <a href="fx.png"><img src="fx.png" loading="lazy" alt="Held-out FX forecast RMSE and paths of hypothetical portfolio wealth"></a>
+          <figcaption>Published forecast comparison and hypothetical portfolio wealth. Select a figure to view it at full resolution.</figcaption>
+        </figure>
+        <div class="panel">
+          <h3>Forecast comparisons</h3>
+          <div class="controls">
+            <label>Sample <select id="fx-sample"><option>fitted currencies</option><option>CHF transfer</option></select></label>
+            <label>Return horizon <select id="fx-horizon"><option value="1">One week</option><option value="4">Four weeks</option></select></label>
+          </div>
+          <p class="hint">Final 2021–25 results. Forecast comparisons outside the two registered tests are descriptive.</p>
+          <div id="fx-models"></div>
+        </div>
+        <details><summary>Registered tests and archived-release sensitivity</summary><div id="fx-tests"></div></details>
+        <details><summary>Temporal stability by currency and year · Exploratory</summary><div id="fx-stability"></div></details>
+      </section>
+      <section class="study" id="micro" aria-labelledby="micro-title">
+        <div class="study-intro">
+          <div>
+            <p class="eyebrow">Market microstructure</p>
+            <h2 id="micro-title">Do book and trade-flow features improve forecasts?</h2>
+            <p>Bitstamp BTC/USD supplies training data. Twelve 2025 dates test each instrument, with ETH/USD evaluated as a transfer on the same dates.</p>
+            <a href="https://github.com/ThePhysic/quantitative-research-lab/blob/research-evidence-v1/reports/micro/paper.md">Read the microstructure paper</a>
+          </div>
+          <div class="finding"><span class="label primary">Confirmatory · BTC only</span><strong>+0.0320</strong><p>Five-second Brier loss reduction. Paired 95% date-bootstrap interval [0.0017, 0.0654]. Exact two-sided sign-flip p = 0.0864.</p></div>
+        </div>
+        <figure class="paper-figure">
+          <a href="micro.png"><img src="micro.png" loading="lazy" alt="Date-level held-out Brier loss improvements for Bitcoin and Ether"></a>
+          <figcaption>Published date-level results. Positive values favor the full logistic model.</figcaption>
+        </figure>
+        <div class="panel">
+          <h3>Models and feature ablations</h3>
+          <div class="controls">
+            <label>Instrument <select id="micro-asset"><option>BTCUSD</option><option>ETHUSD</option></select></label>
+            <label>Target horizon <select id="micro-horizon">
+              <option value="clock:5">5 seconds</option><option value="clock:20">20 seconds</option>
+              <option value="event:5">5 quote updates</option><option value="event:20">20 quote updates</option>
+            </select></label>
+          </div>
+          <p class="hint">Equal weight per held-out date. Only the BTC five-second full-versus-baseline logistic comparison is confirmatory.</p>
+          <div id="micro-models"></div>
+        </div>
+        <details id="micro-temporal"><summary>Temporal performance and dependence · Includes post-registration sensitivity</summary>
+          <p>Monthly differences compare Brier loss for the baseline and full model at five seconds. Quarter sign flips use four blocks.</p>
+          <div id="micro-paired"></div><div id="micro-dates"></div><div id="micro-quarters"></div>
+        </details>
+        <details><summary>Execution scenarios · Hypothetical</summary>
+          <p>All seven registered scenarios lost money on both instruments. The extra clock sensitivity uses both source and receipt time. Simulated orders consume sampled displayed depth without eliciting a market response.</p>
+          <div id="micro-execution"></div>
+        </details>
+      </section>
+      <section class="study" id="risk" aria-labelledby="risk-title">
+        <div class="study-intro">
+          <div>
+            <p class="eyebrow">Empirical market risk</p>
+            <h2 id="risk-title">Does adaptive variance track realized risk?</h2>
+            <p>Six USD exchange rates supply joint returns for variance scoring, tail diagnostics, and historical stress scenarios. Eight BTC/USD sessions supply a separate liquidity sample.</p>
+            <a href="https://github.com/ThePhysic/quantitative-research-lab/blob/research-evidence-v1/reports/risk/paper.md">Read the empirical risk paper</a>
+          </div>
+          <div class="finding"><span class="label primary">Confirmatory</span><strong>−0.1397</strong><p>Adaptive-minus-static QLIKE across 1,499 joint test dates. The 95% 20-date block interval was [−0.2169, −0.0520].</p></div>
+        </div>
+        <figure class="paper-figure">
+          <a href="risk.png"><img src="risk.png" loading="lazy" alt="FX basket losses, predicted VaR thresholds, and rolling exception frequencies"></a>
+          <figcaption>Published basket losses, forecast quantiles and rolling exceptions.</figcaption>
+        </figure>
+        <div class="panel">
+          <h3>Tail calibration <span class="label">Descriptive</span></h3>
+          <div class="controls"><label>Exposure <select id="risk-asset"><option value="equal_weight">Equal-weight basket</option></select></label></div>
+          <p class="hint">Held-out 97.5% VaR. Nominal exception rate is 2.5%. Intervals use contiguous blocks of joint dates.</p>
+          <div id="risk-scores"></div><div id="risk-profile"></div>
+        </div>
+        <details><summary>Variance intervals and archived-release sensitivity</summary><div id="risk-intervals"></div></details>
+        <details><summary>Historical stress scenarios · Descriptive</summary>
+          <div id="stress-results"></div><div class="controls"><label>Episode <select id="stress-episode"></select></label></div><div id="stress-shock"></div>
+        </details>
+        <details><summary>Displayed liquidity · Hypothetical immediate sale</summary>
+          <p>Equal-date averages across eight Bitstamp BTC/USD sessions. The unpriced fraction measures a shortfall at the best bid.</p>
+          <div id="risk-liquidity"></div>
+        </details>
+      </section>
+      <section class="integrity" id="integrity">
+        <p class="eyebrow">Research integrity</p>
+        <h2>Audit the evidence</h2>
+        <p>Frozen protocols specify model choices, chronological holdouts and primary comparisons. The FX archive audit found one revised JPY quote and three ambiguous publication dates. The papers label the effects of rerunning these assumptions on the already evaluated data.</p>
+        <ul class="links">
+          <li><a href="https://github.com/ThePhysic/quantitative-research-lab/blob/research-evidence-v1/configs/experiments.json">Checksummed experiment registry</a></li>
+          <li><a href="https://github.com/ThePhysic/quantitative-research-lab/blob/main/docs/reproduction.md">Reproduction commands</a></li>
+          <li><a href="https://github.com/ThePhysic/quantitative-research-lab/blob/research-evidence-v1/data/manifests/daily-vintage-audit.json">Dated-release audit</a></li>
+          <li><a href="https://github.com/ThePhysic/quantitative-research-lab/blob/main/docs/data-rights.md">Source attribution and rights</a></li>
+        </ul>
+        <p class="hint">Exchange rates are from the Federal Reserve Board’s H.10 release. Bitstamp book and trade data were sourced from Tardis.dev. The tables and figures present aggregate research results.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>Quantitative Research Lab</span><a href="https://github.com/ThePhysic/quantitative-research-lab/tree/0e5f9e72c89ac66b9fd43f865aa2be8219a0edab">Frozen research revision · 0e5f9e7</a></footer>
+</body>
+</html>

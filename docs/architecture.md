@@ -14,12 +14,12 @@ flowchart TD
     B --> M[BTC walk-forward fits and ETH transfer]
     V --> E[Constrained portfolios and costs]
     M --> X[Depth and latency replay]
-    R --> Z[P6 calibration and historical scenarios]
+    R --> Z[Risk calibration and historical scenarios]
     L --> Z
     E --> H[Research papers and trial tables]
     X --> H
     Z --> H
-    P --> I[P1 numerical, temporal and reporting verifiers]
+    P --> I[Numerical, temporal and reporting verifiers]
 ```
 
 ## Researcher interfaces
@@ -31,7 +31,7 @@ flowchart TD
 | FX hypotheses | `qlab.mean.run` | Dated panel to frozen forecasts, attribution, uncertainty and standalone paper |
 | Book and trade analysis | `qlab.micro.run` | Hash-verified date/asset files to causal decisions on clock and event grids, ablations and hypothetical executions |
 | Independent accounting | `qlab.backtest.vectorized`, `replay` | Next-observation target units or timestamped marketable orders to dated cash, positions, FIFO gains, fees and equity |
-| Risk calibration | `qlab.risk.run`, `qlab.risk_exports.validate_export` | Released observations and session summaries to risk scores, joint shocks and schema-validated P6 JSON |
+| Risk calibration | `qlab.risk.run`, `qlab.risk_exports.validate_export` | Released observations and session summaries to risk scores, joint shocks and schema-validated risk engine JSON |
 | Experiment management | `python -m qlab.registry` | Study ID to protocol, source fingerprints, trial evidence, execution recipe and regeneration comparisons |
 | Agent benchmark | `qlab.tasks.prepare`, `observe`, `grade`, `verify_report` | Isolated training observations and a frozen submission to methodology checks and a held-out result |
 
@@ -54,4 +54,4 @@ The numerical benchmark evaluates four lookbacks across 37,596 FX observations a
 
 ## Portfolio boundaries
 
-The existing C++ High-Performance Trading Simulator handles exchange mechanics and deterministic matching. P5 can conduct all empirical experiments with its own Python accounting and replay. The earlier Market Microstructure ML project motivated receipt-time validation and exposed the risk of reusing its BTC dates. The current protocol uses the overlapping dates only during development, and reserves the 2025 final sample for its new book-and-trade study. P1 can consume the P5 benchmark over JSON or import the standard-library episode adapter. P6 can validate and consume the exported research calibration. Operational margin choices and AI model training belong to their respective downstream projects. [P1 contract](research-tasks.md) · [P6 contract](risk-exports.md)
+The C++ High-Performance Trading Simulator is a separate project for exchange mechanics and deterministic matching. This lab runs its empirical experiments with Python accounting and replay. The earlier Market Microstructure ML project motivated receipt-time validation and informed the choice to reserve 2025 for the final book-and-trade study. The Verifiable AI Post-Training platform consumes benchmark JSON or imports the standard-library episode adapter. The Perpetual Futures & Portfolio Risk Engine consumes the validated research calibration. [Research task contract](research-tasks.md) · [Risk engine contract](risk-exports.md)

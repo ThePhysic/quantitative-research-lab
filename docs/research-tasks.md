@@ -25,15 +25,15 @@ For an external agent, send only `candidate/task.json` to its isolated workspace
 
 A correct fit receives full methodological credit for any realized loss difference. The report verifier checks the direction supported by the interval, numeric evidence, evaluated horizon and economic scope. This is an exact-reference protocol with a structured conclusion. Open-ended strategy invention, causal identification and P1 post-training are separate research questions. The released run contains 985 fit decisions and 313 final decisions. Its paired interval spans zero. [Independent grade](../reports/p1/grade.json) · [Validated task report](../reports/p1/report.json)
 
-## P1 episode interface
+## Verifiable research episode interface
 
-`qlab.p1_adapter` is a standard-library implementation of the P1 environment contract. A seeded synthetic AR(1) price path defines the available observations. The first action computes a causal log-rate deviation. The second prices an immediate-or-cancel buy with displayed-depth and fee constraints. The verifier recomputes both answers and awards component-level credit. Groups bind split and seed. A reference success and a deliberate feature error show how an incorrect trajectory is scored and replayed. Both public examples come from the training split. [Reproducible trajectories](../reports/p1/trajectories.json)
+`qlab.p1_adapter` implements the Verifiable AI Post-Training environment contract using the standard library. A seeded synthetic AR(1) price path defines the available observations. The first action computes a causal log-rate deviation. The second prices an immediate-or-cancel buy with displayed-depth and fee constraints. The verifier recomputes both answers and awards component-level credit. Groups bind split and seed. A reference success and a deliberate feature error show how an incorrect trajectory is scored and replayed. Both public examples come from the training split. [Reproducible trajectories](../reports/p1/trajectories.json)
 
 ```sh
 python -m qlab.p1_examples --output artifacts/p1/trajectories.json
 ```
 
-From an environment with P1's `verirl` package and the P5 checkout on the import path, add `--check-p1` to run both traces with P1's actual registry, episode runtime and replay verifier. P1 revision `bb67eb1ff027631b4c5b91af386133e7d9da74fb` was exercised with Python 3.12. The historical numerical study uses P5's Python 3.13 lock. JSON is the interchange boundary. P1 can register the adapter with `register("p5_research", "qlab.p1_adapter")` in a fresh trusted process. No model training is required for P5's numerical results.
+With the downstream `verirl` package and this checkout on the import path, add `--check-p1` to run both traces through the downstream registry, runtime, and replay verifier. The integration was exercised against downstream revision `bb67eb1ff027631b4c5b91af386133e7d9da74fb` with Python 3.12. The historical study uses this repository’s Python 3.13 lock. JSON is the interchange boundary. Register the adapter with `register("p5_research", "qlab.p1_adapter")` in a fresh trusted process.
 
 ## Controls
 

@@ -9,9 +9,9 @@ python -m qlab.risk_data --cache data/raw/risk --profiles-out artifacts/risk-pro
 python -m qlab.risk --quote-cache data/raw/risk --out artifacts/risk-from-raw
 ```
 
-The first command verifies the source checksums and confirms the reconstructed summaries match the pinned profile digest. The second regenerates the paper, figure, score table, and version 1.0.0 P6 artifact. The CLI accepts `--config`, `--out`, and `--profiles` for a copy of the frozen summary. For a separate experiment, `--quotes PATH` accepts alternate top-of-book rows in a CSV with columns `date, asset, bid, ask, bid_size`. Supply a separate output directory when using different inputs.
+The first command verifies the source checksums and confirms the reconstructed summaries match the pinned profile digest. The second regenerates the paper, figure, score table, and version 1.0.0 calibration. The CLI accepts `--config`, `--out`, and `--profiles` for a copy of the frozen summary. For a separate experiment, `--quotes PATH` accepts alternate top-of-book rows in a CSV with columns `date, asset, bid, ask, bid_size`. Supply a separate output directory when using different inputs.
 
-## P6 interface
+## Portfolio risk engine interface
 
 Load the research calibration with ordinary JSON and run the validator before applying an independent risk policy.
 
